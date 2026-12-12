@@ -1,3 +1,4 @@
+Warning: fs was declared with const; use let for reassignable variables.
 {
   "posicao": 30,
   "posicaoArte": 70,
@@ -14,110 +15,6 @@
   "intensidadeClique": 2,
   "velocidadeFade": 0.8495000000000001,
   "pixelsPorClique": 11,
-  "chancesCategoriasPorClique": {
-    "1": [
-      99,
-      1,
-      0,
-      0,
-      0,
-      12.5,
-      12.5,
-      12.5
-    ],
-    "2": [
-      90,
-      10,
-      0,
-      0,
-      0,
-      12.5,
-      12.5,
-      12.5
-    ],
-    "3": [
-      48,
-      40,
-      10,
-      2,
-      0,
-      12.5,
-      12.5,
-      12.5
-    ],
-    "4": [
-      27.5,
-      27.5,
-      20,
-      15,
-      10,
-      0,
-      0,
-      0
-    ],
-    "11": [
-      12.5,
-      12.5,
-      12.5,
-      12.5,
-      12.5,
-      12.5,
-      12.5,
-      12.5
-    ]
-  },
-  "chancesCategoriasTravadasPorClique": {
-    "1": [
-      false,
-      true,
-      true,
-      true,
-      true,
-      false,
-      false,
-      false
-    ],
-    "2": [
-      false,
-      false,
-      true,
-      true,
-      true,
-      false,
-      false,
-      false
-    ],
-    "3": [
-      false,
-      false,
-      true,
-      true,
-      true,
-      false,
-      false,
-      false
-    ],
-    "4": [
-      false,
-      false,
-      true,
-      true,
-      true,
-      false,
-      false,
-      false
-    ],
-    "11": [
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      false
-    ]
-  },
   "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAKtJREFUOI2tlVESgCAIRJem+1+ZfqIBWhQt/qLluSGaqKoCgIgIPoRxjhv2JHZh5uew5C7UwwJwB5phAHBmkUGtp3kBn2dtfwGz01xU5YfAUcFsGAKQtY84HGpOL2Sr+3xHI1Vzd0JVo0P/Cfm5qwlz+EeEk1K5XdGEXe70cqYZTv1K3DstdLC7x5mZeDLZZTVz7J25C0AG7YSHvYBoHH4PArnpy6rZvVj9Mi6rRYg5UrcueQAAAABJRU5ErkJggg==",
   "imagensColecao": [
     {
@@ -125,161 +22,208 @@
       "titulo": "Gato Primordial",
       "corpo": "É o Gato Primordial, é primordial pois vem primeiro.",
       "credito": "- Grydüz",
-      "pixelsValidos": 126
+      "pixelsValidos": 126,
+      "peso": 46
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFNJREFUOI1jYBjsgBFd4P/////hkoyMGPLEqsFQSCwgRw91ACGbcckzUdMwFAMpCQuUSIJx8MYWiYZSJaYwzPgPBeQYhOJlgjYRAJQG1SgYBbQAAPE5S8y+UoghAAAAAElFTkSuQmCC",
       "titulo": "Sr. Sorrisa",
       "corpo": "O Sr. Sorrisa está feliz em te ver.",
       "credito": "- Grydüz",
-      "pixelsValidos": 42
+      "pixelsValidos": 42,
+      "peso": 5
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGpJREFUOI1jYBjsgBGf5P////+jKGZkxKseL0A3DJcYOmAix2CKDCQVsBByDanhhuFCRigg04GYsYzsSnSDKYp1YiKDpAgjVjHVDSU1WeHVgDVVUGIoRVkR2WB8rqZtTsEF8BUUFHt76AMAV1BP5DZDahEAAAAASUVORK5CYII=",
       "titulo": "Imbu",
       "corpo": "Nunca vi imbu ser tão gostoso.",
       "credito": "- Ilustracella",
-      "pixelsValidos": 51
+      "pixelsValidos": 51,
+      "peso": 10
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHNJREFUOI21lEkOACEIBGX+/+f2MgdDFEqInDRAU+AyBjRJorG1hI4oKXaMWR36za8rBREtHpMP1GLXYhlF67Sz9VY8IvCJVy37OVE6JEyFkHjWFiaLRNvXJkto0+327edGqT5KbmZGAVLnk78yslJBmjQB3hEq6o4on8oAAAAASUVORK5CYII=",
       "titulo": "Astro-rei",
       "corpo": "Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.",
       "credito": "- Grydüz",
-      "pixelsValidos": 77
+      "pixelsValidos": 77,
+      "peso": 22
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI2tVEEOwCAIo2b//3J3mYvBiuDGySCUUlCzhJFkJs7MDBUwANv4lqr6AFWYbtn18w50yZAkMy0esfO+cuurBCXBMVgW9MoCKz0BINR61KibuouKT1OOFrmziWRpPngVqAqOhbv/fQEjWMQg0o0k5WLjMeX3jGQLJ2/U50wYarIV0DAvC65WSS52NKBfPwwT7D//kQp89N2sieN9N4lUcQAAAABJRU5ErkJggg==",
       "titulo": "Pirâmide",
       "corpo": "A casa dos Illuminatis, eles estão de olho em nós.",
       "credito": "- Grydüz",
-      "pixelsValidos": 96
+      "pixelsValidos": 96,
+      "peso": 31
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIBJREFUOI3N1M0OgCAMA+CW+P6vXE8mBMoYPwd3xPFZpoEISpLcOkmO9tgHDoqQEDzBOrDFVqAOvIEBQHHYSRW3uJsOAMrNdJJkE57Uf8FvdBZcnWvdf/3IjBJlfp96L0k+mWYHD0PMGrL1vTS8HFaxDtxB23GkL9gMNgRncPT1X8NZUAhNyNXVAAAAAElFTkSuQmCC",
       "titulo": "Lua",
       "corpo": "Ela sempre fala a verdade.",
       "credito": "- Grydüz",
-      "pixelsValidos": 156
+      "pixelsValidos": 156,
+      "peso": 60
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJZJREFUOI2llFEOwCAMQmHx/ldmPzMxtVWcfJr6SqWRGCRJAECS8SyeV2rxUtbAhQHAU8H+qq2cdVcnTekUu+MCwOMUnTicgNHNibsJeAtDFUomd4WsUCJEkiqoFcrocGegBGYOMpg+bYF9rAy8arYMJfssdrpa7Cx5e21WDcYJ7JQrxeeYHMaCbFyS9f5qUOXi6nO41Qth9nQUryAUswAAAABJRU5ErkJggg==",
       "titulo": "Cachorro",
       "corpo": "\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"",
       "credito": "- Grydüz",
-      "pixelsValidos": 191
+      "pixelsValidos": 191,
+      "peso": 77
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI1jYBjM4P////8H1gCqAmJdw0R7p6CB/1CAzqaKwZTIU66BVIDLAiZcEvhchBymWCXJ8Q5OPZSGDdn66ZbN0C0iK6egRwpGJFHincFV4jBgcRHNXQgApVJ3j2tWvMMAAAAASUVORK5CYII=",
       "titulo": "Estrelas",
       "corpo": "Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.",
       "credito": "- Grydüz",
-      "pixelsValidos": 33
+      "pixelsValidos": 33,
+      "peso": 1
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI3NlEEKACAIBLX//3m7RERYlsbS3IxlLItEfke9AAD0sKqbP5ZZdUp2Ki3hjizhlsgMubdsST14O0RjlI5r17KbOt1gB/cdyjS/Z7JVbcE7cvS3eU4FdD9jtF5x+c4AAAAASUVORK5CYII=",
       "titulo": "Boneco palito",
       "corpo": "Famoso pela sua atuação em diversas animações em Flash ",
       "credito": "- Grydüz",
-      "pixelsValidos": 38
+      "pixelsValidos": 38,
+      "peso": 3
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGhJREFUOI3tk7EKACEMQxO5///l3uKBeGnN4OBgNjF5hZQCV8eJ1WdEBACQ5PiWoO55XNgcnH2lomuL7zgYRxNERwr2gwwZWfAKquBfpqlJ1uaSwS0zudAlMIOqRcg+q2nupbidX3l6ARbVb9cggkohAAAAAElFTkSuQmCC",
       "titulo": "<3",
       "corpo": "Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.",
       "credito": "- Grydüz",
-      "pixelsValidos": 61
+      "pixelsValidos": 61,
+      "peso": 15
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAD5JREFUOI1j/P///38GKgIWYhUyMjIyElLz/////0wUOwkNjBo4aiAZgIWBhERLjIGD38ujBo4EAxmpXQUAANEgECM4qBTBAAAAAElFTkSuQmCC",
       "titulo": "Tabuleiro",
       "corpo": "É um tabuleiro de xadrez para principiantes.",
       "credito": "- Grydüz",
-      "pixelsValidos": 238
+      "pixelsValidos": 238,
+      "peso": 100
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJFJREFUOI3tk7sWgDAMQsX//2dcTI1IYhePDmZs4ebVLsvXA90lSVoTUPrsRYAqX+RxYIiwBc2AcQdKptBfxpDBIMkOpIlIRkUWvOqBtlEko+oj1jDoxV455DyS6OxHJ6heB4DRXhZEu5XnNEMVKbSCZf/Ycgd17VlYnoVuu/gkNlHa/EMP2wj78o4q5zL/8W5sprqOAEccSjQAAAAASUVORK5CYII=",
       "titulo": "Olho",
       "corpo": "É a janela da alma.",
       "credito": "- Grydüz",
-      "pixelsValidos": 104
+      "pixelsValidos": 104,
+      "peso": 35
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJNJREFUOI2dkzkOwDAIBAHl/1/eNImEEcthqsTgYXyJDAMAJnW6BalqOYcmK6MKahtYZ5caZrAIAgAGt1h4Y5UabmHMMt3DG7MDuL0aLZDB8AWbnOWMTfDj01ciImLeaLrUqpl5kE/eNKLdJ0v0dYcIK/b/naG/kw8riqc9Aa8CLlieGrJn1R3e2rAy/7/pHk4jWr9n15fqctfXEwAAAABJRU5ErkJggg==",
       "titulo": "Fatia de pizza",
       "corpo": "Juntando 8 fatias, você ganha o direito de fazer um pedido!",
       "credito": "- Grydüz",
-      "pixelsValidos": 113
+      "pixelsValidos": 113,
+      "peso": 40
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAI9JREFUOI2tlVEOgDAIQ+3i/a9cf2aCCJRN+XM82pItEUdRJBmdA0A2EzYyoY7w66Arlok+PkjyBpSw5azoiMRWE1rz0MWaVOk8CwAjGvhSUKv6lIptJcSsVsTqNqOe4k8FrYaQK9vhjjFW00lB5ewvQ7H/v8PKOXsqFTv8wVaqapazlEiXa8FVv1xz5xdwAY4/j+NbYUgkAAAAAElFTkSuQmCC",
       "titulo": "Radioatividade",
       "corpo": "O consumo de alimentos com esse símbolo deve ser evitado.",
       "credito": "- Grydüz",
-      "pixelsValidos": 192
+      "pixelsValidos": 192,
+      "peso": 78
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGFJREFUOI3tlMEKwCAMQ1PZ//9ydlERdTQVBx7MscRnKhhgswwASLIOzCwC6M8+XwYP3IKGhJ7JU3v5kCIKlZ+IWeq8KEXSKLrACzwBuP3r/VMOM9BKfU37UG2P4lvdStYLAr88EbndiQAAAAAASUVORK5CYII=",
       "titulo": "Gêmeos",
       "corpo": "Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.",
       "credito": "- Grydüz",
-      "pixelsValidos": 124
+      "pixelsValidos": 124,
+      "peso": 45
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHVJREFUOI3tlMEOgCAMQzfj//9yvUhiyFrGxtHepHmlyXBuRADAPCVXYe4e+lsFhrHTkDLfg2wgZeaATCBlIngVyBgvTzMYGADQJuoixVyVdkp/YF+3MiuTPvqoQ7P1y80f7YVgavUkAkMGr7JhK+bocjAzewDn679fyYL/kQAAAABJRU5ErkJggg==",
       "titulo": "Cubo",
       "corpo": "Não sei dizer qual face do cubo está na frente... Eu estou com medo.",
       "credito": "- Grydüz",
-      "pixelsValidos": 122
+      "pixelsValidos": 122,
+      "peso": 44
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIdJREFUOI2tlFESgCAIRIXp/lemn2gYEliM/SpZnoHkWoVERJA1FVfAUcmjKLZbpwz2mojIv6tHn1tAC7ExDwuVNb3tQ2GR//JBXwbSSyt2iVhPEpVz+DnF6YOo8ngNlhvu8jvvBBjlsJZ7+JH7nbqw0etrN/wfYGO0So+ODWRGBJdsf+GshzczIYnCMAc8MAAAAABJRU5ErkJggg==",
       "titulo": "Carlos Antônio Garibaldi",
       "corpo": "Come folhas secas e observa os humanos.",
       "credito": "- Grydüz",
-      "pixelsValidos": 66
+      "pixelsValidos": 66,
+      "peso": 17
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
       "titulo": "Cursor",
       "corpo": "É feio ficar apontando.",
       "credito": "- Grydüz",
-      "pixelsValidos": 92
+      "pixelsValidos": 92,
+      "peso": 29
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIhJREFUOI21VEkSwCAIE/7/5/aiM1CBRNrmxLAT0DEIXBOMrzDJXIBIGaPdTjJ/tcasK9S5lSVSdrCocHx0k1peN4LREpDdLaWqXOmcParKBGYx+nYZzyLlyB0oGu0EEiVzR5oUq3zKkSN+Eef/HfZXTy8dWSZY/YJax0hGHW0yCjz9YCmcfLw3ODNwDFye1JMAAAAASUVORK5CYII=",
       "titulo": "Engrenagem",
       "corpo": "Mais uma peça da Grande Máquina.",
       "credito": "- Grydüz",
-      "pixelsValidos": 184
+      "pixelsValidos": 184,
+      "peso": 74
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJlJREFUOI3NlFEOhDAIRJmN978y/mwbxBlQUxNJjIW2zykFzRYbouPubA0LgsQMgG3FxwYob/b/Q6G/m7ARg1BOgRUsg09QpbCDSWgGuhhny3PTZwqR3koZG8sjP7ZVwJnL5QqrwrbmYozlOQORuuBq+cw9XadE34XiQ4wdGaRfWT8bm1M5HIuqHNJ0dJcSN8k/TLTPFvZ7wB1OnB4zqGvIAQAAAABJRU5ErkJggg==",
       "titulo": "Pokerface",
       "corpo": "Uh, isso é meio constrangedor...",
       "credito": "- Ilustracella",
-      "pixelsValidos": 66
+      "pixelsValidos": 66,
+      "peso": 17
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI3NlEESgiEIhR+cKE+Wmy6Rm27WkWjFPw0BP9I009upzw8UFPh3EQDcrxcAwO3xFGtYc1C0+d2vPvYWo03ZvI7ZM58pC7INjGCqElAhZzBUirKjNQexnfgG9pGhaidTmwQBgIiIXaxAvROFRakc3wvKmaEDbTV2BnWL4kWu6Gib6F12xNjsvzUHZf72HVpo2tho/I0/0ws6j1wFizKrTwAAAABJRU5ErkJggg==",
       "titulo": "Mancha branca",
       "corpo": "Parece mingau!",
       "credito": "- Ilustracella",
-      "pixelsValidos": 209
+      "pixelsValidos": 209,
+      "peso": 86
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJlJREFUOI2tlEsOgDAIRKHx/lfGVRucDp/GzkYr8IBAFbksFRExs3m2+c3JvC/RilFVGSxBEhgWNYXACJIl+iTLgAxmwfvyGcQYwbBKWvUgxs4QQmHLFUzBrwRmsJbdA9NWiKg/DqWqbipsfRCnrii0Wuwu9Bpw01/gdnNuTFn9E29KFxpuBZtyBrVqxR44KwSh2M/3dN3O9AIAmyMlDramDQAAAABJRU5ErkJggg==",
       "titulo": "Respingo",
       "corpo": "Espero que seja água...",
       "credito": "- Ilustracella",
-      "pixelsValidos": 70
+      "pixelsValidos": 70,
+      "peso": 19
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
       "titulo": "Vendedor",
       "corpo": "Seus olhos estão cheios de avareza.",
       "credito": "- Grydüz",
-      "pixelsValidos": 138
+      "pixelsValidos": 138,
+      "peso": 52
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
+      "titulo": "Lubrificante",
+      "corpo": "Apesar do cheiro delicioso, não pode aplicar no sovaco.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 111,
+      "peso": 1
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAALpJREFUOI2tksERwyAMBDnGBYXKwscpInycypyOyCcwQpYAMb6nR1qfuHNuUfkv/t2vAil4CHw/H+rCSBdggdGTRlA6Cwm2H+cFAAAUoMHrkAYroNnTN8fezOKGz1Zg0X6cGQBm3XCYoyfnnE0wDdikbK2IpOViS+4qsOcsxSAuOtI/GurQodZJzYSn9BQDeo4k8flNH22XuNMCen2+rXtrsloYRaaURzATcLb0vvfXFAMAIMVgfprb9AOEAH2EeLsgGQAAAABJRU5ErkJggg==",
+      "titulo": "Tilápia",
+      "corpo": "Vou chama-lo de \"Saint Peter\".",
+      "credito": "- Grydüz",
+      "pixelsValidos": 193,
+      "peso": 1
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAH5JREFUOI29VEEOwCAIk2X//zK7zIWRAtWw9SZILRWVUUBV1a5FRLL9adKTMaRhwpJNAhTzODKFvrBqlyJsQ+RflUsVosKMrCRsh96I1ggnS8yKKMdg9aV87yHyiY0N1PKKXwNY0N5yeMv25KkaxbbAzN8jhCF7Ffw9Nu0/9gWs9mvirI6EuAAAAABJRU5ErkJggg==",
+      "titulo": "Ankh",
+      "corpo": "Me sinto seguro.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 104,
+      "peso": 1
     }
   ],
   "dialogosSegundaImagem": [
@@ -347,7 +291,7 @@
       "id": "item-mxgykczw-s00skie4",
       "itemInicial": true,
       "desbloqueiaApos": "",
-      "nome": "Clique poderoso",
+      "nome": "Cursor",
       "descricao": "Revela 1 pixel extra a cada clique.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
       "preco": 0,
@@ -358,7 +302,7 @@
       "id": "item-mxgykczw-hcvc2ymr",
       "itemInicial": false,
       "desbloqueiaApos": "item-mxgykczw-s00skie4",
-      "nome": "Clique poderoso II",
+      "nome": "Cursor II",
       "descricao": "Revela 1 pixel extra a cada clique.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
       "preco": 100,
@@ -369,7 +313,7 @@
       "id": "item-1796934339277",
       "itemInicial": false,
       "desbloqueiaApos": "item-mxgykczw-hcvc2ymr",
-      "nome": "Clique poderoso III",
+      "nome": "Cursor III",
       "descricao": "Revela 1 pixel extra a cada clique.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
       "preco": 150,
@@ -394,7 +338,7 @@
       "nome": "Vendedor",
       "descricao": "Vende automaticamente 1 obra repetida a cada 20 segundos.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
-      "preco": 1500,
+      "preco": 1000,
       "efeito": "vendaAutomatica",
       "quantidade": 1
     },
@@ -402,7 +346,7 @@
       "id": "item-1796960526252",
       "itemInicial": false,
       "desbloqueiaApos": "item-1796934339277",
-      "nome": "Clique poderoso IV",
+      "nome": "Cursor IV",
       "descricao": "Revela 1 pixel extra a cada clique.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
       "preco": 225,
@@ -457,11 +401,58 @@
       "id": "item-1796967471125",
       "itemInicial": false,
       "desbloqueiaApos": "item-1796960526252",
-      "nome": "Clique poderoso V",
+      "nome": "Cursor V",
       "descricao": "Revela 1 pixel extra a cada clique.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
       "preco": 338,
       "efeito": "pixelsPorClique",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797092697122",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796960353599",
+      "nome": "Lubrificante ",
+      "descricao": "Engrenagens ficam mais produtivas.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
+      "preco": 450,
+      "efeito": "potenciaPixelAutomatico",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797093408468",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796967210685",
+      "nome": "Lubrificante II",
+      "descricao": "Engrenagens ficam mais produtivas.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
+      "preco": 600,
+      "efeito": "potenciaPixelAutomatico",
+      "quantidade": 1,
+      "desbloqueiaApos2": "item-1797092697122"
+    },
+    {
+      "id": "item-1797093674181",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796967279455",
+      "desbloqueiaApos2": "item-1797093408468",
+      "nome": "Lubrificante III",
+      "descricao": "Engrenagens ficam mais produtivas.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
+      "preco": 850,
+      "efeito": "potenciaPixelAutomatico",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797093755221",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796967329195",
+      "desbloqueiaApos2": "item-1797093674181",
+      "nome": "Lubrificante IV",
+      "descricao": "Engrenagens ficam mais produtivas.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
+      "preco": 1050,
+      "efeito": "potenciaPixelAutomatico",
       "quantidade": 1
     }
   ],
@@ -532,7 +523,7 @@
     "Vou te dar o primeiro item de graça, mas depois você que se vire!": "I'll give you the first item for free, but after that, you're on your own!",
     "Nunca mais você vai poder dizer que nunca te dei nada.": "Now you can never say I didn't give you anything.",
     "O Sr. Sorrisa está feliz em te ver.": "Mr. Smiles is happy to see you.",
-    "Nunca vi imbu ser tão gostoso.": "Magestic critter",
+    "Nunca vi imbu ser tão gostoso.": "Magestic critter.",
     "Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.": "He brightens your days whether you like it or not. There is no point hiding; give in.",
     "A casa dos Illuminatis, eles estão de olho em nós.": "The Illuminati's home. They're watching us.",
     "Ela sempre fala a verdade.": "She always tells the truth.",
@@ -581,6 +572,23 @@
     "Parece mingau!": "It looks like porridge!",
     "Respingo": "Drop",
     "Espero que seja água...": "I hope it's water...",
-    "Seus olhos estão cheios de avareza.": "Their eyes are full of greed.\n"
+    "Seus olhos estão cheios de avareza.": "Their eyes are full of greed.\n",
+    "Pixels por Engrenagem": "Pixels per Gear",
+    "Lubrificante": "Lubricant",
+    "Engrenagens ficam mais produtivas.": "Gears become more productive.",
+    "Apesar do cheiro delicioso, não pode aplicar no sovaco.": "Despite the delicious scent, you shouldn't apply it to your armpits.",
+    "Tilápia": "Tilapia",
+    "Vou chama-lo de \"Saint Peter\".": "Magestic fish.",
+    "Ankh": "Ankh",
+    "Me sinto seguro.": "I feel safe."
+  },
+  "versaoSorteioPesos": 2,
+  "pesoMaximoPorClique": {
+    "1": 5,
+    "2": 15,
+    "3": 30,
+    "4": 60,
+    "5": 75,
+    "11": 100
   }
 }
