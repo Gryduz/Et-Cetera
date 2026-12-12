@@ -1,4 +1,5 @@
-<!doctype html>
+Warning: fs was declared with const; use let for reassignable variables.
+﻿<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -72,9 +73,11 @@ const translationDefaults={
  'Carlos Antônio Garibaldi':'Carlos Antônio Garibaldi','Imbu':'Imbu','Clique poderoso':'Powerful Click',
  'Revela 1 pixel extra a cada clique.':'Reveals 1 extra pixel per click.',
  'Revela +1 pixel automaticamente a cada 5 segundos.':'Automatically reveals +1 pixel every 5 seconds.',
+ 'Aumenta os pixels revelados por cada Engrenagem.':'Increases the pixels revealed by each Gear.',
+ 'Pixels por Engrenagem':'Pixels per Gear',
  'O primeiro item chama Clique poderoso':'The first item is called Powerful Click','<3':'<3'
 };
-const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Revela +1 pixel automaticamente a cada 5 segundos.']);
+const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Revela +1 pixel automaticamente a cada 5 segundos.','Aumenta os pixels revelados por cada Engrenagem.']);
 const dialogueDefs=[
  {title:'Segunda imagem',text:'dialogosSegundaImagem',gifs:'gifsDialogosSegundaImagem'},
  {title:'Primeira visita à galeria',text:'dialogosGaleriaPrimeiraVisita',gifs:'gifsDialogosGaleriaPrimeiraVisita'},
@@ -94,11 +97,21 @@ content.addEventListener('input',scheduleDraftSave);
 content.addEventListener('change',scheduleDraftSave);
 content.addEventListener('click',event=>{if(event.target.closest('button'))scheduleDraftSave()});
 window.addEventListener('beforeunload',saveDraft);
+function recalcularPesosSorteio(){
+ const obras=Array.isArray(config.imagensColecao)?config.imagensColecao:[],anteriores=new Set(obras.map(obra=>Number(obra?.peso)).filter(peso=>Number.isInteger(peso)&&peso>=1&&peso<=100));
+ const pixels=obras.map(obra=>Math.max(0,Number(obra?.pixelsValidos)||0)),minimo=Math.min(...pixels),maximo=Math.max(...pixels);
+ obras.forEach((obra,indice)=>{if(!obra||typeof obra!=='object')return;obra.peso=maximo>minimo?Math.max(1,Math.min(100,Math.round(1+(pixels[indice]-minimo)*99/(maximo-minimo)))):1});
+ return{anteriores,ativos:new Set(obras.filter(Boolean).map(obra=>obra.peso))};
+}
 function ensureArrays(){
  for(const d of dialogueDefs){config[d.text]=Array.isArray(config[d.text])?config[d.text]:[];config[d.gifs]=Array.isArray(config[d.gifs])?config[d.gifs]:[];while(config[d.gifs].length<config[d.text].length)config[d.gifs].push('');}
  config.itensCompraMercado=Array.isArray(config.itensCompraMercado)?config.itensCompraMercado:[];
  config.imagensColecao=Array.isArray(config.imagensColecao)?config.imagensColecao:[];
- config.chancesCategoriasPorClique=config.chancesCategoriasPorClique||{};config.chancesCategoriasTravadasPorClique=config.chancesCategoriasTravadasPorClique||{};
+ config.pesoMaximoPorClique=config.pesoMaximoPorClique&&typeof config.pesoMaximoPorClique==='object'?config.pesoMaximoPorClique:{};
+ const niveisPesos=new Set([1,2,3,Number(config.pixelsPorClique)||1,...Object.keys(config.pesoMaximoPorClique).map(Number),...Object.keys(config.frequenciasPesosPorClique||{}).map(Number),...Object.keys(config.chancesCategoriasPorClique||{}).map(Number)]);
+ for(const level of niveisPesos){const key=String(level),maximo=Number(config.pesoMaximoPorClique[key]);config.pesoMaximoPorClique[key]=Number.isFinite(maximo)?Math.max(1,Math.min(100,Math.floor(maximo))):100}
+ config.versaoSorteioPesos=2;
+ delete config.frequenciasPesosPorClique;delete config.frequenciasPesosTravadasPorClique;delete config.chancesCategoriasPorClique;delete config.chancesCategoriasTravadasPorClique;
  config.tempoVendaAutomaticaSegundos=Math.max(1,Math.floor(Number(config.tempoVendaAutomaticaSegundos)||20));
  config.traducoes=config.traducoes&&typeof config.traducoes==='object'?config.traducoes:{};
  const descricoesAtuais=new Set(config.itensCompraMercado.map(item=>String(item?.descricao||'').trim()).filter(Boolean));
@@ -124,9 +137,10 @@ function mesclarRascunhoComArquivo(arquivo,rascunho){
   const listaRascunho=Array.isArray(rascunho[chave])?rascunho[chave]:null;
   if(!listaRascunho||(!listaRascunho.length&&listaArquivo.length))combinado[chave]=listaArquivo;
  }
- for(const chave of ['chancesCategoriasPorClique','chancesCategoriasTravadasPorClique']){
+ for(const chave of ['pesoMaximoPorClique']){
   if(!rascunho[chave]||(!Object.keys(rascunho[chave]).length&&Object.keys(arquivo[chave]||{}).length))combinado[chave]=arquivo[chave]||{};
  }
+ if(Number(arquivo.versaoSorteioPesos)===2&&Number(rascunho.versaoSorteioPesos)!==2){combinado.pesoMaximoPorClique=arquivo.pesoMaximoPorClique||{};combinado.versaoSorteioPesos=2}
  combinado.traducoes={...(arquivo.traducoes||{}),...(rascunho.traducoes||{})};
  if(!combinado.imagem&&arquivo.imagem)combinado.imagem=arquivo.imagem;
  return combinado;
@@ -178,13 +192,13 @@ function renderMarket(){
   const effectKey=()=>item.efeito||'pixelsPorClique';
   const nameField=textField('Nome',item.nome,v=>{item.nome=v;details.querySelector('summary').textContent=v||'Novo item'});nameField.querySelector('input').addEventListener('change',()=>{sincronizarIconesItens();render()});grid.append(nameField);
   const descriptionField=textField('Descrição',item.descricao,v=>{for(const peer of config.itensCompraMercado){if((peer.efeito||'pixelsPorClique')===effectKey())peer.descricao=v}for(const input of descriptionInputs.get(effectKey())||[])input.value=v},true);
-  const descriptionInput=descriptionField.querySelector('textarea');if(effectKey()==='vendaAutomatica'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoVendaAutomatica='true'}if(!descriptionInputs.has(effectKey()))descriptionInputs.set(effectKey(),[]);descriptionInputs.get(effectKey()).push(descriptionInput);grid.append(descriptionField);
+  const descriptionInput=descriptionField.querySelector('textarea');if(effectKey()==='vendaAutomatica'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoVendaAutomatica='true'}if(effectKey()==='pixelAutomatico'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoEngrenagem='true'}if(!descriptionInputs.has(effectKey()))descriptionInputs.set(effectKey(),[]);descriptionInputs.get(effectKey()).push(descriptionInput);grid.append(descriptionField);
   grid.append(numField('Preço',item.preco,v=>item.preco=v));
-  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
-  const unlock=$('label');unlock.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');us.append($('option',{value:'',text:'Sem condição'}));config.itensCompraMercado.forEach((o,j)=>{if(j!==i&&o?.id)us.append($('option',{value:o.id,text:o.nome||o.id}))});us.value=item.desbloqueiaApos||'';us.addEventListener('change',()=>item.desbloqueiaApos=us.value);unlock.append(us);grid.append(unlock);
+  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['potenciaPixelAutomatico','Aumenta os pixels revelados por Engrenagem'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='potenciaPixelAutomatico')item.descricao='Aumenta os pixels revelados por cada Engrenagem.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
+  const unlock=$('div',{class:'grid'});const opcoesDesbloqueio=()=>{const options=[];for(const [value,text] of [['','Sem condição']])options.push([value,text]);config.itensCompraMercado.forEach((o,j)=>{if(j!==i&&o?.id)options.push([o.id,o.nome||o.id])});return options};const requisitoPrincipal=$('label');requisitoPrincipal.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');opcoesDesbloqueio().forEach(([value,text])=>us.append($('option',{value,text})));us.value=item.desbloqueiaApos||'';const requisitoAdicional=$('label');requisitoAdicional.append($('span',{text:'E também comprar (opcional)'}));const us2=$('select');opcoesDesbloqueio().forEach(([value,text])=>us2.append($('option',{value,text})));us2.value=item.desbloqueiaApos2||'';us2.disabled=!us.value;us.addEventListener('change',()=>{item.desbloqueiaApos=us.value;if(us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value;us2.disabled=!us.value});us2.addEventListener('change',()=>{if(us2.value&&us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value});requisitoPrincipal.append(us);requisitoAdicional.append(us2);unlock.append(requisitoPrincipal,requisitoAdicional);grid.append(unlock);
   grid.append(imageUpload(item.icone,v=>{const familia=familiaIconeItem(item.nome);for(const peer of config.itensCompraMercado){if(familiaIconeItem(peer?.nome)===familia)peer.icone=v}render()},'Ícone do item'));grid.append(numField('Quantidade do efeito por compra',item.quantidade??1,v=>item.quantidade=v));details.append(grid);
   const del=$('button',{type:'button',text:'REMOVER ITEM'});del.addEventListener('click',()=>{config.itensCompraMercado.splice(i,1);render()});details.append(del);content.append(details)
- });const add=$('button',{type:'button',text:'+ ADICIONAR ITEM'});add.addEventListener('click',()=>{config.itensCompraMercado.push({id:'item-'+Date.now(),itemInicial:false,desbloqueiaApos:config.itensCompraMercado[0]?.id||'',nome:'Novo item',descricao:'',icone:'',preco:0,efeito:'pixelsPorClique',quantidade:1});render()});content.append(add)
+ });const add=$('button',{type:'button',text:'+ ADICIONAR ITEM'});add.addEventListener('click',()=>{config.itensCompraMercado.push({id:'item-'+Date.now(),itemInicial:false,desbloqueiaApos:config.itensCompraMercado[0]?.id||'',desbloqueiaApos2:'',nome:'Novo item',descricao:'',icone:'',preco:0,efeito:'pixelsPorClique',quantidade:1});render()});content.append(add)
 }
 function traducaoAutomaticaNomeNumerado(nome){
  const nomeItem=config.itensCompraMercado.find(item=>String(item?.nome||'').trim()===String(nome||'').trim());
@@ -247,42 +261,18 @@ async function contarPixelsValidos(src){
 function faixaDaObra(pixels){return Math.max(0,Math.min(7,Math.ceil((Number(pixels)||0)/50)-1))}
 function renderCollection(openRange=null){
  content.replaceChildren($('h2',{class:'section-title',text:'Coleção'}),$('p',{class:'muted',text:'As obras são separadas em compartimentos pelo número de pixels válidos. Adicione obras ou abra uma faixa para editar seus dados.'}));
- const add=$('button',{type:'button',text:'+ ADICIONAR OBRA'});const upload=$('input',{type:'file',accept:'image/*','aria-label':'Imagem da nova obra'});upload.hidden=true;add.addEventListener('click',()=>upload.click());upload.addEventListener('change',async()=>{const file=upload.files?.[0];if(!file)return;const imagem=await fileToData(file);const pixelsValidos=await contarPixelsValidos(imagem);const faixa=faixaDaObra(pixelsValidos);config.imagensColecao.push({imagem,titulo:'',corpo:'',credito:'',pixelsValidos});renderCollection(faixa);const inicio=faixa===0?0:faixa*50+1;const fim=(faixa+1)*50;say(`Obra adicionada à faixa ${inicio}–${fim} pixels.`);upload.value=''});content.append(add,upload);
- for(let g=0;g<8;g++){const lo=g*50+(g?1:0),hi=(g+1)*50;const entries=config.imagensColecao.map((o,i)=>({o,i})).filter(({o})=>faixaDaObra(o?.pixelsValidos)===g);if(!entries.length)continue;const d=$('details',{class:'card'});d.open=g===openRange;d.append($('summary',{text:`${lo}–${hi} pixels (${entries.length} obras)`}));
-  for(const {o,i} of entries){const item=$('details',{class:'card'});item.append($('summary',{text:o.titulo||`Obra ${i+1}`}));const grid=$('div',{class:'grid'});grid.append(imageUpload(o.imagem,async v=>{o.imagem=v;o.pixelsValidos=await contarPixelsValidos(v);renderCollection(faixaDaObra(o.pixelsValidos))},'Imagem da obra'));grid.append(textField('Título',o.titulo,v=>{o.titulo=v;item.querySelector('summary').textContent=v||`Obra ${i+1}`}));grid.append(textField('Descrição',o.corpo,v=>o.corpo=v,true));grid.append(textField('Crédito',o.credito,v=>o.credito=v));const pixelsField=$('label');pixelsField.append($('span',{text:'Pixels válidos (calculado pela imagem)'}),$('output',{text:String(Number(o.pixelsValidos)||0)}));grid.append(pixelsField);item.append(grid);const del=$('button',{type:'button',text:'REMOVER OBRA'});del.addEventListener('click',()=>{config.imagensColecao.splice(i,1);render()});item.append(del);d.append(item)}
+ const add=$('button',{type:'button',text:'+ ADICIONAR OBRA'});const upload=$('input',{type:'file',accept:'image/*','aria-label':'Imagem da nova obra'});upload.hidden=true;add.addEventListener('click',()=>upload.click());upload.addEventListener('change',async()=>{const file=upload.files?.[0];if(!file)return;const imagem=await fileToData(file);const pixelsValidos=await contarPixelsValidos(imagem);const faixa=faixaDaObra(pixelsValidos);config.imagensColecao.push({imagem,titulo:'',corpo:'',credito:'',pixelsValidos,peso:1});ensureArrays();renderCollection(faixa);const inicio=faixa===0?0:faixa*50+1;const fim=(faixa+1)*50;say(`Obra adicionada à faixa ${inicio}–${fim} pixels.`);upload.value=''});content.append(add,upload);
+ for(let g=0;g<8;g++){const lo=g*50+(g?1:0),hi=(g+1)*50;const entries=config.imagensColecao.map((o,i)=>({o,i})).filter(({o})=>faixaDaObra(o?.pixelsValidos)===g).sort((a,b)=>(Number(a.o?.pixelsValidos)||0)-(Number(b.o?.pixelsValidos)||0)||a.i-b.i);if(!entries.length)continue;const d=$('details',{class:'card'});d.open=g===openRange;d.append($('summary',{text:`${lo}–${hi} pixels (${entries.length} obras)`}));
+  for(const {o,i} of entries){const item=$('details',{class:'card'});item.append($('summary',{text:o.titulo||`Obra ${i+1}`}));const grid=$('div',{class:'grid'});grid.append(imageUpload(o.imagem,async v=>{o.imagem=v;o.pixelsValidos=await contarPixelsValidos(v);ensureArrays();renderCollection(faixaDaObra(o.pixelsValidos))},'Imagem da obra'));grid.append(textField('Título',o.titulo,v=>{o.titulo=v;item.querySelector('summary').textContent=v||`Obra ${i+1}`}));grid.append(textField('Descrição',o.corpo,v=>o.corpo=v,true));grid.append(textField('Crédito',o.credito,v=>o.credito=v));const pesoField=$('label');pesoField.append($('span',{text:'Peso do sorteio (calculado automaticamente)'}),$('output',{text:String(Number(o.peso)||1)}));grid.append(pesoField);const pixelsField=$('label');pixelsField.append($('span',{text:'Pixels válidos (calculado pela imagem)'}),$('output',{text:String(Number(o.pixelsValidos)||0)}));grid.append(pixelsField);item.append(grid);const del=$('button',{type:'button',text:'REMOVER OBRA'});del.addEventListener('click',()=>{config.imagensColecao.splice(i,1);render()});item.append(del);d.append(item)}
   content.append(d)
  }
 }
-function normalizeChance(level,editedIndex){
- const values=config.chancesCategoriasPorClique[level];
- const locks=config.chancesCategoriasTravadasPorClique[level];
- if(!Array.isArray(values)||!Array.isArray(locks))return;
- const activeRanges=new Set(config.imagensColecao.map(obra=>faixaDaObra(obra?.pixelsValidos)));
- if(!activeRanges.has(editedIndex))return;
- const editedValue=Math.max(0,Number(values[editedIndex])||0);
- const fixedTotal=values.reduce((sum,value,index)=>sum+(activeRanges.has(index)&&(index===editedIndex||locks[index])?Math.max(0,Number(value)||0):0),0);
- const adjustable=values.map((_,index)=>index).filter(index=>activeRanges.has(index)&&index!==editedIndex&&!locks[index]);
- if(!adjustable.length)return;
- if(fixedTotal>=100){for(const index of adjustable)values[index]=0;values[editedIndex]=editedValue;return;}
- const remaining=Math.max(0,100-fixedTotal);
- const previousTotal=adjustable.reduce((sum,index)=>sum+Math.max(0,Number(values[index])||0),0);
- for(const index of adjustable){
-  const share=previousTotal>0?Math.max(0,Number(values[index])||0)/previousTotal:1/adjustable.length;
-  values[index]=Math.round(remaining*share*100)/100;
- }
- const currentTotal=values.reduce((sum,value,index)=>sum+(activeRanges.has(index)?(Number(value)||0):0),0);
- values[adjustable[adjustable.length-1]]=Math.round((values[adjustable[adjustable.length-1]]+100-currentTotal)*100)/100;
- values[editedIndex]=editedValue;
-}
-function atualizarControlesChances(level){const details=content.querySelector(`details[data-level="${level}"]`);if(!details)return;details.querySelectorAll('tbody input[type="number"]').forEach(input=>{const i=Number(input.dataset.rangeIndex);input.value=Number(config.chancesCategoriasPorClique[level][i])||0})}
 function renderReveal(openLevel=null){
- content.replaceChildren($('h2',{class:'section-title',text:'Revelação'}),$('p',{class:'muted',text:'Defina o peso percentual de cada faixa por pixels por clique. Trave valores para reservá-los; o restante é redistribuído entre as faixas destravadas.'}));
- const addRow=$('div',{class:'inline'});const addInput=$('input',{type:'number',min:1,max:100,step:1,'aria-label':'Pixels por clique'});addInput.placeholder='Pixels por clique';addInput.className='compact';const addButton=$('button',{type:'button',text:'+ ADICIONAR QUANTIDADE'});addButton.addEventListener('click',()=>{const level=Math.floor(Number(addInput.value));if(!Number.isInteger(level)||level<1||level>100){say('Digite uma quantidade inteira entre 1 e 100.');return}const key=String(level);if(config.chancesCategoriasPorClique[key]){say(`Já existe uma configuração para ${level} pixel(s) por clique.`);return}const defaults=Array(8).fill(0);const indices=[...faixasComObras];if(indices.length){for(const index of indices)defaults[index]=Math.round(100/indices.length*100)/100;const total=indices.reduce((sum,index)=>sum+defaults[index],0);defaults[indices[indices.length-1]]=Math.round((defaults[indices[indices.length-1]]+100-total)*100)/100}config.chancesCategoriasPorClique[key]=defaults;config.chancesCategoriasTravadasPorClique[key]=Array(8).fill(false);renderReveal(level);say(`Configuração adicionada para ${level} pixel(s) por clique.`)});addRow.append(addInput,addButton);content.append(addRow);
- const faixasComObras=new Set(config.imagensColecao.map(obra=>faixaDaObra(obra?.pixelsValidos)));
- const levels=[...new Set([1,2,3,Number(config.pixelsPorClique)||1,...Object.keys(config.chancesCategoriasPorClique).map(Number)])].sort((a,b)=>a-b);
- for(const level of levels){const arr=Array.isArray(config.chancesCategoriasPorClique[level])?[...config.chancesCategoriasPorClique[level]]:Array(8).fill(12.5);const locks=Array.isArray(config.chancesCategoriasTravadasPorClique[level])?[...config.chancesCategoriasTravadasPorClique[level]]:Array(8).fill(false);config.chancesCategoriasPorClique[level]=arr;config.chancesCategoriasTravadasPorClique[level]=locks;const d=$('details',{class:'card'});d.dataset.level=String(level);d.open=level===openLevel;d.append($('summary',{text:`${level} pixel${level===1?'':'s'} por clique`}));const table=$('table',{class:'prob-table'});const thead=$('thead');const hr=$('tr');['Faixa','Chance (%)','Travada'].forEach(s=>hr.append($('th',{text:s})));thead.append(hr);table.append(thead);const tb=$('tbody');
-  ranges.forEach((range,i)=>{if(!faixasComObras.has(i))return;const tr=$('tr');tr.append($('td',{text:range}));const td=$('td');const input=$('input',{type:'number',min:0,max:100,step:.1});input.dataset.rangeIndex=String(i);input.value=Number(arr[i])||0;input.addEventListener('change',()=>{arr[i]=Number(input.value)||0;normalizeChance(level,i);atualizarControlesChances(level);say(`Chance atualizada para ${level} pixel(s) por clique.`)});td.append(input);tr.append(td);const lockTd=$('td');const lock=$('input',{type:'checkbox'});lock.checked=!!locks[i];lock.addEventListener('change',()=>{locks[i]=lock.checked;normalizeChance(level,i);atualizarControlesChances(level)});lockTd.append(lock);tr.append(lockTd);tb.append(tr)});table.append(tb);d.append(table);content.append(d)
- }
+ content.replaceChildren($('h2',{class:'section-title',text:'Revelação'}),$('p',{class:'muted',text:'A chance de cada obra é calculada automaticamente em proporção inversa à raiz quadrada do peso (1 ÷ √peso): pesos menores aparecem mais, mas a diferença é suavizada. Para cada quantidade de pixels por clique, escolha o peso máximo que pode ser sorteado.'}));
+ const addRow=$('div',{class:'inline'}),addInput=$('input',{type:'number',min:1,max:100,step:1,'aria-label':'Pixels por clique'});addInput.placeholder='Pixels por clique';addInput.className='compact';
+ const addButton=$('button',{type:'button',text:'+ ADICIONAR QUANTIDADE'});addButton.addEventListener('click',()=>{const level=Math.floor(Number(addInput.value));if(!Number.isInteger(level)||level<1||level>100){say('Digite uma quantidade inteira entre 1 e 100.');return}const key=String(level);if(Object.prototype.hasOwnProperty.call(config.pesoMaximoPorClique,key)){say(`Já existe uma configuração para ${level} pixel(s) por clique.`);return}config.pesoMaximoPorClique[key]=100;renderReveal(level);say(`Configuração adicionada para ${level} pixel(s) por clique.`)});addRow.append(addInput,addButton);content.append(addRow);
+ const levels=[...new Set([1,2,3,Number(config.pixelsPorClique)||1,...Object.keys(config.pesoMaximoPorClique).map(Number)])].sort((a,b)=>a-b);
+ for(const level of levels){const key=String(level),d=$('details',{class:'card'});d.dataset.level=key;d.open=level===openLevel;d.append($('summary',{text:`${level} pixel${level===1?'':'s'} por clique`}));const label=$('label');label.append($('span',{text:'Peso máximo permitido (1–100)'}));const input=$('input',{type:'number',min:1,max:100,step:1});input.value=String(Math.max(1,Math.min(100,Math.floor(Number(config.pesoMaximoPorClique[key])||100))));input.addEventListener('change',()=>{config.pesoMaximoPorClique[key]=Math.max(1,Math.min(100,Math.floor(Number(input.value)||1)));input.value=String(config.pesoMaximoPorClique[key]);say(`Peso máximo atualizado para ${level} pixel(s) por clique.`)});label.append(input);d.append(label);content.append(d)}
 }
 function render(){ensureArrays();if(active==='dialogs')renderDialogs();if(active==='market')renderMarket();if(active==='collection')renderCollection();if(active==='reveal')renderReveal();if(active==='translations')renderTranslations()}
 async function openConfig(){try{if(!window.showOpenFilePicker)throw new Error('');[fileHandle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Arquivo de configuração',accept:{'application/json':['.json']}}]});config=JSON.parse(await (await fileHandle.getFile()).text());configLoaded=true;ensureArrays();render();say('Configuração carregada do arquivo selecionado.')}catch(e){if(e.name!=='AbortError')say('Não foi possível escolher o arquivo. O editor tentará carregar config.json automaticamente.')}}
@@ -297,7 +287,3 @@ buildTabs();fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
 </script>
 </body>
 </html>
-
-
-
-
