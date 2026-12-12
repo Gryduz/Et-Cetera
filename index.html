@@ -1,4 +1,3 @@
-Warning: fs was declared with const; use let for reassignable variables.
 ﻿
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -3253,13 +3252,21 @@ function posicionarBotaoMercado() {
     if (!botaoMercado || getComputedStyle(botaoMercado).display === "none" || !botaoGaleria) return;
     const retanguloGaleria = botaoGaleria.getBoundingClientRect();
     const larguraMercado = botaoMercado.getBoundingClientRect().width;
-    const espacamento = 10;
+    const espacamento = 16;
     let esquerda = retanguloGaleria.right + espacamento;
     if (esquerda + larguraMercado > window.innerWidth - 8) {
         esquerda = Math.max(8, retanguloGaleria.left - larguraMercado - espacamento);
     }
     botaoMercado.style.left = esquerda + "px";
     botaoMercado.style.top = retanguloGaleria.top + "px";
+}
+
+window.addEventListener("resize", posicionarBotaoMercado);
+if (document.fonts?.ready) document.fonts.ready.then(() => requestAnimationFrame(posicionarBotaoMercado));
+if ("ResizeObserver" in window) {
+    const observadorBotoesNavegacao = new ResizeObserver(posicionarBotaoMercado);
+    observadorBotoesNavegacao.observe(botaoGaleria);
+    observadorBotoesNavegacao.observe(botaoMercado);
 }
 
 function exibirBotaoMercado() {
