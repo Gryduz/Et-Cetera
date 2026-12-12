@@ -22,7 +22,8 @@
       "corpo": "É o Gato Primordial, é primordial pois vem primeiro.",
       "credito": "- Grydüz",
       "pixelsValidos": 126,
-      "peso": 46
+      "peso": 46,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFNJREFUOI1jYBjsgBFd4P/////hkoyMGPLEqsFQSCwgRw91ACGbcckzUdMwFAMpCQuUSIJx8MYWiYZSJaYwzPgPBeQYhOJlgjYRAJQG1SgYBbQAAPE5S8y+UoghAAAAAElFTkSuQmCC",
@@ -30,7 +31,8 @@
       "corpo": "O Sr. Sorrisa está feliz em te ver.",
       "credito": "- Grydüz",
       "pixelsValidos": 42,
-      "peso": 5
+      "peso": 5,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGpJREFUOI1jYBjsgBGf5P////+jKGZkxKseL0A3DJcYOmAix2CKDCQVsBByDanhhuFCRigg04GYsYzsSnSDKYp1YiKDpAgjVjHVDSU1WeHVgDVVUGIoRVkR2WB8rqZtTsEF8BUUFHt76AMAV1BP5DZDahEAAAAASUVORK5CYII=",
@@ -38,7 +40,8 @@
       "corpo": "Nunca vi imbu ser tão gostoso.",
       "credito": "- Ilustracella",
       "pixelsValidos": 51,
-      "peso": 10
+      "peso": 10,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHNJREFUOI21lEkOACEIBGX+/+f2MgdDFEqInDRAU+AyBjRJorG1hI4oKXaMWR36za8rBREtHpMP1GLXYhlF67Sz9VY8IvCJVy37OVE6JEyFkHjWFiaLRNvXJkto0+327edGqT5KbmZGAVLnk78yslJBmjQB3hEq6o4on8oAAAAASUVORK5CYII=",
@@ -46,7 +49,8 @@
       "corpo": "Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.",
       "credito": "- Grydüz",
       "pixelsValidos": 77,
-      "peso": 22
+      "peso": 22,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI2tVEEOwCAIo2b//3J3mYvBiuDGySCUUlCzhJFkJs7MDBUwANv4lqr6AFWYbtn18w50yZAkMy0esfO+cuurBCXBMVgW9MoCKz0BINR61KibuouKT1OOFrmziWRpPngVqAqOhbv/fQEjWMQg0o0k5WLjMeX3jGQLJ2/U50wYarIV0DAvC65WSS52NKBfPwwT7D//kQp89N2sieN9N4lUcQAAAABJRU5ErkJggg==",
@@ -54,7 +58,8 @@
       "corpo": "A casa dos Illuminatis, eles estão de olho em nós.",
       "credito": "- Grydüz",
       "pixelsValidos": 96,
-      "peso": 31
+      "peso": 31,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIBJREFUOI3N1M0OgCAMA+CW+P6vXE8mBMoYPwd3xPFZpoEISpLcOkmO9tgHDoqQEDzBOrDFVqAOvIEBQHHYSRW3uJsOAMrNdJJkE57Uf8FvdBZcnWvdf/3IjBJlfp96L0k+mWYHD0PMGrL1vTS8HFaxDtxB23GkL9gMNgRncPT1X8NZUAhNyNXVAAAAAElFTkSuQmCC",
@@ -62,7 +67,8 @@
       "corpo": "Ela sempre fala a verdade.",
       "credito": "- Grydüz",
       "pixelsValidos": 156,
-      "peso": 60
+      "peso": 60,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJZJREFUOI2llFEOwCAMQmHx/ldmPzMxtVWcfJr6SqWRGCRJAECS8SyeV2rxUtbAhQHAU8H+qq2cdVcnTekUu+MCwOMUnTicgNHNibsJeAtDFUomd4WsUCJEkiqoFcrocGegBGYOMpg+bYF9rAy8arYMJfssdrpa7Cx5e21WDcYJ7JQrxeeYHMaCbFyS9f5qUOXi6nO41Qth9nQUryAUswAAAABJRU5ErkJggg==",
@@ -70,7 +76,8 @@
       "corpo": "\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"",
       "credito": "- Grydüz",
       "pixelsValidos": 191,
-      "peso": 77
+      "peso": 77,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI1jYBjM4P////8H1gCqAmJdw0R7p6CB/1CAzqaKwZTIU66BVIDLAiZcEvhchBymWCXJ8Q5OPZSGDdn66ZbN0C0iK6egRwpGJFHincFV4jBgcRHNXQgApVJ3j2tWvMMAAAAASUVORK5CYII=",
@@ -78,7 +85,8 @@
       "corpo": "Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.",
       "credito": "- Grydüz",
       "pixelsValidos": 33,
-      "peso": 1
+      "peso": 1,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI3NlEEKACAIBLX//3m7RERYlsbS3IxlLItEfke9AAD0sKqbP5ZZdUp2Ki3hjizhlsgMubdsST14O0RjlI5r17KbOt1gB/cdyjS/Z7JVbcE7cvS3eU4FdD9jtF5x+c4AAAAASUVORK5CYII=",
@@ -86,7 +94,8 @@
       "corpo": "Famoso pela sua atuação em diversas animações em Flash ",
       "credito": "- Grydüz",
       "pixelsValidos": 38,
-      "peso": 3
+      "peso": 3,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGhJREFUOI3tk7EKACEMQxO5///l3uKBeGnN4OBgNjF5hZQCV8eJ1WdEBACQ5PiWoO55XNgcnH2lomuL7zgYRxNERwr2gwwZWfAKquBfpqlJ1uaSwS0zudAlMIOqRcg+q2nupbidX3l6ARbVb9cggkohAAAAAElFTkSuQmCC",
@@ -94,7 +103,8 @@
       "corpo": "Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.",
       "credito": "- Grydüz",
       "pixelsValidos": 61,
-      "peso": 15
+      "peso": 15,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAD5JREFUOI1j/P///38GKgIWYhUyMjIyElLz/////0wUOwkNjBo4aiAZgIWBhERLjIGD38ujBo4EAxmpXQUAANEgECM4qBTBAAAAAElFTkSuQmCC",
@@ -102,7 +112,8 @@
       "corpo": "É um tabuleiro de xadrez para principiantes.",
       "credito": "- Grydüz",
       "pixelsValidos": 238,
-      "peso": 100
+      "peso": 100,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJFJREFUOI3tk7sWgDAMQsX//2dcTI1IYhePDmZs4ebVLsvXA90lSVoTUPrsRYAqX+RxYIiwBc2AcQdKptBfxpDBIMkOpIlIRkUWvOqBtlEko+oj1jDoxV455DyS6OxHJ6heB4DRXhZEu5XnNEMVKbSCZf/Ycgd17VlYnoVuu/gkNlHa/EMP2wj78o4q5zL/8W5sprqOAEccSjQAAAAASUVORK5CYII=",
@@ -110,7 +121,8 @@
       "corpo": "É a janela da alma.",
       "credito": "- Grydüz",
       "pixelsValidos": 104,
-      "peso": 35
+      "peso": 35,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJNJREFUOI2dkzkOwDAIBAHl/1/eNImEEcthqsTgYXyJDAMAJnW6BalqOYcmK6MKahtYZ5caZrAIAgAGt1h4Y5UabmHMMt3DG7MDuL0aLZDB8AWbnOWMTfDj01ciImLeaLrUqpl5kE/eNKLdJ0v0dYcIK/b/naG/kw8riqc9Aa8CLlieGrJn1R3e2rAy/7/pHk4jWr9n15fqctfXEwAAAABJRU5ErkJggg==",
@@ -118,7 +130,8 @@
       "corpo": "Juntando 8 fatias, você ganha o direito de fazer um pedido!",
       "credito": "- Grydüz",
       "pixelsValidos": 113,
-      "peso": 40
+      "peso": 40,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAI9JREFUOI2tlVEOgDAIQ+3i/a9cf2aCCJRN+XM82pItEUdRJBmdA0A2EzYyoY7w66Arlok+PkjyBpSw5azoiMRWE1rz0MWaVOk8CwAjGvhSUKv6lIptJcSsVsTqNqOe4k8FrYaQK9vhjjFW00lB5ewvQ7H/v8PKOXsqFTv8wVaqapazlEiXa8FVv1xz5xdwAY4/j+NbYUgkAAAAAElFTkSuQmCC",
@@ -126,7 +139,8 @@
       "corpo": "O consumo de alimentos com esse símbolo deve ser evitado.",
       "credito": "- Grydüz",
       "pixelsValidos": 192,
-      "peso": 78
+      "peso": 78,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGFJREFUOI3tlMEKwCAMQ1PZ//9ydlERdTQVBx7MscRnKhhgswwASLIOzCwC6M8+XwYP3IKGhJ7JU3v5kCIKlZ+IWeq8KEXSKLrACzwBuP3r/VMOM9BKfU37UG2P4lvdStYLAr88EbndiQAAAAAASUVORK5CYII=",
@@ -134,7 +148,8 @@
       "corpo": "Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.",
       "credito": "- Grydüz",
       "pixelsValidos": 124,
-      "peso": 45
+      "peso": 45,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHVJREFUOI3tlMEOgCAMQzfj//9yvUhiyFrGxtHepHmlyXBuRADAPCVXYe4e+lsFhrHTkDLfg2wgZeaATCBlIngVyBgvTzMYGADQJuoixVyVdkp/YF+3MiuTPvqoQ7P1y80f7YVgavUkAkMGr7JhK+bocjAzewDn679fyYL/kQAAAABJRU5ErkJggg==",
@@ -142,7 +157,8 @@
       "corpo": "Não sei dizer qual face do cubo está na frente... Eu estou com medo.",
       "credito": "- Grydüz",
       "pixelsValidos": 122,
-      "peso": 44
+      "peso": 44,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIdJREFUOI2tlFESgCAIRIXp/lemn2gYEliM/SpZnoHkWoVERJA1FVfAUcmjKLZbpwz2mojIv6tHn1tAC7ExDwuVNb3tQ2GR//JBXwbSSyt2iVhPEpVz+DnF6YOo8ngNlhvu8jvvBBjlsJZ7+JH7nbqw0etrN/wfYGO0So+ODWRGBJdsf+GshzczIYnCMAc8MAAAAABJRU5ErkJggg==",
@@ -150,7 +166,8 @@
       "corpo": "Come folhas secas e observa os humanos.",
       "credito": "- Grydüz",
       "pixelsValidos": 66,
-      "peso": 17
+      "peso": 17,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
@@ -158,7 +175,8 @@
       "corpo": "É feio ficar apontando.",
       "credito": "- Grydüz",
       "pixelsValidos": 92,
-      "peso": 29
+      "peso": 29,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIhJREFUOI21VEkSwCAIE/7/5/aiM1CBRNrmxLAT0DEIXBOMrzDJXIBIGaPdTjJ/tcasK9S5lSVSdrCocHx0k1peN4LREpDdLaWqXOmcParKBGYx+nYZzyLlyB0oGu0EEiVzR5oUq3zKkSN+Eef/HfZXTy8dWSZY/YJax0hGHW0yCjz9YCmcfLw3ODNwDFye1JMAAAAASUVORK5CYII=",
@@ -166,7 +184,8 @@
       "corpo": "Mais uma peça da Grande Máquina.",
       "credito": "- Grydüz",
       "pixelsValidos": 184,
-      "peso": 74
+      "peso": 74,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJlJREFUOI3NlFEOhDAIRJmN978y/mwbxBlQUxNJjIW2zykFzRYbouPubA0LgsQMgG3FxwYob/b/Q6G/m7ARg1BOgRUsg09QpbCDSWgGuhhny3PTZwqR3koZG8sjP7ZVwJnL5QqrwrbmYozlOQORuuBq+cw9XadE34XiQ4wdGaRfWT8bm1M5HIuqHNJ0dJcSN8k/TLTPFvZ7wB1OnB4zqGvIAQAAAABJRU5ErkJggg==",
@@ -174,7 +193,8 @@
       "corpo": "Uh, isso é meio constrangedor...",
       "credito": "- Ilustracella",
       "pixelsValidos": 66,
-      "peso": 17
+      "peso": 17,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI3NlEESgiEIhR+cKE+Wmy6Rm27WkWjFPw0BP9I009upzw8UFPh3EQDcrxcAwO3xFGtYc1C0+d2vPvYWo03ZvI7ZM58pC7INjGCqElAhZzBUirKjNQexnfgG9pGhaidTmwQBgIiIXaxAvROFRakc3wvKmaEDbTV2BnWL4kWu6Gib6F12xNjsvzUHZf72HVpo2tho/I0/0ws6j1wFizKrTwAAAABJRU5ErkJggg==",
@@ -182,7 +202,8 @@
       "corpo": "Parece mingau!",
       "credito": "- Ilustracella",
       "pixelsValidos": 209,
-      "peso": 86
+      "peso": 86,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJlJREFUOI2tlEsOgDAIRKHx/lfGVRucDp/GzkYr8IBAFbksFRExs3m2+c3JvC/RilFVGSxBEhgWNYXACJIl+iTLgAxmwfvyGcQYwbBKWvUgxs4QQmHLFUzBrwRmsJbdA9NWiKg/DqWqbipsfRCnrii0Wuwu9Bpw01/gdnNuTFn9E29KFxpuBZtyBrVqxR44KwSh2M/3dN3O9AIAmyMlDramDQAAAABJRU5ErkJggg==",
@@ -190,7 +211,8 @@
       "corpo": "Espero que seja água...",
       "credito": "- Ilustracella",
       "pixelsValidos": 70,
-      "peso": 19
+      "peso": 19,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
@@ -198,7 +220,8 @@
       "corpo": "Seus olhos estão cheios de avareza.",
       "credito": "- Grydüz",
       "pixelsValidos": 138,
-      "peso": 52
+      "peso": 52,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
@@ -206,7 +229,8 @@
       "corpo": "Apesar do cheiro delicioso, não pode aplicar no sovaco.",
       "credito": "- Grydüz",
       "pixelsValidos": 111,
-      "peso": 1
+      "peso": 39,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAALpJREFUOI2tksERwyAMBDnGBYXKwscpInycypyOyCcwQpYAMb6nR1qfuHNuUfkv/t2vAil4CHw/H+rCSBdggdGTRlA6Cwm2H+cFAAAUoMHrkAYroNnTN8fezOKGz1Zg0X6cGQBm3XCYoyfnnE0wDdikbK2IpOViS+4qsOcsxSAuOtI/GurQodZJzYSn9BQDeo4k8flNH22XuNMCen2+rXtrsloYRaaURzATcLb0vvfXFAMAIMVgfprb9AOEAH2EeLsgGQAAAABJRU5ErkJggg==",
@@ -214,7 +238,8 @@
       "corpo": "Vou chama-lo de \"Saint Peter\".",
       "credito": "- Grydüz",
       "pixelsValidos": 193,
-      "peso": 1
+      "peso": 78,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAH5JREFUOI29VEEOwCAIk2X//zK7zIWRAtWw9SZILRWVUUBV1a5FRLL9adKTMaRhwpJNAhTzODKFvrBqlyJsQ+RflUsVosKMrCRsh96I1ggnS8yKKMdg9aV87yHyiY0N1PKKXwNY0N5yeMv25KkaxbbAzN8jhCF7Ffw9Nu0/9gWs9mvirI6EuAAAAABJRU5ErkJggg==",
@@ -222,7 +247,8 @@
       "corpo": "Me sinto seguro.",
       "credito": "- Grydüz",
       "pixelsValidos": 104,
-      "peso": 1
+      "peso": 35,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
@@ -230,7 +256,8 @@
       "corpo": "Espreme até a última moeda.",
       "credito": "- Grydüz",
       "pixelsValidos": 165,
-      "peso": 1
+      "peso": 65,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHBJREFUOI3Fk0ESwCAIA03//+f00kMHERKnU3NEWIIoRiGSzOIAsKpJD1YgBTwFIuxdlDWK0MtxkDmKTUqg4iiqBO5oAnYOOtnF3TV8PrLlUFmSDFQ3LgGd59MCq59jA13YOLLlHZf/i4+U3DMjOw5v12RIEKUwdQYAAAAASUVORK5CYII=",
@@ -238,7 +265,8 @@
       "corpo": "Ué?",
       "credito": "- Grydüz",
       "pixelsValidos": 105,
-      "peso": 1
+      "peso": 36,
+      "revelacaoFixaVigesima": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGRJREFUOI3lk8EOwCAIQ6n//8/dyUSXimTIYbFHbeEh0eyXIskTnjplCFsJkersUUY8pgwqEPHUEXoUUbLtUkgSAKJEU8Ee6AU8GreJGil9n/lKy+yO5LM/8wRQh2NQhl5Lu1wP4TencNfpdQ8AAAAASUVORK5CYII=",
@@ -246,7 +274,17 @@
       "corpo": "Aí já virou palhaçada.",
       "credito": "- Grydüz",
       "pixelsValidos": 55,
-      "peso": 1
+      "peso": 12,
+      "revelacaoFixaVigesima": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSwCAIQ0nvf+d0paMUKh+zZPTJJwgREZIUJQDQsYhAkgBgQSvgedgDVqBTXKTjUcZzNSMP2NEHqLMb5WbK3rRe1P1sQa3hRKC/zR8e9WDW8I7TzBo/ZI9jmQs07Lco9JoPx4OpjYjYJr1iLdtUoOVPwLVRFehBW0AL+gJ/knvKi987+AAAAABJRU5ErkJggg==",
+      "titulo": "Pincel",
+      "corpo": "Você pinta como eu pinto?",
+      "credito": "- Grydüz",
+      "pixelsValidos": 117,
+      "peso": 42,
+      "revelacaoFixaVigesima": true
     }
   ],
   "dialogosSegundaImagem": [
@@ -642,12 +680,16 @@
     "Me sinto seguro.": "I feel safe.",
     "Valor das obras": "Artwork value",
     "Aumenta o valor das obras em 5% por unidade comprada.": "Increases artwork value by 5% per unit purchased.",
-    "Mão visível do mercado": " Vinvisible hand",
+    "Mão visível do mercado": "Visible hand",
     "Espreme até a última moeda.": "Squeeze out every last coin.",
     "?": "?",
     "Ué?": "What?",
     "Aí já virou palhaçada.": "Now this became a joke.",
-    "Palhaço": "Clown"
+    "Palhaço": "Clown",
+    "Pincel": "Paint Brush",
+    "TELA": "CANVAS",
+    "PRETO": "BLACK",
+    "BRANCO": "WHITE"
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {
