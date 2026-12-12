@@ -2766,8 +2766,6 @@ function tentarAvancarImagemRepetidaAutomaticamente() {
         !movimentoFinalIniciado &&
         imagemJaFoiRevelada(imagemAtualDataURL) &&
         !mensagemSegundaImagem.classList.contains("visivel") &&
-        getComputedStyle(telaGaleria).display === "none" &&
-        getComputedStyle(telaMercado).display === "none" &&
         getComputedStyle(apresentacaoObraGaleria).display === "none";
 
     if (!podeAvancar() || aguardandoAvancoAutomaticoRepetida) return;
