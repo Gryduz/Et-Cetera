@@ -1346,6 +1346,7 @@ let pixelsAutomaticosAgendados = 0;
 let proximaRevelacaoAutomaticaEm = 0;
 let pixelsAutomaticosPendentes = 0;
 let processadorRevelacaoAutomatica = null;
+let aguardandoAvancoAutomaticoRepetida = false;
 let workerTemporizadoresVenda = null;
 const callbacksTemporizadoresVenda = new Map();
 let proximoIdTemporizadorVenda = 0;
@@ -2750,6 +2751,35 @@ function quantidadePixelsAutomaticosComprados() {
     return quantidadeEngrenagensCompradas() * (1 + potenciaPixelsPorEngrenagem());
 }
 
+function tentarAvancarImagemRepetidaAutomaticamente() {
+    const podeAvancar = () =>
+        imagemConcluida() &&
+        etapaImagemAtual === "revelando" &&
+        imagensJaApresentadas.has(imagemAtualDataURL) &&
+        !mensagemSegundaImagem.classList.contains("visivel") &&
+        getComputedStyle(telaGaleria).display === "none" &&
+        getComputedStyle(telaMercado).display === "none" &&
+        getComputedStyle(apresentacaoObraGaleria).display === "none";
+
+    if (!podeAvancar() || aguardandoAvancoAutomaticoRepetida) return;
+    aguardandoAvancoAutomaticoRepetida = true;
+
+    const aguardarFadeFinal = () => {
+        if (!podeAvancar()) {
+            aguardandoAvancoAutomaticoRepetida = false;
+            return;
+        }
+        if (animacaoFadeAtiva) {
+            requestAnimationFrame(aguardarFadeFinal);
+            return;
+        }
+        aguardandoAvancoAutomaticoRepetida = false;
+        iniciarMovimentoFinal();
+    };
+
+    requestAnimationFrame(aguardarFadeFinal);
+}
+
 function iniciarTemporizadorRevelacaoAutomatica() {
     const quantidade = quantidadePixelsAutomaticosComprados();
     if (quantidade === pixelsAutomaticosAgendados && temporizadorRevelacaoAutomatica) return;
@@ -2773,15 +2803,7 @@ function iniciarTemporizadorRevelacaoAutomatica() {
         }
 
         if (imagemConcluida()) {
-            const jogoEstaEmUmaAbaInterna =
-                getComputedStyle(telaGaleria).display !== "none" ||
-                getComputedStyle(telaMercado).display !== "none" ||
-                getComputedStyle(apresentacaoObraGaleria).display !== "none";
-            if (
-                imagensJaApresentadas.has(imagemAtualDataURL) &&
-                !mensagemSegundaImagem.classList.contains("visivel") &&
-                !jogoEstaEmUmaAbaInterna
-            ) iniciarMovimentoFinal();
+            tentarAvancarImagemRepetidaAutomaticamente();
             return;
         }
 
@@ -2807,33 +2829,7 @@ function iniciarTemporizadorRevelacaoAutomatica() {
         pixelsAutomaticosPendentes--;
         revelarPixels(1);
 
-        const imagemRepetidaConcluida = imagemConcluida() &&
-            imagensJaApresentadas.has(imagemAtualDataURL);
-        if (
-            imagemRepetidaConcluida &&
-            !mensagemSegundaImagem.classList.contains("visivel") &&
-            getComputedStyle(telaGaleria).display === "none" &&
-            getComputedStyle(telaMercado).display === "none" &&
-            getComputedStyle(apresentacaoObraGaleria).display === "none"
-        ) {
-            const aguardarFadeFinal = () => {
-                if (
-                    !imagemConcluida() ||
-                    etapaImagemAtual !== "revelando" ||
-                    !imagensJaApresentadas.has(imagemAtualDataURL) ||
-                    mensagemSegundaImagem.classList.contains("visivel")
-                ) return;
-
-                if (animacaoFadeAtiva) {
-                    requestAnimationFrame(aguardarFadeFinal);
-                    return;
-                }
-
-                iniciarMovimentoFinal();
-            };
-
-            requestAnimationFrame(aguardarFadeFinal);
-        }
+        tentarAvancarImagemRepetidaAutomaticamente();
     };
 
     // Verifica com frequência curta, mas revela um pixel por vez. Se a aba
