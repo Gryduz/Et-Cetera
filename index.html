@@ -1352,11 +1352,10 @@ let workerTemporizadoresVenda = null;
 const callbacksTemporizadoresVenda = new Map();
 let proximoIdTemporizadorVenda = 0;
 document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-        processadorRevelacaoAutomatica?.();
-        processarVendasAutomaticasVencidas();
-    }
+    if (document.visibilityState === "visible") retomarProcessosEmSegundoPlano();
 });
+window.addEventListener("focus", retomarProcessosEmSegundoPlano);
+window.addEventListener("pageshow", retomarProcessosEmSegundoPlano);
 const vendasAutomaticasEmAndamento = new Map();
 const obrasSendoVendidas = new Set();
 let imagemAtualDataURL = null;
@@ -2782,6 +2781,21 @@ function tentarAvancarImagemRepetidaAutomaticamente() {
     }, Date.now() + fadeRestanteMs);
 }
 
+function retomarProcessosEmSegundoPlano() {
+    if (document.visibilityState === "hidden") return;
+    processadorRevelacaoAutomatica?.();
+    processarVendasAutomaticasVencidas();
+
+    // O worker pode ter sido suspenso pelo navegador junto com a página.
+    // Reagenda o avanço ao voltar para a aba se a obra repetida já terminou.
+    if (imagemConcluida() && imagemJaFoiRevelada(imagemAtualDataURL) && !movimentoFinalIniciado) {
+        cancelarTemporizadorVenda(temporizadorAvancoAutomaticoRepetida);
+        temporizadorAvancoAutomaticoRepetida = null;
+        aguardandoAvancoAutomaticoRepetida = false;
+        tentarAvancarImagemRepetidaAutomaticamente();
+    }
+}
+
 function iniciarTemporizadorRevelacaoAutomatica() {
     const quantidade = quantidadePixelsAutomaticosComprados();
     if (quantidade === pixelsAutomaticosAgendados && temporizadorRevelacaoAutomatica) return;
@@ -2836,7 +2850,7 @@ function iniciarTemporizadorRevelacaoAutomatica() {
 
     // Verifica com frequência curta, mas revela um pixel por vez. Se a aba
     // foi limitada em segundo plano, a fila pendente é recuperada gradualmente.
-    temporizadorRevelacaoAutomatica = window.setInterval(processadorRevelacaoAutomatica, 50);
+    temporizadorRevelacaoAutomatica = window.setInterval(processadorRevelacaoAutomatica, 16);
 }
 
 
