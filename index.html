@@ -1,3 +1,4 @@
+Warning: fsp was declared with const; use let for reassignable variables.
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -1111,7 +1112,7 @@ const textosInterface = {
     discoveredPixelArt: "Discovered pixel art", sellThisArtwork: "Sell this artwork for {value} coins",
     buyThisItem: "Buy {name} for {price} coins", pixelPerClick: "Pixels per click",
     automaticPixels: "Automatic pixels", automaticSales: "Automatic sales",
-    perFiveSeconds: "per 5 s", pixelsPerGear: "Pixels per Gear", coinLabel: "coins", itemIcon: "Icon of {name}"
+    perFiveSeconds: "per 5 s", pixelsPerGear: "Pixels per Gear", artworkValue: "Artwork value", coinLabel: "coins", itemIcon: "Icon of {name}"
 };
 function textoUI(chave) {
     const textoOriginal = ({
@@ -1124,7 +1125,7 @@ function textoUI(chave) {
         discoveredPixelArt: "Pixel art descoberta", sellThisArtwork: "Vender esta obra por {value} moedas",
         buyThisItem: "Comprar {name} por {price} moedas", pixelPerClick: "Pixel por clique",
         automaticPixels: "Pixels automáticos", automaticSales: "Vendas automáticas",
-        perFiveSeconds: "a cada 5 s", pixelsPerGear: "Pixels por Engrenagem", coinLabel: "moedas", itemIcon: "Ícone de {name}"
+        perFiveSeconds: "a cada 5 s", pixelsPerGear: "Pixels por Engrenagem", artworkValue: "Valor das obras", coinLabel: "moedas", itemIcon: "Ícone de {name}"
     })[chave] || chave;
     if (idiomaJogo !== "en") return textoOriginal;
     return traducoesConfiguradas[textoOriginal] || textosInterface[chave] || chave;
@@ -1184,6 +1185,8 @@ const conteudoPadraoIngles = new Map([
     ["Revela +1 pixel automaticamente a cada 5 segundos.", "Automatically reveals +1 pixel every 5 seconds."],
     ["Aumenta os pixels revelados por cada Engrenagem.", "Increases the pixels revealed by each Gear."],
     ["Pixels por Engrenagem", "Pixels per Gear"],
+    ["Aumenta o valor das obras em 5% por unidade comprada.", "Increases artwork value by 5% per unit purchased."],
+    ["Valor das obras", "Artwork value"],
     ["\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"", "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\""],
     ["O primeiro item chama Clique poderoso", "The first item is called Powerful Click"]
 ].map(([portugues, ingles]) => [chaveTextoTraduzivel(portugues), ingles]));
@@ -1567,8 +1570,17 @@ function registrarRepeticaoParaVenda(imagem) {
     iniciarVendaAutomaticaSeNecessario();
 }
 
+function percentualValorizacaoObrasComprado() {
+    return historicoItensCompradosMercado.reduce((total, item) => {
+        if (item?.efeito !== "valorizacaoObras") return total;
+        return total + 5 * Math.max(1, Math.floor(Number(item.quantidade) || 1));
+    }, 0);
+}
+
 function obterValorObraMercado(src) {
-    if (valoresObrasMercado.has(src)) return valoresObrasMercado.get(src);
+    if (valoresObrasMercado.has(src)) {
+        return valoresObrasMercado.get(src).then(valorBase => valorBase * (1 + percentualValorizacaoObrasComprado() / 100));
+    }
 
     const calculo = new Promise(resolve => {
         const imagem = new Image();
@@ -1601,7 +1613,7 @@ function obterValorObraMercado(src) {
     });
 
     valoresObrasMercado.set(src, calculo);
-    return calculo;
+    return calculo.then(valorBase => valorBase * (1 + percentualValorizacaoObrasComprado() / 100));
 }
 
 function formatarValorObraMercado(valor) {
@@ -2045,7 +2057,7 @@ function normalizarItensCompraMercado() {
     configuracao.itensCompraMercado = itens.map((item, indice) => {
         const nome = String(item?.nome || "Novo item");
         const correspondeCliquePoderoso = /^Clique poderoso(?:\s+[IVXLCDM]+)?$/i.test(nome.trim());
-        const efeitosConhecidos = ["pixelsPorClique", "pixelAutomatico", "potenciaPixelAutomatico", "vendaAutomatica"];
+        const efeitosConhecidos = ["pixelsPorClique", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras", "vendaAutomatica"];
         const efeito = efeitosConhecidos.includes(item?.efeito)
             ? item.efeito
             : (migrandoEfeitosAntigos && correspondeCliquePoderoso ? "pixelsPorClique" : "nenhum");
@@ -2063,12 +2075,12 @@ function normalizarItensCompraMercado() {
                 : (item?.descricao == null
                 ? (efeito === "pixelsPorClique"
                     ? "Revela 1 pixel extra a cada clique."
-                    : (efeito === "pixelAutomatico" ? "Revela +1 pixel automaticamente a cada 5 segundos." : (efeito === "potenciaPixelAutomatico" ? "Aumenta os pixels revelados por cada Engrenagem." : "")))
+                    : (efeito === "pixelAutomatico" ? "Revela +1 pixel automaticamente a cada 5 segundos." : (efeito === "potenciaPixelAutomatico" ? "Aumenta os pixels revelados por cada Engrenagem." : (efeito === "valorizacaoObras" ? "Aumenta o valor das obras em 5% por unidade comprada." : ""))))
                 : String(item.descricao)),
             icone: String(item?.icone || ""),
             preco: Math.max(0, Math.floor(Number(item?.preco) || 0)),
             efeito,
-            quantidade: ["vendaAutomatica", "pixelAutomatico", "potenciaPixelAutomatico"].includes(efeito)
+            quantidade: ["vendaAutomatica", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras"].includes(efeito)
                 ? Math.max(1, Math.floor(Number(item?.quantidade) || 1))
                 : 1
         };
@@ -3527,6 +3539,13 @@ function mostrarOfertaCompraMercado() {
             efeito.className = "efeito-oferta-compra";
             efeito.textContent = `${textoUI("pixelsPerGear")}: ${potenciaAtual} > ${potenciaAtual + quantidadeDoItem}`;
             detalhes.append(efeito);
+        } else if (item.efeito === "valorizacaoObras") {
+            const percentualAtual = percentualValorizacaoObrasComprado();
+            const quantidadeDoItem = Math.max(1, Math.floor(Number(item.quantidade) || 1));
+            const efeito = document.createElement("span");
+            efeito.className = "efeito-oferta-compra";
+            efeito.textContent = `${textoUI("artworkValue")}: ${100 + percentualAtual}% > ${100 + percentualAtual + quantidadeDoItem * 5}%`;
+            detalhes.append(efeito);
         } else if (item.efeito === "vendaAutomatica") {
             const vendasAtuais = quantidadeVendasAutomaticasCompradas();
             const quantidadeDoItem = Math.max(1, Math.floor(Number(item.quantidade) || 1));
@@ -3538,7 +3557,7 @@ function mostrarOfertaCompraMercado() {
         const comprar = document.createElement("button");
         comprar.type = "button";
         comprar.className = "botao-comprar-oferta botao-base";
-        comprar.disabled = moedasMercado < item.preco || !["pixelsPorClique", "pixelAutomatico", "potenciaPixelAutomatico", "vendaAutomatica"].includes(item.efeito);
+        comprar.disabled = moedasMercado < item.preco || !["pixelsPorClique", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras", "vendaAutomatica"].includes(item.efeito);
         comprar.setAttribute("aria-label", textoUI("buyThisItem").replace("{name}", traduzirConteudo(item.nome)).replace("{price}", item.preco.toLocaleString(localidadeJogo)));
         comprar.append(document.createTextNode(`${textoUI("buy").toUpperCase()} ${item.preco.toLocaleString(localidadeJogo)}`));
         const iconeMoeda = document.createElement("span");
