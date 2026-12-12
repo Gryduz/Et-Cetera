@@ -1346,8 +1346,14 @@ let pixelsAutomaticosAgendados = 0;
 let proximaRevelacaoAutomaticaEm = 0;
 let pixelsAutomaticosPendentes = 0;
 let processadorRevelacaoAutomatica = null;
+let workerTemporizadoresVenda = null;
+const callbacksTemporizadoresVenda = new Map();
+let proximoIdTemporizadorVenda = 0;
 document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") processadorRevelacaoAutomatica?.();
+    if (document.visibilityState === "visible") {
+        processadorRevelacaoAutomatica?.();
+        processarVendasAutomaticasVencidas();
+    }
 });
 const vendasAutomaticasEmAndamento = new Map();
 const obrasSendoVendidas = new Set();
@@ -1636,12 +1642,66 @@ function descricaoVendaAutomatica() {
     return `Vende automaticamente 1 obra repetida a cada ${segundos} ${segundos === 1 ? "segundo" : "segundos"}.`;
 }
 
-function venderObraRepetida(obra, valor, item) {
+function iniciarWorkerTemporizadoresVenda() {
+    if (workerTemporizadoresVenda || typeof Worker === "undefined") return workerTemporizadoresVenda;
+    try {
+        const codigo = `
+            const temporizadores = new Map();
+            self.onmessage = evento => {
+                const { tipo, id, prazo } = evento.data || {};
+                if (tipo === "cancelar") {
+                    clearTimeout(temporizadores.get(id));
+                    temporizadores.delete(id);
+                    return;
+                }
+                if (tipo !== "agendar") return;
+                clearTimeout(temporizadores.get(id));
+                const temporizador = setTimeout(() => {
+                    temporizadores.delete(id);
+                    self.postMessage({ id });
+                }, Math.max(0, prazo - Date.now()));
+                temporizadores.set(id, temporizador);
+            };
+        `;
+        const url = URL.createObjectURL(new Blob([codigo], { type: "text/javascript" }));
+        workerTemporizadoresVenda = new Worker(url);
+        URL.revokeObjectURL(url);
+        workerTemporizadoresVenda.addEventListener("message", evento => {
+            const callback = callbacksTemporizadoresVenda.get(evento.data?.id);
+            callbacksTemporizadoresVenda.delete(evento.data?.id);
+            callback?.();
+        });
+    } catch (erro) {
+        workerTemporizadoresVenda = null;
+    }
+    return workerTemporizadoresVenda;
+}
+
+function agendarTemporizadorVenda(callback, prazo) {
+    const worker = iniciarWorkerTemporizadoresVenda();
+    if (!worker) return window.setTimeout(callback, Math.max(0, prazo - Date.now()));
+    const id = ++proximoIdTemporizadorVenda;
+    callbacksTemporizadoresVenda.set(id, callback);
+    worker.postMessage({ tipo: "agendar", id, prazo });
+    return { workerId: id };
+}
+
+function cancelarTemporizadorVenda(temporizador) {
+    if (!temporizador) return;
+    if (typeof temporizador === "object" && Number.isFinite(temporizador.workerId)) {
+        workerTemporizadoresVenda?.postMessage({ tipo: "cancelar", id: temporizador.workerId });
+        callbacksTemporizadoresVenda.delete(temporizador.workerId);
+    } else {
+        window.clearTimeout(temporizador);
+    }
+}
+
+function venderObraRepetida(obra, valor, item, vendaAutomaticamente = false) {
     const indice = obrasRepetidasMercado.indexOf(obra);
     if (indice < 0 || obrasSendoVendidas.has(obra) || item?.classList.contains("vendendo")) return;
     const vendaAutomatica = vendasAutomaticasEmAndamento.get(obra);
     if (vendaAutomatica) {
-        if (vendaAutomatica.temporizador) window.clearTimeout(vendaAutomatica.temporizador);
+        cancelarTemporizadorVenda(vendaAutomatica.temporizador);
         vendasAutomaticasEmAndamento.delete(obra);
     }
     obra.sendoVendida = true;
@@ -1650,7 +1710,7 @@ function venderObraRepetida(obra, valor, item) {
         item.disabled = true;
         item.classList.add("vendendo");
     }
-    setTimeout(function() {
+    const concluirVenda = function() {
         const indiceAtual = obrasRepetidasMercado.indexOf(obra);
         if (indiceAtual < 0) {
             obrasSendoVendidas.delete(obra);
@@ -1663,7 +1723,12 @@ function venderObraRepetida(obra, valor, item) {
         mostrarObrasRepetidasParaVenda();
         salvarProgressoJogo();
         iniciarVendaAutomaticaSeNecessario();
-    }, 350);
+    };
+    if (vendaAutomaticamente) {
+        agendarTemporizadorVenda(concluirVenda, Date.now() + 350);
+    } else {
+        window.setTimeout(concluirVenda, 350);
+    }
 }
 
 function quantidadeVendasAutomaticasCompradas() {
@@ -1679,7 +1744,7 @@ function iniciarVendaAutomaticaSeNecessario() {
 
     for (const [obra, venda] of vendasAutomaticasEmAndamento) {
         if (obrasRepetidasMercado.includes(obra) && !obra.sendoVendida) continue;
-        if (venda.temporizador) window.clearTimeout(venda.temporizador);
+        cancelarTemporizadorVenda(venda.temporizador);
         vendasAutomaticasEmAndamento.delete(obra);
     }
 
@@ -1689,7 +1754,13 @@ function iniciarVendaAutomaticaSeNecessario() {
         if (vendasAutomaticasEmAndamento.size >= capacidadeDisponivel) break;
         if (obra.sendoVendida || vendasAutomaticasEmAndamento.has(obra)) continue;
 
-        const venda = { iniciouEm: Date.now(), temporizador: null };
+        const iniciouEm = Date.now();
+        const venda = {
+            iniciouEm,
+            venceEm: iniciouEm + obterTempoVendaAutomaticaSegundos() * 1000,
+            temporizador: null,
+            finalizando: false
+        };
         vendasAutomaticasEmAndamento.set(obra, venda);
         const indice = obrasRepetidasMercado.indexOf(obra);
         const botaoObra = listaObrasRepetidas.querySelector(`[data-obra-repetida="${indice}"]`);
@@ -1703,9 +1774,25 @@ function iniciarVendaAutomaticaSeNecessario() {
 }
 
 function agendarVendaAutomatica(obra, venda) {
-    venda.temporizador = window.setTimeout(async () => {
+    if (!Number.isFinite(venda.venceEm)) {
+        venda.venceEm = (venda.iniciouEm || Date.now()) + obterTempoVendaAutomaticaSegundos() * 1000;
+    }
+    venda.temporizador = agendarTemporizadorVenda(() => {
         venda.temporizador = null;
-        const valor = Math.round(await obterValorObraMercado(obra.imagem));
+        processarVendaAutomaticaVencida(obra, venda);
+    }, venda.venceEm);
+}
+
+function processarVendaAutomaticaVencida(obra, venda) {
+    if (
+        venda.finalizando ||
+        Date.now() < venda.venceEm ||
+        vendasAutomaticasEmAndamento.get(obra) !== venda
+    ) return;
+    venda.finalizando = true;
+
+    obterValorObraMercado(obra.imagem).then(valorObra => {
+        const valor = Math.round(valorObra);
         if (vendasAutomaticasEmAndamento.get(obra) !== venda) return;
         if (!obrasRepetidasMercado.includes(obra) || obra.sendoVendida) {
             vendasAutomaticasEmAndamento.delete(obra);
@@ -1714,14 +1801,26 @@ function agendarVendaAutomatica(obra, venda) {
         }
         const indiceAtual = obrasRepetidasMercado.indexOf(obra);
         const botaoAtual = indiceAtual >= 0 ? listaObrasRepetidas.querySelector(`[data-obra-repetida="${indiceAtual}"]`) : null;
-        venderObraRepetida(obra, valor, botaoAtual);
-    }, obterTempoVendaAutomaticaSegundos() * 1000);
+        venderObraRepetida(obra, valor, botaoAtual, true);
+    });
+}
+
+function processarVendasAutomaticasVencidas() {
+    const agora = Date.now();
+    for (const [obra, venda] of vendasAutomaticasEmAndamento) {
+        if (venda.venceEm > agora || venda.finalizando) continue;
+        cancelarTemporizadorVenda(venda.temporizador);
+        venda.temporizador = null;
+        processarVendaAutomaticaVencida(obra, venda);
+    }
 }
 
 function reiniciarCarregamentosVendaAutomatica() {
     for (const [obra, venda] of vendasAutomaticasEmAndamento) {
-        if (venda.temporizador) window.clearTimeout(venda.temporizador);
+        cancelarTemporizadorVenda(venda.temporizador);
         venda.iniciouEm = Date.now();
+        venda.venceEm = venda.iniciouEm + obterTempoVendaAutomaticaSegundos() * 1000;
+        venda.finalizando = false;
         const indice = obrasRepetidasMercado.indexOf(obra);
         const botaoObra = indice >= 0 ? listaObrasRepetidas.querySelector(`[data-obra-repetida="${indice}"]`) : null;
         botaoObra?.querySelector(".carregamento-venda-automatica")?.remove();
