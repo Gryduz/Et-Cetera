@@ -1347,6 +1347,7 @@ let proximaRevelacaoAutomaticaEm = 0;
 let pixelsAutomaticosPendentes = 0;
 let processadorRevelacaoAutomatica = null;
 let aguardandoAvancoAutomaticoRepetida = false;
+let temporizadorAvancoAutomaticoRepetida = null;
 let workerTemporizadoresVenda = null;
 const callbacksTemporizadoresVenda = new Map();
 let proximoIdTemporizadorVenda = 0;
@@ -2427,6 +2428,9 @@ function embaralhar(array) {
 }
 
 function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
+    cancelarTemporizadorVenda(temporizadorAvancoAutomaticoRepetida);
+    temporizadorAvancoAutomaticoRepetida = null;
+    aguardandoAvancoAutomaticoRepetida = false;
     imagemAtualDataURL = dataURL;
     etapaImagemAtual = "revelando";
 
@@ -2770,21 +2774,12 @@ function tentarAvancarImagemRepetidaAutomaticamente() {
 
     if (!podeAvancar() || aguardandoAvancoAutomaticoRepetida) return;
     aguardandoAvancoAutomaticoRepetida = true;
-
-    const aguardarFadeFinal = () => {
-        if (!podeAvancar()) {
-            aguardandoAvancoAutomaticoRepetida = false;
-            return;
-        }
-        if (animacaoFadeAtiva) {
-            requestAnimationFrame(aguardarFadeFinal);
-            return;
-        }
+    const fadeRestanteMs = Math.max(10, (Number(configuracao.velocidadeFade) || 0) * 1000);
+    temporizadorAvancoAutomaticoRepetida = agendarTemporizadorVenda(() => {
+        temporizadorAvancoAutomaticoRepetida = null;
         aguardandoAvancoAutomaticoRepetida = false;
-        iniciarMovimentoFinal();
-    };
-
-    requestAnimationFrame(aguardarFadeFinal);
+        if (podeAvancar()) iniciarMovimentoFinal();
+    }, Date.now() + fadeRestanteMs);
 }
 
 function iniciarTemporizadorRevelacaoAutomatica() {
