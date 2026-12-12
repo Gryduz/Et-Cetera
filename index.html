@@ -1769,6 +1769,18 @@ function identificadorObra(imagem) {
     return imagem.length + "-" + (hash >>> 0).toString(16);
 }
 
+function imagemEspecialDaTela() {
+    return (Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao : [])
+        .find(obra => obra?.revelacaoFixaVigesima === true && obra.imagem)?.imagem || null;
+}
+
+function obraEspecialDaTelaJaFoiRevelada() {
+    const imagem = imagemEspecialDaTela();
+    if (!imagem) return false;
+    const id = identificadorObra(imagem);
+    return obrasDescobertas.has(id) || imagensJaApresentadas.has(imagem) || imagensJaApresentadas.has(id);
+}
+
 const CHAVE_PROGRESSO_JOGO = "pixelmaniaProgressoJogo";
 const CHAVE_CONFIGURACAO_EDITOR_LOCAL = "pixelmania_config_editor_local";
 const CHAVE_OBRAS_PUBLICADAS = "pixelmaniaObrasPublicadas";
@@ -2116,7 +2128,7 @@ function restaurarProgressoJogo() {
         );
         segundaImagemDialogoConcluido = Boolean(salvo.segundaImagemDialogoConcluido);
         mercadoJaAberto = Boolean(salvo.mercadoJaAberto);
-        canvasDesbloqueado = Boolean(salvo.canvasDesbloqueado) || Number(salvo.numeroImagemNaSessao) > 20 || (Number(salvo.numeroImagemNaSessao) === 20 && ["final", "duplicada"].includes(salvo.etapaImagemAtual));
+        canvasDesbloqueado = obraEspecialDaTelaJaFoiRevelada();
         canvasJaPressionado = Boolean(salvo.canvasJaPressionado);
         pixelArtTela = Array.isArray(salvo.pixelArtTela) && salvo.pixelArtTela.length === 400
             ? salvo.pixelArtTela.map(pixel => Number(pixel) === 1 ? 1 : 0)
@@ -3523,11 +3535,6 @@ function iniciarMovimentoFinal() {
 
     movimentoFinalIniciado = true;
 
-    if (numeroImagemNaSessao >= 20) {
-        canvasDesbloqueado = true;
-        exibirBotaoCanvas();
-    }
-
     if (numeroImagemNaSessao >= 4) {
         exibirBotaoMercado();
     }
@@ -3541,6 +3548,11 @@ function iniciarMovimentoFinal() {
     // Registra a imagem como apresentada.
     imagensJaApresentadas.add(imagemAtualDataURL);
     registrarObraDescoberta(imagemAtualDataURL);
+
+    if (imagemAtualDataURL === imagemEspecialDaTela()) {
+        canvasDesbloqueado = true;
+        exibirBotaoCanvas();
+    }
 
     // Se já apareceu antes, faz apenas fade out e passa para a próxima.
     if (jaFoiApresentada) {
