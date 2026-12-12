@@ -1577,6 +1577,15 @@ function registrarObraDescoberta(imagem) {
     obrasDescobertas.add(identificadorObra(imagem));
 }
 
+function imagemJaFoiRevelada(imagem) {
+    if (!imagem) return false;
+    const id = identificadorObra(imagem);
+    return imagensJaApresentadas.has(imagem) ||
+        imagensJaApresentadas.has(id) ||
+        obrasDescobertas.has(id) ||
+        (numeroImagemNaSessao === 4 && imagemSegundaNaSessao === imagem);
+}
+
 function registrarRepeticaoParaVenda(imagem) {
     if (!imagem) return;
     obrasRepetidasMercado.push({ imagem });
@@ -2754,8 +2763,8 @@ function quantidadePixelsAutomaticosComprados() {
 function tentarAvancarImagemRepetidaAutomaticamente() {
     const podeAvancar = () =>
         imagemConcluida() &&
-        etapaImagemAtual === "revelando" &&
-        imagensJaApresentadas.has(imagemAtualDataURL) &&
+        !movimentoFinalIniciado &&
+        imagemJaFoiRevelada(imagemAtualDataURL) &&
         !mensagemSegundaImagem.classList.contains("visivel") &&
         getComputedStyle(telaGaleria).display === "none" &&
         getComputedStyle(telaMercado).display === "none" &&
@@ -2850,7 +2859,7 @@ function iniciarMovimentoFinal() {
     }
 
     // Verifica se esta imagem jÃ¡ teve sua primeira apariÃ§Ã£o.
-    const jaFoiApresentada = imagensJaApresentadas.has(imagemAtualDataURL);
+    const jaFoiApresentada = imagemJaFoiRevelada(imagemAtualDataURL);
     etapaImagemAtual = jaFoiApresentada ? "duplicada" : "final";
     recompensaNormalDisponivel = !jaFoiApresentada;
     if (jaFoiApresentada) botaoRecompensaFinal.style.display = "none";
