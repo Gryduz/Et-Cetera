@@ -223,6 +223,30 @@
       "credito": "- Grydüz",
       "pixelsValidos": 104,
       "peso": 1
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
+      "titulo": "Mão visível do mercado",
+      "corpo": "Espreme até a última moeda.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 165,
+      "peso": 1
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHBJREFUOI3Fk0ESwCAIA03//+f00kMHERKnU3NEWIIoRiGSzOIAsKpJD1YgBTwFIuxdlDWK0MtxkDmKTUqg4iiqBO5oAnYOOtnF3TV8PrLlUFmSDFQ3LgGd59MCq59jA13YOLLlHZf/i4+U3DMjOw5v12RIEKUwdQYAAAAASUVORK5CYII=",
+      "titulo": "?",
+      "corpo": "Ué?",
+      "credito": "- Grydüz",
+      "pixelsValidos": 105,
+      "peso": 1
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGRJREFUOI3lk8EOwCAIQ6n//8/dyUSXimTIYbFHbeEh0eyXIskTnjplCFsJkersUUY8pgwqEPHUEXoUUbLtUkgSAKJEU8Ee6AU8GreJGil9n/lKy+yO5LM/8wRQh2NQhl5Lu1wP4TencNfpdQ8AAAAASUVORK5CYII=",
+      "titulo": "Palhaço",
+      "corpo": "Aí já virou palhaçada.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 55,
+      "peso": 1
     }
   ],
   "dialogosSegundaImagem": [
@@ -337,7 +361,7 @@
       "nome": "Vendedor",
       "descricao": "Vende automaticamente 1 obra repetida a cada 20 segundos.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
-      "preco": 1000,
+      "preco": 500,
       "efeito": "vendaAutomatica",
       "quantidade": 1
     },
@@ -452,6 +476,42 @@
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
       "preco": 1050,
       "efeito": "potenciaPixelAutomatico",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797099145925",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796967471125",
+      "desbloqueiaApos2": "item-1796960466436",
+      "nome": "Mão visível do mercado",
+      "descricao": "Aumenta o valor das obras em 5% por unidade comprada.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
+      "preco": 500,
+      "efeito": "valorizacaoObras",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797099625456",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796960466436",
+      "desbloqueiaApos2": "",
+      "nome": "Vendedor II",
+      "descricao": "Vende automaticamente 1 obra repetida a cada 20 segundos.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
+      "preco": 550,
+      "efeito": "vendaAutomatica",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797100246774",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1797099145925",
+      "desbloqueiaApos2": "",
+      "nome": "Mão visível do mercado II",
+      "descricao": "Aumenta o valor das obras em 5% por unidade comprada.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
+      "preco": 550,
+      "efeito": "valorizacaoObras",
       "quantidade": 1
     }
   ],
@@ -579,7 +639,15 @@
     "Tilápia": "Tilapia",
     "Vou chama-lo de \"Saint Peter\".": "Magestic fish.",
     "Ankh": "Ankh",
-    "Me sinto seguro.": "I feel safe."
+    "Me sinto seguro.": "I feel safe.",
+    "Valor das obras": "Artwork value",
+    "Aumenta o valor das obras em 5% por unidade comprada.": "Increases artwork value by 5% per unit purchased.",
+    "Mão visível do mercado": " Vinvisible hand",
+    "Espreme até a última moeda.": "Squeeze out every last coin.",
+    "?": "?",
+    "Ué?": "What?",
+    "Aí já virou palhaçada.": "Now this became a joke.",
+    "Palhaço": "Clown"
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {
