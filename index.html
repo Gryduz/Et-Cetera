@@ -1343,6 +1343,12 @@ let itensCompradosMercado = new Set();
 let historicoItensCompradosMercado = [];
 let temporizadorRevelacaoAutomatica = null;
 let pixelsAutomaticosAgendados = 0;
+let proximaRevelacaoAutomaticaEm = 0;
+let pixelsAutomaticosPendentes = 0;
+let processadorRevelacaoAutomatica = null;
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") processadorRevelacaoAutomatica?.();
+});
 const vendasAutomaticasEmAndamento = new Map();
 const obrasSendoVendidas = new Set();
 let imagemAtualDataURL = null;
@@ -2651,29 +2657,65 @@ function iniciarTemporizadorRevelacaoAutomatica() {
     if (temporizadorRevelacaoAutomatica) window.clearInterval(temporizadorRevelacaoAutomatica);
     temporizadorRevelacaoAutomatica = null;
     pixelsAutomaticosAgendados = quantidade;
+    pixelsAutomaticosPendentes = 0;
+    processadorRevelacaoAutomatica = null;
     if (quantidade === 0) return;
 
-    // Mantém a produção total em +1 pixel por item a cada 5 s, distribuindo
-    // os pixels ao longo do intervalo para que não apareçam todos juntos.
+    // O relógio usa tempo real para compensar o limite de temporizadores
+    // aplicado pelos navegadores quando a página fica em outra aba.
     const intervaloEntrePixels = Math.max(50, 5000 / quantidade);
-    temporizadorRevelacaoAutomatica = window.setInterval(() => {
-        if (
-            !imagemCarregada ||
-            etapaImagemAtual !== "revelando" ||
-            imagemConcluida() ||
-            mensagemSegundaImagem.classList.contains("visivel") ||
-            getComputedStyle(telaGaleria).display !== "none" ||
-            getComputedStyle(telaMercado).display !== "none" ||
-            getComputedStyle(apresentacaoObraGaleria).display !== "none"
-        ) return;
+    proximaRevelacaoAutomaticaEm = Date.now() + intervaloEntrePixels;
 
+    processadorRevelacaoAutomatica = () => {
+        if (!imagemCarregada || etapaImagemAtual !== "revelando") {
+            proximaRevelacaoAutomaticaEm = Date.now() + intervaloEntrePixels;
+            pixelsAutomaticosPendentes = 0;
+            return;
+        }
+
+        if (imagemConcluida()) {
+            const jogoEstaEmUmaAbaInterna =
+                getComputedStyle(telaGaleria).display !== "none" ||
+                getComputedStyle(telaMercado).display !== "none" ||
+                getComputedStyle(apresentacaoObraGaleria).display !== "none";
+            if (
+                imagensJaApresentadas.has(imagemAtualDataURL) &&
+                !mensagemSegundaImagem.classList.contains("visivel") &&
+                !jogoEstaEmUmaAbaInterna
+            ) iniciarMovimentoFinal();
+            return;
+        }
+
+        if (
+            mensagemSegundaImagem.classList.contains("visivel") ||
+            getComputedStyle(apresentacaoObraGaleria).display !== "none"
+        ) {
+            // Diálogos e a apresentação de uma obra pausam a produção.
+            // Galeria e Mercado não pausam os pixels automáticos.
+            proximaRevelacaoAutomaticaEm = Date.now() + intervaloEntrePixels;
+            pixelsAutomaticosPendentes = 0;
+            return;
+        }
+
+        const agora = Date.now();
+        if (agora >= proximaRevelacaoAutomaticaEm) {
+            const pixelsVencidos = Math.floor((agora - proximaRevelacaoAutomaticaEm) / intervaloEntrePixels) + 1;
+            proximaRevelacaoAutomaticaEm += pixelsVencidos * intervaloEntrePixels;
+            pixelsAutomaticosPendentes += pixelsVencidos;
+        }
+
+        if (pixelsAutomaticosPendentes <= 0) return;
+        pixelsAutomaticosPendentes--;
         revelarPixels(1);
 
         const imagemRepetidaConcluida = imagemConcluida() &&
             imagensJaApresentadas.has(imagemAtualDataURL);
         if (
             imagemRepetidaConcluida &&
-            !mensagemSegundaImagem.classList.contains("visivel")
+            !mensagemSegundaImagem.classList.contains("visivel") &&
+            getComputedStyle(telaGaleria).display === "none" &&
+            getComputedStyle(telaMercado).display === "none" &&
+            getComputedStyle(apresentacaoObraGaleria).display === "none"
         ) {
             const aguardarFadeFinal = () => {
                 if (
@@ -2693,7 +2735,11 @@ function iniciarTemporizadorRevelacaoAutomatica() {
 
             requestAnimationFrame(aguardarFadeFinal);
         }
-    }, intervaloEntrePixels);
+    };
+
+    // Verifica com frequência curta, mas revela um pixel por vez. Se a aba
+    // foi limitada em segundo plano, a fila pendente é recuperada gradualmente.
+    temporizadorRevelacaoAutomatica = window.setInterval(processadorRevelacaoAutomatica, 50);
 }
 
 
