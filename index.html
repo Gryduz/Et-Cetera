@@ -1458,7 +1458,8 @@ function salvarProgressoJogo() {
             imagemAtualId: imagemAtualDataURL ? identificadorObra(imagemAtualDataURL) : null,
             pixelsRevelados: pixelsRevelados.map(({ x, y }) => [x, y]),
             etapaImagemAtual,
-            jaDeslizou,
+            jaDeslizou: quadradoJaMovidoUmaVez,
+            quadradoJaMovidoUmaVez,
             imagensJaApresentadas: [...imagensJaApresentadas].map(identificadorObra),
             obrasDescobertas: [...obrasDescobertas],
             obrasRepetidasMercado: obrasRepetidasMercado.map(obra => identificadorObra(obra.imagem)),
@@ -1501,6 +1502,7 @@ function restaurarProgressoJogo() {
         const imagemDoId = id => imagemPorId.get(id) || null;
         const idsParaImagens = lista => (Array.isArray(lista) ? lista : []).map(imagemDoId).filter(Boolean);
 
+        quadradoJaMovidoUmaVez = Boolean(salvo.quadradoJaMovidoUmaVez ?? salvo.jaDeslizou);
         numeroImagemNaSessao = Math.max(1, Number(salvo.numeroImagemNaSessao) || 1);
         sorteiosRealizados = Math.max(0, Number(salvo.sorteiosRealizados) || 0);
         indicesJaSorteados = Array.isArray(salvo.indicesJaSorteados) ? salvo.indicesJaSorteados.filter(i => Number.isInteger(i) && i >= 0 && i < obras.length) : [];
@@ -1888,7 +1890,7 @@ let pixelsBrancos = [];
 let pixelsRevelados = [];
 let quantidadeRevelada = 0;
 let imagemCarregada = false;
-let jaDeslizou = false;
+let quadradoJaMovidoUmaVez = false;
 let movimentoFinalIniciado = false;
 let animacaoFadeAtiva = false;
 let temporizadorTexto = null;
@@ -2197,7 +2199,7 @@ function aplicarConfiguracao() {
         configuracao.velocidadeFadeTextoFinal + "s"
     );
 
-    container.style.left = jaDeslizou
+    container.style.left = quadradoJaMovidoUmaVez
         ? configuracao.posicao + "%"
         : "50%";
 
@@ -2281,10 +2283,11 @@ function animarClique() {
 }
 
 function iniciarDeslizamentoQuadrado() {
-    if (jaDeslizou) return;
+    if (quadradoJaMovidoUmaVez) return;
 
-    jaDeslizou = true;
+    quadradoJaMovidoUmaVez = true;
     container.style.left = configuracao.posicao + "%";
+    salvarProgressoJogo();
 }
 
 function embaralhar(array) {
@@ -2312,7 +2315,7 @@ function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
     quantidadeRevelada = 0;
     imagemCarregada = false;
     movimentoFinalIniciado = false;
-    jaDeslizou = preservarPosicaoQuadrado;
+    quadradoJaMovidoUmaVez = quadradoJaMovidoUmaVez || preservarPosicaoQuadrado;
     animacaoFadeAtiva = false;
 
     clearTimeout(temporizadorTexto);
@@ -2335,7 +2338,7 @@ function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
     textoFinal.style.transition = "";
 
     container.style.opacity = "1";
-    container.style.left = preservarPosicaoQuadrado
+    container.style.left = quadradoJaMovidoUmaVez
         ? configuracao.posicao + "%"
         : "50%";
 
@@ -2403,7 +2406,7 @@ function carregarImagem(dataURL, preservarPosicaoQuadrado = false) {
             quantidadeRevelada = pixelsRevelados.length;
             etapaImagemAtual = progressoPendente.etapaImagemAtual || "revelando";
             movimentoFinalIniciado = etapaImagemAtual === "final" || etapaImagemAtual === "duplicada";
-            jaDeslizou = Boolean(progressoPendente.jaDeslizou) || movimentoFinalIniciado;
+            quadradoJaMovidoUmaVez = quadradoJaMovidoUmaVez || Boolean(progressoPendente.quadradoJaMovidoUmaVez ?? progressoPendente.jaDeslizou) || movimentoFinalIniciado;
             progressoParaRestaurar = null;
         }
 
@@ -3990,7 +3993,7 @@ if (modoTeste) {
 
 if (progressoSalvo) {
     conteudoImagemAtual = progressoSalvo.obra || configuracao;
-    carregarImagem(progressoSalvo.imagem, true);
+    carregarImagem(progressoSalvo.imagem, quadradoJaMovidoUmaVez);
 } else if (primeira) {
     conteudoImagemAtual = primeira;
 
