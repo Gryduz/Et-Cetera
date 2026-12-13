@@ -2167,7 +2167,7 @@ function restaurarProgressoJogo() {
             botaoMercado.style.display = "block";
             botaoMercado.style.opacity = "1";
         }
-        posicionarBotaoMercado();
+        posicionarBotoesNavegacao();
         if (canvasDesbloqueado) exibirBotaoCanvas();
         atualizarPulsacaoBotoesNavegacao();
 
@@ -3081,7 +3081,7 @@ function atualizarTextoFinal() {
     botaoAvancarDialogoMercado.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
     botaoGaleria.style.left = configuracao.posicaoHorizontalBotaoGaleria + "%";
     botaoGaleria.style.top = configuracao.posicaoVerticalBotaoGaleria + "%";
-    posicionarBotaoMercado();
+    posicionarBotoesNavegacao();
     gradeGaleria.style.setProperty("--gallery-item-size", (Number(configuracao.tamanhoObraGaleria) || 180) + "px");
     gradeGaleria.style.setProperty("--gallery-item-gap", (Number(configuracao.espacamentoObrasGaleria) || 0) + "px");
 }
@@ -4240,12 +4240,15 @@ function posicionarBotaoCanvas() {
     botaoCanvas.style.top = Math.max(8, topo) + "px";
 }
 
-window.addEventListener("resize", posicionarBotaoMercado);
-window.addEventListener("resize", posicionarBotaoCanvas);
-if (document.fonts?.ready) document.fonts.ready.then(() => requestAnimationFrame(posicionarBotaoMercado));
-if (document.fonts?.ready) document.fonts.ready.then(() => requestAnimationFrame(posicionarBotaoCanvas));
+function posicionarBotoesNavegacao() {
+    posicionarBotaoMercado();
+    posicionarBotaoCanvas();
+}
+
+window.addEventListener("resize", posicionarBotoesNavegacao);
+if (document.fonts?.ready) document.fonts.ready.then(() => requestAnimationFrame(posicionarBotoesNavegacao));
 if ("ResizeObserver" in window) {
-    const observadorBotoesNavegacao = new ResizeObserver(posicionarBotaoMercado);
+    const observadorBotoesNavegacao = new ResizeObserver(posicionarBotoesNavegacao);
     observadorBotoesNavegacao.observe(botaoGaleria);
     observadorBotoesNavegacao.observe(botaoMercado);
     observadorBotoesNavegacao.observe(botaoCanvas);
@@ -4254,14 +4257,15 @@ if ("ResizeObserver" in window) {
 function exibirBotaoMercado() {
     if (botaoMercado.style.display === "block") {
         atualizarPulsacaoBotoesNavegacao();
+        posicionarBotoesNavegacao();
         return;
     }
     botaoMercado.style.opacity = "0";
     botaoMercado.style.display = "block";
     atualizarPulsacaoBotoesNavegacao();
-    posicionarBotaoMercado();
+    posicionarBotoesNavegacao();
     requestAnimationFrame(() => {
-        posicionarBotaoMercado();
+        posicionarBotoesNavegacao();
         botaoMercado.style.opacity = "1";
     });
 }
@@ -4385,7 +4389,7 @@ function pararPulsoMercado() {
     salvarProgressoJogo();
 }
 
-window.addEventListener("resize", posicionarBotaoMercado);
+window.addEventListener("resize", posicionarBotoesNavegacao);
 botaoMercado.addEventListener("pointerdown", pararPulsoMercado);
 botaoMercado.addEventListener("click", evento => {
     evento.stopPropagation();
