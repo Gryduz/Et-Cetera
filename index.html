@@ -146,6 +146,18 @@ body {
     z-index: 4;
     background: transparent;
 }
+#tela-canvas.dialogo-tela-ativo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: transparent;
+}
+#tela-canvas.dialogo-publicar-ativo #dialogo-primeira-tela,
+#tela-canvas.dialogo-publicar-ativo #botao-avancar-dialogo-tela { z-index: 30; }
+#tela-canvas.dialogo-publicar-ativo #publicacao-canvas > * { visibility: hidden !important; }
+#tela-canvas.dialogo-publicar-ativo #publicacao-canvas { pointer-events: none; }
+#dialogo-primeira-tela { display: none; }
 
 #apresentacao-obra-galeria {
     position: fixed;
@@ -332,7 +344,24 @@ body {
 #canvas-pixelart .canvas-pixel.pixel-branco:active { background: #fff !important; border: 0 !important; color: #000 !important; transform: none !important; box-shadow: none !important; }
 
 .canvas-paleta { display: flex; justify-content: center; gap: 12px; }
-.canvas-limpar { margin-top: 2px; }
+.canvas-acoes { display: flex; justify-content: center; gap: 12px; }
+.botao-base.canvas-desfazer {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden;
+}
+.botao-base.canvas-desfazer img,
+.canvas-limpar-icone { display: block; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; image-rendering: pixelated; transform: none; }
+.botao-base.canvas-limpar { width: 52px !important; min-width: 52px !important; max-width: 52px !important; height: 52px !important; min-height: 52px !important; max-height: 52px !important; margin-top: 2px; padding: 0 !important; display: inline-grid !important; place-items: center !important; overflow: hidden; }
+.canvas-limpar-rotulo { display: none; }
+.canvas-limpar-icone { pointer-events: none; }
 .canvas-publicacao {
     position: absolute;
     inset: 0;
@@ -354,7 +383,6 @@ body {
 .publicacao-canvas-form textarea { width: 100%; color: #fff; background: #000; border: 2px solid #fff; border-radius: 0; padding: 12px; font: 12px/1.7 "Press Start 2P", cursive; }
 .publicacao-canvas-form textarea { min-height: 130px; resize: vertical; }
 .canvas-publicacao-acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; width: min(900px, 100%); margin: 24px auto 0; }
-.canvas-publicacao-feedback { display: none; width: min(900px, 100%); margin: 16px auto 0; color: #fff; font: 10px/1.8 "Press Start 2P", cursive; text-align: center; }
 .canvas-publicacao-voltar { position: absolute; top: 20px; left: 24px; }
 @media (max-width: 640px) {
     .canvas-publicacao { padding: 70px 14px max(90px, calc(env(safe-area-inset-bottom) + 78px)); }
@@ -404,7 +432,8 @@ body {
 }
 
 #saldo-mercado,
-#saldo-canvas {
+#saldo-canvas,
+#saldo-tela {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -482,7 +511,7 @@ body {
 
 .obra-repetida-mercado:hover { border-color: #fff; background: #000; }
 .obra-repetida-mercado:disabled { cursor: wait; opacity: 1; }
-.obra-repetida-mercado { transition: opacity 0.35s ease; }
+.obra-repetida-mercado { transition: opacity 0.175s ease; }
 .obra-repetida-mercado.vendendo,
 .obra-repetida-mercado.vendendo:hover { opacity: 0; }
 
@@ -659,6 +688,8 @@ body {
     font-family: "Press Start 2P", cursive;
     background: #000;
 }
+.dialogo-padrao.canvas-publicacao-feedback { display: none; }
+.canvas-publicacao-feedback p { margin: 0; padding: 10px; color: #fff; font: var(--body-font-size, 24px)/1.5 "Press Start 2P", cursive; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Padrão para novos diálogos: .dialogo-padrao + .botao-avanco-dialogo; texto a 35 ms por letra, segurar acelera para 5 ms, soltar não avança e clicar após concluir avança. O botão aparece desde o início e diálogo e botão somem ao fim da sequência. */
 
@@ -749,7 +780,8 @@ body {
 
 #personagem-falando-galeria,
 #personagem-dialogo-mercado,
-#personagem-segunda-imagem {
+#personagem-segunda-imagem,
+#personagem-dialogo-tela {
     display: none;
     position: absolute;
     left: 0;
@@ -762,6 +794,7 @@ body {
 
 #texto-intro-galeria,
 #texto-dialogo-mercado,
+#texto-dialogo-tela,
 #mensagem-segunda-imagem .texto-mensagem {
     max-height: 4.5em;
     overflow-x: hidden;
@@ -978,7 +1011,7 @@ body {
     #cabecalho-galeria,
     #cabecalho-mercado,
     #cabecalho-canvas { padding: 12px 12px 6px; font-size: 14px; }
-    #saldo-mercado, #saldo-canvas { margin-top: 8px; gap: 6px; font-size: 9px; }
+    #saldo-mercado, #saldo-canvas, #saldo-tela { margin-top: 8px; gap: 6px; font-size: 9px; }
     #canvas-pixelart { width: min(88vw, 48vh, 400px); }
     .canvas-conteudo { gap: 12px; margin-top: 14px; }
     .canvas-paleta { gap: 8px; }
@@ -1026,7 +1059,8 @@ body {
     .obra-galeria { width: 100%; height: auto; }
 
     #dialogo-primeira-galeria,
-    #dialogo-primeiro-mercado {
+    #dialogo-primeiro-mercado,
+    #dialogo-primeira-tela {
         left: 50%;
         bottom: max(92px, calc(env(safe-area-inset-bottom) + 82px));
         width: 92vw;
@@ -1043,7 +1077,8 @@ body {
 
     #personagem-falando-galeria,
     #personagem-dialogo-mercado,
-    #personagem-segunda-imagem {
+    #personagem-segunda-imagem,
+    #personagem-dialogo-tela {
         position: static;
         align-self: center;
         flex: 0 0 auto;
@@ -1054,6 +1089,7 @@ body {
 
     #texto-intro-galeria,
     #texto-dialogo-mercado,
+    #texto-dialogo-tela,
     #mensagem-segunda-imagem .texto-mensagem {
         padding-left: 0;
         font-size: clamp(12px, 3.8vw, 18px);
@@ -1061,7 +1097,8 @@ body {
     }
 
     #texto-intro-galeria,
-    #texto-dialogo-mercado {
+    #texto-dialogo-mercado,
+    #texto-dialogo-tela {
         display: block;
         max-height: none;
         overflow: visible;
@@ -1272,14 +1309,23 @@ body {
 <div id="tela-canvas" aria-label="Tela">
     <button id="botao-voltar-canvas" class="botao-base" type="button">VOLTAR</button>
     <h1 id="cabecalho-canvas">TELA</h1>
+    <p id="saldo-tela" aria-label="Moedas disponíveis" aria-live="polite"><span class="icone-moeda-mercado" aria-hidden="true"></span><span>: <span id="saldo-moedas-tela">0</span></span></p>
     <button id="botao-publicar-canvas" class="botao-base" type="button">PUBLICAR</button>
+    <div id="dialogo-primeira-tela" class="dialogo-padrao" aria-live="polite">
+        <img id="personagem-dialogo-tela" alt="">
+        <p id="texto-dialogo-tela"></p>
+    </div>
+    <button id="botao-avancar-dialogo-tela" class="botao-base botao-avanco-dialogo botao-quadrado" type="button" aria-label="Continuar diálogo">&gt;</button>
     <section class="canvas-conteudo" aria-label="Editor de pixel art">
         <div id="canvas-pixelart" role="group" aria-label="Grade de desenho de 20 por 20 pixels"></div>
         <div class="canvas-paleta" role="group" aria-label="Cores disponíveis">
             <button id="cor-canvas-preto" class="botao-base" type="button" aria-label="Preto" title="Preto" aria-pressed="false"></button>
             <button id="cor-canvas-branco" class="botao-base" type="button" aria-label="Branco" title="Branco" aria-pressed="true"></button>
         </div>
-        <button id="botao-limpar-canvas" class="botao-base canvas-limpar" type="button">LIMPAR</button>
+        <div class="canvas-acoes">
+            <button id="botao-desfazer-canvas" class="botao-base canvas-desfazer" type="button" aria-label="Desfazer (Ctrl+Z)" title="Desfazer (Ctrl+Z)" disabled><img src="Pixelarts/Retroceder.png" alt=""></button>
+            <button id="botao-limpar-canvas" class="botao-base canvas-limpar" type="button" aria-label="Limpar tela" title="Limpar tela"><span id="rotulo-botao-limpar-canvas" class="canvas-limpar-rotulo" aria-hidden="true">LIMPAR</span><img class="canvas-limpar-icone" src="Pixelarts/Reiniciar.png" alt=""></button>
+        </div>
     </section>
     <section id="publicacao-canvas" class="canvas-publicacao" aria-label="Publicação da arte">
         <button id="botao-voltar-publicacao-canvas" class="botao-base canvas-publicacao-voltar" type="button">VOLTAR</button>
@@ -1300,8 +1346,9 @@ body {
             <button id="botao-confirmar-publicacao-canvas" class="botao-base" type="button" disabled></button>
             <button id="botao-baixar-publicacao-canvas" class="botao-base" type="button">BAIXAR</button>
         </div>
-        <p id="estado-publicacao-canvas" class="canvas-publicacao-feedback" role="status">Obra publicada!</p>
     </section>
+    <div id="estado-publicacao-canvas" class="dialogo-padrao canvas-publicacao-feedback" role="status" aria-live="polite"><p id="texto-estado-publicacao-canvas">Obra publicada!</p></div>
+    <button id="botao-avancar-dialogo-publicacao-canvas" class="botao-base botao-avanco-dialogo botao-quadrado" type="button" aria-label="Continuar diálogo">&gt;</button>
     <div id="confirmacao-limpeza-canvas" class="confirmacao-limpeza-canvas" role="dialog" aria-modal="true" aria-labelledby="texto-confirmacao-limpeza" hidden>
         <div class="confirmacao-limpeza-conteudo">
             <p id="texto-confirmacao-limpeza">Tem certeza de que deseja limpar a tela?</p>
@@ -1379,7 +1426,7 @@ const idiomaJogo = ["pt", "en"].includes(idiomaForcado)
 const localidadeJogo = idiomaJogo === "en" ? "en-US" : "pt-BR";
 let traducoesConfiguradas = {};
 const textosInterface = {
-    gallery: "GALLERY", market: "MARKET", canvas: "CANVAS", game: "ARTWORKS", myArtworks: "MY ARTWORKS", publish: "PUBLISH", publishArtwork: "PUBLISH ARTWORK", editArtwork: "EDIT ARTWORK", deleteArtwork: "DELETE", saveChanges: "SAVE", deleteArtworkConfirm: "Are you sure you want to remove this artwork from the game?", publishedArtwork: "Artwork published!", download: "DOWNLOAD", title: "Title", description: "Description", author: "Author", usedPixels: "Pixels used", black: "BLACK", white: "WHITE", clear: "CLEAR", confirmClearCanvas: "Are you sure you want to clear the canvas?", cancel: "CANCEL", back: "BACK", sell: "SELL", buy: "BUY",
+    gallery: "GALLERY", market: "MARKET", canvas: "CANVAS", game: "ARTWORKS", myArtworks: "MY ARTWORKS", publish: "PUBLISH", publishArtwork: "PUBLISH ARTWORK", editArtwork: "EDIT ARTWORK", deleteArtwork: "DELETE", saveChanges: "SAVE", deleteArtworkConfirm: "Are you sure you want to remove this artwork from the game?", publishedArtwork: "Artwork published!", download: "DOWNLOAD", title: "Title", description: "Description", author: "Author", usedPixels: "Pixels used", black: "BLACK", white: "WHITE", clear: "CLEAR", undo: "UNDO", confirmClearCanvas: "Are you sure you want to clear the canvas?", cancel: "CANCEL", back: "BACK", sell: "SELL", buy: "BUY",
     revealed: "Artworks revealed", ownRevealed: "Own artworks revealed", availableCoins: "Available coins", buyOffers: "Offers to buy",
     purchasedIcons: "Purchased item icons", noRepeatedArt: "No duplicate artworks available to sell.",
     noBuyOffers: "There are no offers to buy yet.", reward: "REWARD", continue: "CONTINUE",
@@ -1392,7 +1439,7 @@ const textosInterface = {
 };
 function textoUI(chave) {
     const textoOriginal = ({
-        gallery: "GALERIA", market: "MERCADO", canvas: "TELA", game: "OBRAS", myArtworks: "MINHAS OBRAS", publish: "PUBLICAR", publishArtwork: "PUBLICAR ARTE", editArtwork: "EDITAR OBRA", deleteArtwork: "EXCLUIR", saveChanges: "SALVAR", deleteArtworkConfirm: "Tem certeza de que deseja excluir esta obra do jogo?", publishedArtwork: "Obra publicada!", download: "BAIXAR", title: "Título", description: "Descrição", author: "Autor", usedPixels: "Pixels usados", black: "PRETO", white: "BRANCO", clear: "LIMPAR", confirmClearCanvas: "Tem certeza de que deseja limpar a tela?", cancel: "CANCELAR", back: "VOLTAR", sell: "VENDER", buy: "COMPRAR",
+        gallery: "GALERIA", market: "MERCADO", canvas: "TELA", game: "OBRAS", myArtworks: "MINHAS OBRAS", publish: "PUBLICAR", publishArtwork: "PUBLICAR ARTE", editArtwork: "EDITAR OBRA", deleteArtwork: "EXCLUIR", saveChanges: "SALVAR", deleteArtworkConfirm: "Tem certeza de que deseja excluir esta obra do jogo?", publishedArtwork: "Obra publicada!", download: "BAIXAR", title: "Título", description: "Descrição", author: "Autor", usedPixels: "Pixels usados", black: "PRETO", white: "BRANCO", clear: "LIMPAR", undo: "DESFAZER", confirmClearCanvas: "Tem certeza de que deseja limpar a tela?", cancel: "CANCELAR", back: "VOLTAR", sell: "VENDER", buy: "COMPRAR",
         revealed: "Obras reveladas", ownRevealed: "Obras próprias reveladas", availableCoins: "Moedas disponíveis", buyOffers: "Ofertas para comprar",
         purchasedIcons: "Ícones dos itens comprados", noRepeatedArt: "Nenhuma obra repetida disponível para venda.",
         noBuyOffers: "Ainda não há ofertas para comprar.", reward: "RECOMPENSA", continue: "CONTINUAR",
@@ -1435,6 +1482,8 @@ const conteudoPadraoIngles = new Map([
     ["Você pode vender as obras por ■ clicando nelas aqui e usar ■ para comprar cositas depois.", "You can sell artworks here by clicking them, then use ■ to buy things."],
     ["Vou te dar o primeiro item de graça, mas depois você que se vire!", "I'll give you the first item for free, but after that, you're on your own!"],
     ["Nunca mais você vai poder dizer que nunca te dei nada.", "Now you can never say I didn't give you anything."],
+    ["Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.", "Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin."],
+    ["Aqui você pode publicar a obra que criou na Tela.", "Here you can publish the artwork you created on the Canvas."],
     ["O Sr. Sorrisa está feliz em te ver.", "Mr. Smiles is happy to see you."],
     ["Nunca vi imbu ser tão gostoso.", "I've never seen an imbu taste so good."],
     ["Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.", "He brightens your days whether you like it or not. There's no point hiding; give in."],
@@ -1501,9 +1550,9 @@ function aplicarIdiomaInterface() {
         "#botao-galeria": "gallery", "#botao-mercado": "market", "#botao-canvas": "canvas",
         "#cabecalho-mercado": "market", "#cabecalho-canvas": "canvas",
         "#botao-voltar-galeria": "back", "#botao-voltar-mercado": "back", "#botao-voltar-canvas": "back", "#botao-publicar-canvas": "publish",
-        "#botao-vender": "sell", "#botao-comprar": "buy", "#botao-limpar-canvas": "clear", "#texto-confirmacao-limpeza": "confirmClearCanvas", "#botao-cancelar-limpeza-canvas": "cancel",
+        "#botao-vender": "sell", "#botao-comprar": "buy", "#rotulo-botao-limpar-canvas": "clear", "#texto-confirmacao-limpeza": "confirmClearCanvas", "#botao-cancelar-limpeza-canvas": "cancel",
         "#botao-confirmar-limpeza-canvas": "clear",
-        "#titulo-publicacao-canvas": "publishArtwork", "#rotulo-titulo-publicacao": "title", "#rotulo-descricao-publicacao": "description", "#rotulo-autor-publicacao": "author", "#botao-voltar-publicacao-canvas": "back", "#botao-baixar-publicacao-canvas": "download", "#aba-galeria-jogo": "game", "#aba-galeria-pessoal": "myArtworks", "#estado-publicacao-canvas": "publishedArtwork",
+        "#titulo-publicacao-canvas": "publishArtwork", "#rotulo-titulo-publicacao": "title", "#rotulo-descricao-publicacao": "description", "#rotulo-autor-publicacao": "author", "#botao-voltar-publicacao-canvas": "back", "#botao-baixar-publicacao-canvas": "download", "#aba-galeria-jogo": "game", "#aba-galeria-pessoal": "myArtworks", "#texto-estado-publicacao-canvas": "publishedArtwork",
         "#botao-editar-obra-galeria": "editArtwork", "#titulo-editar-obra-galeria": "editArtwork", "#rotulo-titulo-edicao-obra": "title", "#rotulo-descricao-edicao-obra": "description", "#rotulo-autor-edicao-obra": "author", "#botao-cancelar-edicao-obra": "cancel", "#botao-excluir-obra-galeria": "deleteArtwork", "#botao-salvar-edicao-obra": "saveChanges", "#texto-confirmacao-exclusao-obra": "deleteArtworkConfirm", "#botao-cancelar-exclusao-obra": "cancel", "#botao-confirmar-exclusao-obra": "deleteArtwork",
         "#botao-recompensa-apresentacao-galeria": "reward", "#botao-recompensa-final": "reward",
         "#botao-continuar-apresentacao-galeria": "continue", "#botao-continuar": "continue",
@@ -1525,7 +1574,7 @@ function aplicarIdiomaInterface() {
     const contagem = document.getElementById("contagem-galeria");
     if (contagem) contagem.textContent = `${textoUI("revealed")}: 0 / 0`;
     const rotulos = [
-        ["#tela-galeria", "gallery"], ["#tela-mercado", "market"], ["#tela-canvas", "canvas"], ["#saldo-mercado", "availableCoins"], ["#saldo-canvas", "availableCoins"],
+        ["#tela-galeria", "gallery"], ["#tela-mercado", "market"], ["#tela-canvas", "canvas"], ["#saldo-mercado", "availableCoins"], ["#saldo-canvas", "availableCoins"], ["#saldo-tela", "availableCoins"],
         ["#grade-galeria", "galleryWorks"], ["#lista-ofertas-compra-mercado", "buyOffers"],
         ["#itens-comprados-mercado", "purchasedIcons"], ["#imagem-apresentacao-galeria", "selectedArtwork"],
         ["#botao-avancar-intro-galeria", "continue"], ["#botao-avancar-dialogo-mercado", "continueDialog"],
@@ -1580,6 +1629,12 @@ const configuracaoPadrao = {
     dialogosComprarPrimeiraVisita: [],
     gifsDialogosComprarPrimeiraVisita: [],
     tamanhosGifsDialogosComprarPrimeiraVisita: [],
+    dialogosTelaPrimeiraVisita: ["Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda."],
+    gifsDialogosTelaPrimeiraVisita: [""],
+    tamanhosGifsDialogosTelaPrimeiraVisita: [96],
+    dialogosPublicarPrimeiraVisita: ["Aqui você pode publicar a obra que criou na Tela."],
+    gifsDialogosPublicarPrimeiraVisita: [""],
+    tamanhosGifsDialogosPublicarPrimeiraVisita: [96],
     itensCompraMercado: [{ nome: "Clique poderoso", descricao: "Revela 1 pixel extra a cada clique.", icone: "", preco: 100, efeito: "pixelsPorClique", quantidade: 1 }],
     gifsPersonagensGaleria: [],
     gifSegundaImagem: "",
@@ -1601,7 +1656,7 @@ const configuracaoPadrao = {
 };
 
 const CONFIGURACAO_FIXA = {"posicao":30,"posicaoArte":70,"posicaoFinalArte":30,"escalaArte":125,"escalaFinalArte":200,"velocidadeDeslizamento":1.805,"velocidadeDeslizamentoFinal":1.064,"velocidadeFadeOut":0.7909999999999999,"velocidadeFadeImagemRepetida":1.0055,"tamanhoObraGaleria":200,"espacamentoObrasGaleria":50,"velocidadeClique":0.4025,"intensidadeClique":2,"velocidadeFade":0.8495000000000001,"tamanhosGifsDialogosSegundaImagem":[96,96],"tamanhosGifsDialogosGaleriaPrimeiraVisita":[96,96],"tamanhosGifsDialogosGaleriaAposMercado":[96,96],"tamanhosGifsDialogosMercadoPrimeiraVisita":[96,96],"tamanhosGifsDialogosComprarPrimeiraVisita":[96,96],"gifsPersonagensGaleria":[],"textoSegundaImagem":"Ei... Aqui embaixo...","textoProximaEtapa":"Eu quero te mostrar uma coisa.","textoExplicacaoGaleria":"Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...","posicaoHorizontalBotaoSegundaImagem":85,"posicaoVerticalBotaoSegundaImagem":90,"posicaoHorizontalBotaoGaleria":5,"posicaoVerticalBotaoGaleria":5,"tamanhoBotaoGaleria":105,"tituloTextoFinal":"Gato Primordial","corpoTextoFinal":"É o Gato Primordial, é primordial pois vem primeiro.","creditoTextoFinal":"- Grydüz","tamanhoTituloTextoFinal":36,"tamanhoCorpoTextoFinal":20,"tamanhoCreditoTextoFinal":14,"textoFinal":"Gato Primordial\n\nÉ o Gato Primordial, é primordial pois vem primeiro.","posicaoHorizontalTextoFinal":70,"posicaoVerticalTextoFinal":50,"larguraCaixaTextoFinal":40,"alturaCaixaTextoFinal":40,"velocidadeFadeTextoFinal":0.5,"esperaBotaoFinal":1,"tamanhoTextoFinal":40,"posicaoFinal":30,"velocidadeFinal":1,"escalaFinal":2,"versaoEfeitosMercado":1,"pixelsPorClique":1};
-const CONFIGURACAO_EDITAVEL = ["dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","itensCompraMercado","imagem","imagensColecao","pesoMaximoPorClique","frequenciasPesosPorClique","frequenciasPesosTravadasPorClique","versaoSorteioPesos","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique","tempoVendaAutomaticaSegundos","traducoes"];
+const CONFIGURACAO_EDITAVEL = ["dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","dialogosTelaPrimeiraVisita","gifsDialogosTelaPrimeiraVisita","dialogosPublicarPrimeiraVisita","gifsDialogosPublicarPrimeiraVisita","itensCompraMercado","imagem","imagensColecao","pesoMaximoPorClique","frequenciasPesosPorClique","frequenciasPesosTravadasPorClique","versaoSorteioPesos","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique","tempoVendaAutomaticaSegundos","traducoes"];
 
 let configuracao = { ...configuracaoPadrao };
 let obrasPublicadasPessoais = [];
@@ -1663,7 +1718,12 @@ const telaMercado = document.getElementById("tela-mercado");
 const botaoVoltarMercado = document.getElementById("botao-voltar-mercado");
 const telaCanvas = document.getElementById("tela-canvas");
 const botaoVoltarCanvas = document.getElementById("botao-voltar-canvas");
+const botaoAbrirPublicacaoCanvas = document.getElementById("botao-publicar-canvas");
 const publicacaoCanvas = document.getElementById("publicacao-canvas");
+const dialogoPrimeiraTela = document.getElementById("dialogo-primeira-tela");
+const personagemDialogoTela = document.getElementById("personagem-dialogo-tela");
+const textoDialogoTela = document.getElementById("texto-dialogo-tela");
+const botaoAvancarDialogoTela = document.getElementById("botao-avancar-dialogo-tela");
 const botaoVoltarPublicacaoCanvas = document.getElementById("botao-voltar-publicacao-canvas");
 const miniaturaPublicacaoCanvas = document.getElementById("miniatura-publicacao-canvas");
 const contextoMiniaturaPublicacaoCanvas = miniaturaPublicacaoCanvas.getContext("2d");
@@ -1674,12 +1734,15 @@ const campoCreditoArtePublicacao = document.getElementById("credito-arte-publica
 const botaoConfirmarPublicacaoCanvas = document.getElementById("botao-confirmar-publicacao-canvas");
 const botaoBaixarPublicacaoCanvas = document.getElementById("botao-baixar-publicacao-canvas");
 const estadoPublicacaoCanvas = document.getElementById("estado-publicacao-canvas");
+const botaoAvancarDialogoPublicacaoCanvas = document.getElementById("botao-avancar-dialogo-publicacao-canvas");
 const saldoMoedasMercado = document.getElementById("saldo-moedas-mercado");
 const saldoMoedasCanvas = document.getElementById("saldo-moedas-canvas");
+const saldoMoedasTela = document.getElementById("saldo-moedas-tela");
 const gradeCanvasPixelArt = document.getElementById("canvas-pixelart");
 const botaoCorCanvasPreto = document.getElementById("cor-canvas-preto");
 const botaoCorCanvasBranco = document.getElementById("cor-canvas-branco");
 const botaoLimparCanvas = document.getElementById("botao-limpar-canvas");
+const botaoDesfazerCanvas = document.getElementById("botao-desfazer-canvas");
 const confirmacaoLimpezaCanvas = document.getElementById("confirmacao-limpeza-canvas");
 const botaoCancelarLimpezaCanvas = document.getElementById("botao-cancelar-limpeza-canvas");
 const botaoConfirmarLimpezaCanvas = document.getElementById("botao-confirmar-limpeza-canvas");
@@ -1687,6 +1750,8 @@ function atualizarSaldoMoedasExibido() {
     const saldo = moedasMercado.toLocaleString(localidadeJogo);
     saldoMoedasMercado.textContent = saldo;
     saldoMoedasCanvas.textContent = saldo;
+    saldoMoedasTela.textContent = saldo;
+    atualizarDisponibilidadeDesfazerCanvas();
     atualizarDisponibilidadePublicacaoCanvas();
 }
 const botaoVender = document.getElementById("botao-vender");
@@ -1732,13 +1797,27 @@ let obraApresentacaoGaleriaAtiva = false;
 let mercadoJaAberto = false;
 let canvasDesbloqueado = false;
 let canvasJaPressionado = false;
+let canvasPrimeiraVisitaConcluida = false;
+let publicarPrimeiraVisitaConcluida = false;
+let iniciarAtalhoTelaAberta = false;
+let contextoDialogoCanvas = "tela";
+let indiceDialogoTela = 0;
+let dialogoTelaCompleto = false;
+let dialogoTelaPressionado = false;
+let cliqueDialogoTelaIniciadoCompleto = false;
+let temporizadorDialogoTela = null;
 let pixelArtTela = Array(400).fill(0);
+const historicoDesenhoTela = [];
+const LIMITE_HISTORICO_DESENHO_TELA = 50;
 let pixelsValidosPublicacaoCanvas = 0;
 let rascunhoPublicacaoCanvas = { titulo: "", descricao: "", credito: "" };
 let publicacaoCanvasJaPublicada = false;
+let dialogoPublicacaoCanvasPendente = false;
 let corSelecionadaPixelArt = 1;
 let desenhandoPixelArt = false;
+let moedasGastasNaAcaoPixelArt = 0;
 let pixelArtAlteradoDuranteTraco = false;
+let desenhoAntesDoTracoPixelArt = null;
 let idPonteiroTracoPixelArt = null;
 let ultimoPixelTracoPixelArt = null;
 let recompensaNormalDisponivel = false;
@@ -1913,9 +1992,105 @@ function atualizarDisponibilidadePublicacaoCanvas() {
         campoDescricaoArtePublicacao,
         campoCreditoArtePublicacao
     ].every(campo => campo.value.trim().length > 0);
+    const possuiPixelsValidos = pixelArtTela.some(pixel => pixel === 1);
+    botaoAbrirPublicacaoCanvas.disabled = !possuiPixelsValidos;
     botaoConfirmarPublicacaoCanvas.disabled = !dadosObrigatoriosPreenchidos
+        || !possuiPixelsValidos
         || publicacaoCanvasJaPublicada
         || moedasMercado < custoPublicacaoCanvas();
+}
+
+function definirDialogoPublicacaoCanvas(visivel) {
+    dialogoPublicacaoCanvasPendente = Boolean(visivel);
+    estadoPublicacaoCanvas.style.display = dialogoPublicacaoCanvasPendente ? "flex" : "none";
+    botaoAvancarDialogoPublicacaoCanvas.style.display = dialogoPublicacaoCanvasPendente ? "flex" : "none";
+    botaoAbrirPublicacaoCanvas.style.visibility = dialogoPublicacaoCanvasPendente ? "hidden" : "";
+}
+
+function restaurarControlesTelaAposDialogo() {
+    telaCanvas.classList.remove("dialogo-tela-ativo");
+    telaCanvas.classList.remove("dialogo-publicar-ativo");
+    dialogoPrimeiraTela.style.display = "none";
+    botaoAvancarDialogoTela.style.display = "none";
+    if (contextoDialogoCanvas === "tela") {
+        botaoVoltarCanvas.style.display = "";
+        botaoAbrirPublicacaoCanvas.style.display = "";
+    } else {
+        publicacaoCanvas.classList.remove("dialogo-publicar-ativo");
+    }
+}
+
+function digitarDialogoTela(fala) {
+    textoDialogoTela.textContent = "";
+    dialogoTelaCompleto = false;
+    const caracteres = Array.from(traduzirConteudo(fala));
+    let indice = 0;
+    clearTimeout(temporizadorDialogoTela);
+    function revelarCaractere() {
+        if (indice >= caracteres.length) {
+            temporizadorDialogoTela = null;
+            dialogoTelaCompleto = true;
+            return;
+        }
+        adicionarCaractereDialogo(textoDialogoTela, caracteres[indice++]);
+        temporizadorDialogoTela = setTimeout(revelarCaractere, dialogoTelaPressionado ? 5 : 35);
+    }
+    temporizadorDialogoTela = setTimeout(revelarCaractere, 35);
+}
+
+function iniciarDialogoPrimeiraTela() {
+    const dialogos = obterDialogosComGif("dialogosTelaPrimeiraVisita", "gifsDialogosTelaPrimeiraVisita", "tamanhosGifsDialogosTelaPrimeiraVisita");
+    if (dialogos.length === 0) return false;
+    indiceDialogoTela = 0;
+    contextoDialogoCanvas = "tela";
+    dialogoTelaPressionado = false;
+    cliqueDialogoTelaIniciadoCompleto = false;
+    telaCanvas.classList.add("dialogo-tela-ativo");
+    botaoVoltarCanvas.style.display = "none";
+    botaoAbrirPublicacaoCanvas.style.display = "none";
+    dialogoPrimeiraTela.style.display = "flex";
+    botaoAvancarDialogoTela.style.display = "flex";
+    atualizarImagemPersonagemDialogo(personagemDialogoTela, dialogos[0].gif, dialogos[0].tamanho);
+    digitarDialogoTela(dialogos[0].texto);
+    return true;
+}
+
+function iniciarDialogoPrimeiraPublicacao() {
+    const dialogos = obterDialogosComGif("dialogosPublicarPrimeiraVisita", "gifsDialogosPublicarPrimeiraVisita", "tamanhosGifsDialogosPublicarPrimeiraVisita");
+    if (dialogos.length === 0) {
+        publicarPrimeiraVisitaConcluida = true;
+        salvarProgressoJogo();
+        return false;
+    }
+    indiceDialogoTela = 0;
+    contextoDialogoCanvas = "publicar";
+    dialogoTelaPressionado = false;
+    cliqueDialogoTelaIniciadoCompleto = false;
+    telaCanvas.classList.add("dialogo-tela-ativo", "dialogo-publicar-ativo");
+    publicacaoCanvas.classList.add("dialogo-publicar-ativo");
+    dialogoPrimeiraTela.style.display = "flex";
+    botaoAvancarDialogoTela.style.display = "flex";
+    atualizarImagemPersonagemDialogo(personagemDialogoTela, dialogos[0].gif, dialogos[0].tamanho);
+    digitarDialogoTela(dialogos[0].texto);
+    return true;
+}
+
+function abrirTelaCanvas() {
+    ocultarElementosJogoParaGaleria();
+    telaCanvas.style.display = "block";
+    if (!canvasPrimeiraVisitaConcluida) {
+        if (!iniciarDialogoPrimeiraTela()) {
+            canvasPrimeiraVisitaConcluida = true;
+            salvarProgressoJogo();
+        }
+    } else {
+        dialogoPrimeiraTela.style.display = "none";
+        botaoAvancarDialogoTela.style.display = "none";
+        telaCanvas.classList.remove("dialogo-tela-ativo", "dialogo-publicar-ativo");
+        publicacaoCanvas.classList.remove("dialogo-publicar-ativo");
+        definirDialogoPublicacaoCanvas(dialogoPublicacaoCanvasPendente);
+    }
+    salvarProgressoJogo();
 }
 
 function inicializarPixelArtCanvas() {
@@ -1936,11 +2111,59 @@ function inicializarPixelArtCanvas() {
 function pintarPixelCanvas(indice) {
     if (!Number.isInteger(indice) || indice < 0 || indice >= pixelArtTela.length) return false;
     if (pixelArtTela[indice] === corSelecionadaPixelArt) return false;
+    let variacaoMoedas = 0;
+    if (pixelArtTela[indice] === 0 && corSelecionadaPixelArt === 1) {
+        if (moedasMercado < 1) return false;
+        moedasMercado -= 1;
+        moedasGastasNaAcaoPixelArt++;
+        variacaoMoedas = -1;
+    } else if (pixelArtTela[indice] === 1 && corSelecionadaPixelArt === 0) {
+        moedasMercado += 1;
+        moedasGastasNaAcaoPixelArt--;
+        variacaoMoedas = 1;
+    }
+    if (variacaoMoedas !== 0) {
+        atualizarSaldoMoedasExibido();
+    }
     pixelArtTela[indice] = corSelecionadaPixelArt;
     publicacaoCanvasJaPublicada = false;
-    estadoPublicacaoCanvas.style.display = "none";
+    definirDialogoPublicacaoCanvas(false);
     atualizarDisponibilidadePublicacaoCanvas();
     atualizarPixelVisualCanvas(indice);
+    return true;
+}
+
+function registrarHistoricoDesenhoTela(estadoAnterior, variacaoMoedas = 0) {
+    if (!Array.isArray(estadoAnterior)) return;
+    historicoDesenhoTela.push({ pixelArt: estadoAnterior, variacaoMoedas: Number(variacaoMoedas) || 0 });
+    if (historicoDesenhoTela.length > LIMITE_HISTORICO_DESENHO_TELA) historicoDesenhoTela.shift();
+    atualizarDisponibilidadeDesfazerCanvas();
+}
+
+function atualizarDisponibilidadeDesfazerCanvas() {
+    const ultimaAcao = historicoDesenhoTela[historicoDesenhoTela.length - 1];
+    const variacaoMoedas = Array.isArray(ultimaAcao) ? 0 : Number(ultimaAcao?.variacaoMoedas) || 0;
+    botaoDesfazerCanvas.disabled = historicoDesenhoTela.length === 0
+        || (variacaoMoedas > 0 && moedasMercado < variacaoMoedas);
+}
+
+function desfazerAcaoDesenhoTela() {
+    if (historicoDesenhoTela.length === 0) return false;
+    const acaoAnterior = historicoDesenhoTela[historicoDesenhoTela.length - 1];
+    const variacaoMoedas = Array.isArray(acaoAnterior) ? 0 : Number(acaoAnterior.variacaoMoedas) || 0;
+    if (variacaoMoedas > 0 && moedasMercado < variacaoMoedas) return false;
+    historicoDesenhoTela.pop();
+    pixelArtTela = Array.isArray(acaoAnterior) ? acaoAnterior : acaoAnterior.pixelArt;
+    if (variacaoMoedas !== 0) {
+        moedasMercado -= variacaoMoedas;
+        atualizarSaldoMoedasExibido();
+    }
+    publicacaoCanvasJaPublicada = false;
+    definirDialogoPublicacaoCanvas(false);
+    renderizarPixelArtCanvas();
+    atualizarDisponibilidadeDesfazerCanvas();
+    atualizarDisponibilidadePublicacaoCanvas();
+    salvarProgressoJogo();
     return true;
 }
 
@@ -1955,6 +2178,8 @@ gradeCanvasPixelArt.addEventListener("pointerdown", evento => {
     if (!pixel) return;
     evento.preventDefault();
     desenhandoPixelArt = true;
+    moedasGastasNaAcaoPixelArt = 0;
+    desenhoAntesDoTracoPixelArt = pixelArtTela.slice();
     idPonteiroTracoPixelArt = evento.pointerId;
     ultimoPixelTracoPixelArt = Number(pixel.dataset.pixel);
     try { gradeCanvasPixelArt.setPointerCapture(evento.pointerId); } catch {}
@@ -1998,21 +2223,35 @@ gradeCanvasPixelArt.addEventListener("pointermove", evento => {
 gradeCanvasPixelArt.addEventListener("click", evento => {
     evento.stopPropagation();
     if (evento.detail !== 0) return;
-    if (pintarPixelCanvas(Number(evento.target.closest(".canvas-pixel")?.dataset.pixel))) salvarProgressoJogo();
+    const estadoAnterior = pixelArtTela.slice();
+    moedasGastasNaAcaoPixelArt = 0;
+    if (pintarPixelCanvas(Number(evento.target.closest(".canvas-pixel")?.dataset.pixel))) {
+        registrarHistoricoDesenhoTela(estadoAnterior, -moedasGastasNaAcaoPixelArt);
+        moedasGastasNaAcaoPixelArt = 0;
+        salvarProgressoJogo();
+    }
 });
 function finalizarTracoPixelArt(evento) {
     if (!desenhandoPixelArt || (evento && evento.pointerId !== idPonteiroTracoPixelArt)) return;
     desenhandoPixelArt = false;
     idPonteiroTracoPixelArt = null;
     ultimoPixelTracoPixelArt = null;
+    const desenhoAntesDoTraco = desenhoAntesDoTracoPixelArt;
+    desenhoAntesDoTracoPixelArt = null;
     if (!pixelArtAlteradoDuranteTraco) return;
     pixelArtAlteradoDuranteTraco = false;
+    registrarHistoricoDesenhoTela(desenhoAntesDoTraco, -moedasGastasNaAcaoPixelArt);
+    moedasGastasNaAcaoPixelArt = 0;
     salvarProgressoJogo();
 }
 window.addEventListener("pointerup", finalizarTracoPixelArt);
 window.addEventListener("pointercancel", finalizarTracoPixelArt);
 botaoCorCanvasPreto.addEventListener("click", evento => { evento.stopPropagation(); selecionarCorCanvas(0); });
 botaoCorCanvasBranco.addEventListener("click", evento => { evento.stopPropagation(); selecionarCorCanvas(1); });
+botaoDesfazerCanvas.addEventListener("click", evento => {
+    evento.stopPropagation();
+    desfazerAcaoDesenhoTela();
+});
 botaoLimparCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
     confirmacaoLimpezaCanvas.hidden = false;
@@ -2027,13 +2266,31 @@ confirmacaoLimpezaCanvas.addEventListener("click", evento => {
     if (evento.target === confirmacaoLimpezaCanvas) fecharConfirmacaoLimpezaCanvas();
 });
 document.addEventListener("keydown", evento => {
+    const desfazer = (evento.ctrlKey || evento.metaKey) && !evento.shiftKey && evento.key.toLowerCase() === "z";
+    const elementoAtivo = evento.target;
+    const editandoTexto = elementoAtivo instanceof HTMLElement && (
+        elementoAtivo.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(elementoAtivo.tagName)
+    );
+    if (desfazer && !editandoTexto && telaCanvas.style.display === "block" && publicacaoCanvas.style.display !== "block") {
+        evento.preventDefault();
+        if (desenhandoPixelArt) finalizarTracoPixelArt();
+        desfazerAcaoDesenhoTela();
+        return;
+    }
     if (evento.key === "Escape" && !confirmacaoLimpezaCanvas.hidden) fecharConfirmacaoLimpezaCanvas();
 });
 botaoConfirmarLimpezaCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
+    const desenhoAnterior = pixelArtTela.slice();
+    const moedasDevolvidas = desenhoAnterior.reduce((total, pixel) => total + (pixel === 1 ? 1 : 0), 0);
     pixelArtTela.fill(0);
+    if (moedasDevolvidas > 0) {
+        moedasMercado += moedasDevolvidas;
+        atualizarSaldoMoedasExibido();
+        registrarHistoricoDesenhoTela(desenhoAnterior, moedasDevolvidas);
+    }
     publicacaoCanvasJaPublicada = false;
-    estadoPublicacaoCanvas.style.display = "none";
+    definirDialogoPublicacaoCanvas(false);
     atualizarDisponibilidadePublicacaoCanvas();
     renderizarPixelArtCanvas();
     salvarProgressoJogo();
@@ -2082,6 +2339,8 @@ function salvarProgressoJogo() {
             botaoMercadoDisponivel: botaoMercado.style.display === "block",
             canvasDesbloqueado,
             canvasJaPressionado,
+            canvasPrimeiraVisitaConcluida,
+            publicarPrimeiraVisitaConcluida,
             pixelArtTela,
             publicacaoCanvasJaPublicada,
             rascunhoPublicacaoCanvas: {
@@ -2130,6 +2389,8 @@ function restaurarProgressoJogo() {
         mercadoJaAberto = Boolean(salvo.mercadoJaAberto);
         canvasDesbloqueado = obraEspecialDaTelaJaFoiRevelada();
         canvasJaPressionado = Boolean(salvo.canvasJaPressionado);
+        canvasPrimeiraVisitaConcluida = Boolean(salvo.canvasPrimeiraVisitaConcluida);
+        publicarPrimeiraVisitaConcluida = Boolean(salvo.publicarPrimeiraVisitaConcluida);
         pixelArtTela = Array.isArray(salvo.pixelArtTela) && salvo.pixelArtTela.length === 400
             ? salvo.pixelArtTela.map(pixel => Number(pixel) === 1 ? 1 : 0)
             : Array(400).fill(0);
@@ -2144,7 +2405,7 @@ function restaurarProgressoJogo() {
         campoDescricaoArtePublicacao.value = filtrarCaracteresFonteJogo(rascunhoPublicacaoCanvas.descricao).slice(0, 200);
         campoCreditoArtePublicacao.value = filtrarCaracteresFonteJogo(rascunhoPublicacaoCanvas.credito).slice(0, 50);
         publicacaoCanvasJaPublicada = Boolean(salvo.publicacaoCanvasJaPublicada);
-        estadoPublicacaoCanvas.style.display = publicacaoCanvasJaPublicada ? "block" : "none";
+        definirDialogoPublicacaoCanvas(false);
         atualizarDisponibilidadePublicacaoCanvas();
         renderizarPixelArtCanvas();
         primeiraAberturaMercadoAguardandoRetorno = Boolean(salvo.primeiraAberturaMercadoAguardandoRetorno);
@@ -2391,9 +2652,9 @@ function venderObraRepetida(obra, valor, item, vendaAutomaticamente = false) {
         iniciarVendaAutomaticaSeNecessario();
     };
     if (vendaAutomaticamente) {
-        agendarTemporizadorVenda(concluirVenda, Date.now() + 350);
+        agendarTemporizadorVenda(concluirVenda, Date.now() + 175);
     } else {
-        window.setTimeout(concluirVenda, 350);
+        window.setTimeout(concluirVenda, 175);
     }
 }
 
@@ -3079,6 +3340,10 @@ function atualizarTextoFinal() {
     botaoAvancarIntroGaleria.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
     botaoAvancarDialogoMercado.style.left = configuracao.posicaoHorizontalBotaoSegundaImagem + "%";
     botaoAvancarDialogoMercado.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
+    botaoAvancarDialogoPublicacaoCanvas.style.left = configuracao.posicaoHorizontalBotaoSegundaImagem + "%";
+    botaoAvancarDialogoPublicacaoCanvas.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
+    botaoAvancarDialogoTela.style.left = configuracao.posicaoHorizontalBotaoSegundaImagem + "%";
+    botaoAvancarDialogoTela.style.top = configuracao.posicaoVerticalBotaoSegundaImagem + "%";
     botaoGaleria.style.left = configuracao.posicaoHorizontalBotaoGaleria + "%";
     botaoGaleria.style.top = configuracao.posicaoVerticalBotaoGaleria + "%";
     posicionarBotoesNavegacao();
@@ -4298,25 +4563,57 @@ botaoCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
     pararPulsoCanvas();
     if (!canvasDesbloqueado) return;
-    ocultarElementosJogoParaGaleria();
-    telaCanvas.style.display = "block";
+    abrirTelaCanvas();
+});
+
+botaoAvancarDialogoTela.addEventListener("pointerdown", () => {
+    dialogoTelaPressionado = true;
+    cliqueDialogoTelaIniciadoCompleto = dialogoTelaCompleto;
+});
+function liberarBotaoDialogoTela() { dialogoTelaPressionado = false; }
+botaoAvancarDialogoTela.addEventListener("pointerup", liberarBotaoDialogoTela);
+botaoAvancarDialogoTela.addEventListener("pointercancel", liberarBotaoDialogoTela);
+window.addEventListener("pointerup", liberarBotaoDialogoTela);
+botaoAvancarDialogoTela.addEventListener("click", evento => {
+    evento.stopPropagation();
+    if (!dialogoTelaCompleto || (!cliqueDialogoTelaIniciadoCompleto && evento.detail !== 0)) return;
+    cliqueDialogoTelaIniciadoCompleto = false;
+    const dialogos = contextoDialogoCanvas === "tela"
+        ? obterDialogosComGif("dialogosTelaPrimeiraVisita", "gifsDialogosTelaPrimeiraVisita", "tamanhosGifsDialogosTelaPrimeiraVisita")
+        : obterDialogosComGif("dialogosPublicarPrimeiraVisita", "gifsDialogosPublicarPrimeiraVisita", "tamanhosGifsDialogosPublicarPrimeiraVisita");
+    const proximaFala = dialogos[indiceDialogoTela + 1];
+    if (proximaFala) {
+        indiceDialogoTela++;
+        atualizarImagemPersonagemDialogo(personagemDialogoTela, proximaFala.gif, proximaFala.tamanho);
+        digitarDialogoTela(proximaFala.texto);
+        return;
+    }
+    clearTimeout(temporizadorDialogoTela);
+    temporizadorDialogoTela = null;
+    if (contextoDialogoCanvas === "tela") canvasPrimeiraVisitaConcluida = true;
+    else publicarPrimeiraVisitaConcluida = true;
+    restaurarControlesTelaAposDialogo();
     salvarProgressoJogo();
 });
 
 botaoVoltarCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
+    definirDialogoPublicacaoCanvas(false);
     telaCanvas.style.display = "none";
     restaurarElementosJogoDaGaleria();
     salvarProgressoJogo();
 });
 
-document.getElementById("botao-publicar-canvas").addEventListener("click", evento => {
+botaoAbrirPublicacaoCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
+    if (!pixelArtTela.some(pixel => pixel === 1)) return;
+    definirDialogoPublicacaoCanvas(false);
     renderizarMiniaturaPublicacaoCanvas();
     document.querySelector(".canvas-conteudo").style.display = "none";
     publicacaoCanvas.style.display = "block";
     publicacaoCanvas.scrollTop = 0;
-    campoTituloArtePublicacao.focus();
+    const mostrarDialogoInicial = !publicarPrimeiraVisitaConcluida && iniciarDialogoPrimeiraPublicacao();
+    if (!mostrarDialogoInicial) campoTituloArtePublicacao.focus();
 });
 botaoVoltarPublicacaoCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
@@ -4326,7 +4623,7 @@ botaoVoltarPublicacaoCanvas.addEventListener("click", evento => {
 });
 botaoConfirmarPublicacaoCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
-    if (botaoConfirmarPublicacaoCanvas.disabled) return;
+    if (botaoConfirmarPublicacaoCanvas.disabled || !pixelArtTela.some(pixel => pixel === 1)) return;
     const custoPublicacao = custoPublicacaoCanvas();
     if (moedasMercado < custoPublicacao) {
         atualizarDisponibilidadePublicacaoCanvas();
@@ -4349,10 +4646,25 @@ botaoConfirmarPublicacaoCanvas.addEventListener("click", evento => {
     moedasMercado -= custoPublicacao;
     configuracao.imagensColecao.push(obra);
     atualizarPesosSorteio();
+    pixelArtTela.fill(0);
+    historicoDesenhoTela.length = 0;
+    campoTituloArtePublicacao.value = "";
+    campoDescricaoArtePublicacao.value = "";
+    campoCreditoArtePublicacao.value = "";
+    rascunhoPublicacaoCanvas = { titulo: "", descricao: "", credito: "" };
+    renderizarPixelArtCanvas();
+    atualizarDisponibilidadeDesfazerCanvas();
     publicacaoCanvasJaPublicada = true;
-    estadoPublicacaoCanvas.style.display = "block";
     atualizarSaldoMoedasExibido();
     atualizarDisponibilidadePublicacaoCanvas();
+    publicacaoCanvas.style.display = "none";
+    document.querySelector(".canvas-conteudo").style.display = "flex";
+    definirDialogoPublicacaoCanvas(true);
+    salvarProgressoJogo();
+});
+botaoAvancarDialogoPublicacaoCanvas.addEventListener("click", evento => {
+    evento.stopPropagation();
+    definirDialogoPublicacaoCanvas(false);
     salvarProgressoJogo();
 });
 botaoBaixarPublicacaoCanvas.addEventListener("click", evento => {
@@ -4375,7 +4687,7 @@ for (const [campo, chave] of [[campoTituloArtePublicacao, "titulo"], [campoDescr
         limitarCampoFonteJogo(campo);
         rascunhoPublicacaoCanvas[chave] = campo.value;
         publicacaoCanvasJaPublicada = false;
-        estadoPublicacaoCanvas.style.display = "none";
+        definirDialogoPublicacaoCanvas(false);
         atualizarDisponibilidadePublicacaoCanvas();
         salvarProgressoJogo();
     });
@@ -5072,6 +5384,8 @@ if (modoTeste === "inicio") {
     galeriaVisitada = false;
     galeriaVisitadaAposMercado = false;
     mercadoJaAberto = false;
+    canvasPrimeiraVisitaConcluida = false;
+    publicarPrimeiraVisitaConcluida = false;
     primeiraAberturaMercadoAguardandoRetorno = false;
     dialogoGaleriaAposMercadoPendente = false;
     brilhoObrasGaleriaAtivo = false;
@@ -5114,9 +5428,17 @@ if (modoTeste === "inicio") {
     mercadoJaAberto = true;
     canvasDesbloqueado = true;
     canvasJaPressionado = true;
+    canvasPrimeiraVisitaConcluida = true;
+    publicarPrimeiraVisitaConcluida = true;
     abaComprarVisitada = true;
     exibirBotaoMercado();
     exibirBotaoCanvas();
+} else if (modoTeste === "tela-aberta") {
+    canvasDesbloqueado = true;
+    canvasJaPressionado = true;
+    canvasPrimeiraVisitaConcluida = false;
+    botaoCanvas.style.display = "block";
+    iniciarAtalhoTelaAberta = true;
 } else if (modoTeste === "galeria-desbloqueada") {
     if (primeira) registrarObraDescoberta(primeira.imagem);
     botaoGaleria.style.display = "block";
@@ -5152,11 +5474,14 @@ if (progressoSalvo) {
         carregarImagem(configuracao.imagem);
     }
 
+    if (iniciarAtalhoTelaAberta) abrirTelaCanvas();
+
 });
 </script>
 
 </body>
 </html>
+
 
 
 

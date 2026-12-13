@@ -22,7 +22,7 @@
     <label class="compact">IDIOMA DOS ATALHOS<select id="test-language" aria-label="Idioma dos atalhos"><option value="system">IDIOMA DO SISTEMA</option><option value="pt">PORTUGUÊS</option><option value="en">ENGLISH</option></select></label>
     <div class="inline shortcut-settings"><label class="compact">PIXELS POR CLIQUE<input id="test-pixels-per-click" type="number" min="1" max="100" step="1" value="1"></label><label class="compact">DINHEIRO INICIAL<input id="test-starting-money" type="number" min="0" step="1" value="0"></label></div>
     <div class="shortcuts" aria-label="Atalhos de teste">
-      <button data-test="inicio">IN&Iacute;CIO</button><button data-test="galeria-desbloqueada">GALERIA DESBLOQUEADA</button><button data-test="mercado-desbloqueado">MERCADO DESBLOQUEADO</button><button data-test="completo">COMPLETO</button>
+      <button data-test="inicio">IN&Iacute;CIO</button><button data-test="galeria-desbloqueada">GALERIA DESBLOQUEADA</button><button data-test="mercado-desbloqueado">MERCADO DESBLOQUEADO</button><button data-test="tela-aberta">TELA ABERTA</button><button data-test="completo">COMPLETO</button>
     </div>
   </section>
   <nav class="tabs" id="tabs" aria-label="Seções do editor"></nav>
@@ -75,7 +75,9 @@ const translationDefaults={
  'Aumenta os pixels revelados por cada Engrenagem.':'Increases the pixels revealed by each Gear.',
  'Aumenta o valor das obras em 5% por unidade comprada.':'Increases artwork value by 5% per unit purchased.',
  'Pixels por Engrenagem':'Pixels per Gear',
- 'O primeiro item chama Clique poderoso':'The first item is called Powerful Click','<3':'<3'
+ 'O primeiro item chama Clique poderoso':'The first item is called Powerful Click','<3':'<3',
+ 'Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.':'Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin.',
+ 'Aqui você pode publicar a obra que criou na Tela.':'Here you can publish the artwork you created on the Canvas.'
 };
 const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Revela +1 pixel automaticamente a cada 5 segundos.','Aumenta os pixels revelados por cada Engrenagem.','Aumenta o valor das obras em 5% por unidade comprada.']);
 const dialogueDefs=[
@@ -83,7 +85,9 @@ const dialogueDefs=[
  {title:'Primeira visita à galeria',text:'dialogosGaleriaPrimeiraVisita',gifs:'gifsDialogosGaleriaPrimeiraVisita'},
  {title:'Galeria após a primeira visita ao mercado',text:'dialogosGaleriaAposMercado',gifs:'gifsDialogosGaleriaAposMercado'},
  {title:'Primeira visita ao mercado',text:'dialogosMercadoPrimeiraVisita',gifs:'gifsDialogosMercadoPrimeiraVisita'},
- {title:'Primeira visita à aba Comprar',text:'dialogosComprarPrimeiraVisita',gifs:'gifsDialogosComprarPrimeiraVisita'}
+ {title:'Primeira visita à aba Comprar',text:'dialogosComprarPrimeiraVisita',gifs:'gifsDialogosComprarPrimeiraVisita'},
+ {title:'Primeira visita à Tela',text:'dialogosTelaPrimeiraVisita',gifs:'gifsDialogosTelaPrimeiraVisita',defaultMessages:['Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.']},
+ {title:'Primeira visita à aba Publicar',text:'dialogosPublicarPrimeiraVisita',gifs:'gifsDialogosPublicarPrimeiraVisita',defaultMessages:['Aqui você pode publicar a obra que criou na Tela.']}
 ];
 const ranges=['0–50','51–100','101–150','151–200','201–250','251–300','301–350','351–400'];
 let config={}; let active='dialogs'; let fileHandle=null; let configLoaded=false;
@@ -104,7 +108,7 @@ function recalcularPesosSorteio(){
  return{anteriores,ativos:new Set(obrasComImagem.map(obra=>obra.peso))};
 }
 function ensureArrays(){
- for(const d of dialogueDefs){config[d.text]=Array.isArray(config[d.text])?config[d.text]:[];config[d.gifs]=Array.isArray(config[d.gifs])?config[d.gifs]:[];while(config[d.gifs].length<config[d.text].length)config[d.gifs].push('');}
+ for(const d of dialogueDefs){config[d.text]=Array.isArray(config[d.text])?config[d.text]:(d.defaultMessages||[]).slice();config[d.gifs]=Array.isArray(config[d.gifs])?config[d.gifs]:[];while(config[d.gifs].length<config[d.text].length)config[d.gifs].push('');}
  config.itensCompraMercado=Array.isArray(config.itensCompraMercado)?config.itensCompraMercado:[];
  config.imagensColecao=Array.isArray(config.imagensColecao)?config.imagensColecao:[];
  config.pesoMaximoPorClique=config.pesoMaximoPorClique&&typeof config.pesoMaximoPorClique==='object'?config.pesoMaximoPorClique:{};
@@ -294,3 +298,4 @@ buildTabs();fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
 </script>
 </body>
 </html>
+
