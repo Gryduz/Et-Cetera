@@ -7,7 +7,7 @@
   "velocidadeDeslizamento": 1.805,
   "velocidadeDeslizamentoFinal": 1.064,
   "velocidadeFadeOut": 0.7909999999999999,
-  "velocidadeFadeImagemRepetida": 0.50275,
+  "velocidadeFadeImagemRepetida": 1.0055,
   "tamanhoObraGaleria": 200,
   "espacamentoObrasGaleria": 50,
   "velocidadeClique": 0.4025,
@@ -285,6 +285,30 @@
       "pixelsValidos": 117,
       "peso": 42,
       "revelacaoFixaVigesima": true
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAEpJREFUOI1jYBhxgBHG+P///38MSUZGRgwdBNQyUduFI9BAqgOssYgM0GMUV8wTNBBb0iDG4MEfKVQ3kIWQAvSwIhS2gz8djkAAAMY2FBiza902AAAAAElFTkSuQmCC",
+      "titulo": "Creeper",
+      "corpo": "Tssssssss...",
+      "credito": "- Ilustracella",
+      "pixelsValidos": 94,
+      "peso": 30
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAINJREFUOI2t1NsSwBAMBNCs6f//cvrSMcrKjbyWY0kRSZSqqjem3cRERFCBAGznmaCXisEUjG6PwQuYxWb0SsIRbQzAVyXUG8AWs3bQIp2c01rpwz92FA2DXrIfWO3qFrxZHcym3N1xsI/WWVkLA8BjTRrh9PN12hh6l08fhgXMwuysX6pbVB/uAzDPAAAAAElFTkSuQmCC",
+      "titulo": "Reiniciar",
+      "corpo": "As vezes é importante começar de novo.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 190,
+      "peso": 77
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG9JREFUOI3l00EOwCAIBMDdpv//Mp5sGgJSwPQiRw0jggJ/hohINufaiQHAvQuawSpGkuZ6tyoNs3tFDbcr1Gi5h59AC80eak7qnehN04Pdh+1B0f4yaRVehWmw3MMM8mDZhkcY5k8hWf4x0fAOiAH+FEgBnnav/wAAAABJRU5ErkJggg==",
+      "titulo": "Voltar",
+      "corpo": "Volte e não olhe para trás.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 163,
+      "peso": 64
     }
   ],
   "dialogosSegundaImagem": [
@@ -694,7 +718,13 @@
     "Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.": "Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin.",
     "Aqui você pode publicar a obra que criou na Tela.": "Here you can publish the artwork you created on the Canvas.",
     "Agora você pode fazer sua própria arte, só cuidado para não gastar todo os seus ■.": "Now you can create your own art, just be careful not to use up all your ■.\n",
-    "Suas obras publicadas só aparecerão para você. Tenho medo do que sua mente é capaz de criar.": "Your published artworks will only be visible to you. I fear what your mind is capable of creating."
+    "Suas obras publicadas só aparecerão para você. Tenho medo do que sua mente é capaz de criar.": "Your published artworks will only be visible to you. I fear what your mind is capable of creating.",
+    "Creeper": "Creeper",
+    "Tssssssss...": "Tssssssss...",
+    "Reiniciar": "Restart",
+    "As vezes é importante começar de novo.": "Sometimes it is important to start over again.",
+    "Voltar": "Go back",
+    "Volte e não olhe para trás.": "And don’t look back."
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {
