@@ -458,8 +458,8 @@ body {
 
 .simbolo-moeda-dialogo {
     display: inline-block;
-    width: 1.25em;
-    height: 1.25em;
+    width: 1.4em;
+    height: 1.4em;
     margin: 0 0.12em;
     background: #fff;
     vertical-align: middle;
@@ -1015,6 +1015,17 @@ body {
     #canvas-pixelart { width: min(88vw, 48vh, 400px); }
     .canvas-conteudo { gap: 12px; margin-top: 14px; }
     .canvas-paleta { gap: 8px; }
+    #botao-desfazer-canvas,
+    #botao-limpar-canvas { padding: 0 !important; }
+    #botao-desfazer-canvas img,
+    #botao-limpar-canvas .canvas-limpar-icone {
+        box-sizing: border-box !important;
+        width: 41px !important;
+        height: 41px !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: contain !important;
+    }
     .icone-moeda-mercado { flex-basis: 12px; width: 12px; height: 12px; }
     #contagem-galeria { margin-top: 7px; font-size: 8px; }
 
@@ -1046,10 +1057,12 @@ body {
     #grade-galeria {
         inset: 116px 8px max(8px, env(safe-area-inset-bottom));
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-auto-rows: auto;
+        /* Reserva uma linha quadrada para cada miniatura; tracks auto colapsavam no mobile. */
+        grid-auto-rows: calc((100vw - 24px) / 4);
         justify-content: stretch;
         justify-items: stretch;
-        gap: min(var(--gallery-item-gap, 10px), 6px);
+        column-gap: min(var(--gallery-item-gap, 10px), 6px);
+        row-gap: 8px;
         padding: 4px;
     }
 
@@ -1057,6 +1070,7 @@ body {
     #abas-galeria .aba-galeria { padding: 7px 8px; font-size: 7px; }
 
     .obra-galeria { width: 100%; height: auto; }
+    .obra-galeria:hover { transform: none; }
 
     #dialogo-primeira-galeria,
     #dialogo-primeiro-mercado,
@@ -1594,7 +1608,7 @@ const configuracaoPadrao = {
     velocidadeDeslizamento: 0.3,
     velocidadeDeslizamentoFinal: 0.5,
     velocidadeFadeOut: 0.5,
-    velocidadeFadeImagemRepetida: 1,
+    velocidadeFadeImagemRepetida: 0.5,
     tamanhoObraGaleria: 180,
     espacamentoObrasGaleria: 10,
     velocidadeClique: 0.15,
@@ -1799,7 +1813,6 @@ let canvasDesbloqueado = false;
 let canvasJaPressionado = false;
 let canvasPrimeiraVisitaConcluida = false;
 let publicarPrimeiraVisitaConcluida = false;
-let iniciarAtalhoTelaAberta = false;
 let contextoDialogoCanvas = "tela";
 let indiceDialogoTela = 0;
 let dialogoTelaCompleto = false;
@@ -3575,7 +3588,7 @@ function desenharPixels() {
 }
 
 function adicionarCaractereDialogo(elemento, caractere) {
-    if (caractere === "â– ") {
+    if (caractere === "\u25A0") {
         const simbolo = document.createElement("span");
         simbolo.className = "simbolo-moeda-dialogo";
         simbolo.setAttribute("aria-hidden", "true");
@@ -5433,12 +5446,21 @@ if (modoTeste === "inicio") {
     abaComprarVisitada = true;
     exibirBotaoMercado();
     exibirBotaoCanvas();
-} else if (modoTeste === "tela-aberta") {
+} else if (modoTeste === "tela-desbloqueada") {
+    if (primeira) registrarObraDescoberta(primeira.imagem);
+    galeriaJaPressionada = false;
+    mercadoJaPressionado = false;
+    mercadoJaAberto = false;
     canvasDesbloqueado = true;
-    canvasJaPressionado = true;
+    canvasJaPressionado = false;
     canvasPrimeiraVisitaConcluida = false;
+    botaoGaleria.style.display = "block";
+    atualizarPulsacaoBotoesNavegacao();
+    exibirBotaoMercado();
     botaoCanvas.style.display = "block";
-    iniciarAtalhoTelaAberta = true;
+    botaoCanvas.style.opacity = "1";
+    atualizarPulsacaoBotoesNavegacao();
+    posicionarBotoesNavegacao();
 } else if (modoTeste === "galeria-desbloqueada") {
     if (primeira) registrarObraDescoberta(primeira.imagem);
     botaoGaleria.style.display = "block";
@@ -5474,18 +5496,8 @@ if (progressoSalvo) {
         carregarImagem(configuracao.imagem);
     }
 
-    if (iniciarAtalhoTelaAberta) abrirTelaCanvas();
-
 });
 </script>
 
 </body>
 </html>
-
-
-
-
-
-
-
-<!-- novo deploy Pages -->
