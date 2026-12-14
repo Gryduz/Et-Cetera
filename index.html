@@ -1521,6 +1521,7 @@ const conteudoPadraoIngles = new Map([
     ["Cubo", "Cube"], ["Carlos Antônio Garibaldi", "Carlos Antônio Garibaldi"], ["Imbu", "Imbu"], ["<3", "<3"],
     ["Clique poderoso", "Powerful Click"],
     ["Revela 1 pixel extra a cada clique.", "Reveals 1 extra pixel per click."],
+    ["Segurar o quadrado gera 1 clique por segundo.", "Holding the square generates 1 click per second."],
     ["Revela +1 pixel automaticamente a cada 5 segundos.", "Automatically reveals +1 pixel every 5 seconds."],
     ["Aumenta os pixels revelados por cada Engrenagem.", "Increases the pixels revealed by each Gear."],
     ["Pixels por Engrenagem", "Pixels per Gear"],
@@ -1529,6 +1530,58 @@ const conteudoPadraoIngles = new Map([
     ["\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"", "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\""],
     ["O primeiro item chama Clique poderoso", "The first item is called Powerful Click"]
 ].map(([portugues, ingles]) => [chaveTextoTraduzivel(portugues), ingles]));
+function nivelRomanoItem(nome) {
+    const sufixo = String(nome ?? "").trim().match(/\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i)?.[1]?.toUpperCase();
+    const valores = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20 };
+    return sufixo ? valores[sufixo] || 1 : 1;
+}
+function dadosFamiliaItem(nome) {
+    const texto = String(nome ?? "").trim();
+    const correspondencia = texto.match(/^(.*?)\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i);
+    return {
+        familia: (correspondencia ? correspondencia[1] : texto).trim().toLocaleLowerCase("pt-BR"),
+        nivel: correspondencia ? nivelRomanoItem(texto) : 1,
+        temNumeral: Boolean(correspondencia)
+    };
+}
+function requisitoAutomaticoFamiliaItem(item, itens = configuracao.itensCompraMercado || []) {
+    const atual = dadosFamiliaItem(item?.nome);
+    if (!atual.temNumeral || atual.nivel <= 1) return "";
+    const anteriores = itens
+        .filter(candidato => candidato?.id && candidato.id !== item.id)
+        .map(candidato => ({ item: candidato, dados: dadosFamiliaItem(candidato?.nome) }))
+        .filter(candidato => candidato.dados.familia === atual.familia && candidato.dados.nivel < atual.nivel);
+    if (!anteriores.length) return "";
+    const nivelMaisAlto = Math.max(...anteriores.map(candidato => candidato.dados.nivel));
+    const mesmoNivel = anteriores.filter(candidato => candidato.dados.nivel === nivelMaisAlto);
+    // Para o nível II, prefira o item base sem numeral quando houver.
+    const anterior = atual.nivel === 2
+        ? (mesmoNivel.find(candidato => !candidato.dados.temNumeral) || mesmoNivel[0])
+        : mesmoNivel[0];
+    return anterior.item.id;
+}
+function requisitosDesbloqueioItem(item) {
+    return [...new Set([
+        requisitoAutomaticoFamiliaItem(item),
+        item?.desbloqueiaApos,
+        item?.desbloqueiaApos2
+    ].filter(Boolean))];
+}
+function itemMercadoDesbloqueado(item) {
+    const requisitoAutomatico = requisitoAutomaticoFamiliaItem(item);
+    if (item?.itemInicial && !requisitoAutomatico) return true;
+    const requisitos = requisitosDesbloqueioItem(item);
+    return requisitos.length > 0 && requisitos.every(id => itensCompradosMercado.has(id));
+}
+function intervaloCliqueSeguradoParaNivel(nivel) {
+    return Math.max(1, 11 - Math.max(1, Math.floor(Number(nivel) || 1))) / 10;
+}
+function descricaoCliqueSeguradoItem(nome) {
+    const nivel = nivelRomanoItem(nome);
+    if (nivel <= 1) return "Segurar o quadrado gera 1 clique por segundo.";
+    const intervalo = intervaloCliqueSeguradoParaNivel(nivel).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return `Segurar o quadrado gera 1 clique a cada ${intervalo} segundos.`;
+}
 function traduzirNomeNumeradoItem(texto) {
     const nomeOriginal = String(texto ?? "").trim();
     const partes = nomeOriginal.match(/^(.*?)\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i);
@@ -1546,6 +1599,8 @@ function traduzirNomeNumeradoItem(texto) {
 }
 function traduzirConteudo(texto) {
     if (idiomaJogo !== "en") return texto;
+    const descricaoCliqueSegurado = String(texto ?? "").match(/^Segurar o quadrado gera 1 clique a cada ([0-9]+(?:,[0-9]+)?) segundos\.$/i);
+    if (descricaoCliqueSegurado) return `Holding the square generates 1 click every ${descricaoCliqueSegurado[1].replace(",", ".")} seconds.`;
     const traducaoAutomaticaItem = traduzirNomeNumeradoItem(texto);
     if (traducaoAutomaticaItem) return traducaoAutomaticaItem;
     const chave = chaveTextoTraduzivel(texto);
@@ -1687,6 +1742,9 @@ let moedasMercado = 0;
 let bonusPixelsPorClique = 0;
 let itensCompradosMercado = new Set();
 let historicoItensCompradosMercado = [];
+let temporizadorCliqueSegurado = null;
+let cliqueSeguradoEmAndamento = false;
+let cliquesAutomaticosNestaPressao = 0;
 let temporizadorRevelacaoAutomatica = null;
 let pixelsAutomaticosAgendados = 0;
 let proximaRevelacaoAutomaticaEm = 0;
@@ -3127,7 +3185,7 @@ function normalizarItensCompraMercado() {
     configuracao.itensCompraMercado = itens.map((item, indice) => {
         const nome = String(item?.nome || "Novo item");
         const correspondeCliquePoderoso = /^Clique poderoso(?:\s+[IVXLCDM]+)?$/i.test(nome.trim());
-        const efeitosConhecidos = ["pixelsPorClique", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras", "vendaAutomatica"];
+        const efeitosConhecidos = ["pixelsPorClique", "cliquePorSegundoSegurado", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras", "vendaAutomatica"];
         const efeito = efeitosConhecidos.includes(item?.efeito)
             ? item.efeito
             : (migrandoEfeitosAntigos && correspondeCliquePoderoso ? "pixelsPorClique" : "nenhum");
@@ -3142,11 +3200,13 @@ function normalizarItensCompraMercado() {
             nome,
             descricao: efeito === "vendaAutomatica"
                 ? descricaoVendaAutomatica()
+                : (efeito === "cliquePorSegundoSegurado"
+                ? descricaoCliqueSeguradoItem(nome)
                 : (item?.descricao == null
                 ? (efeito === "pixelsPorClique"
                     ? "Revela 1 pixel extra a cada clique."
                     : (efeito === "pixelAutomatico" ? "Revela +1 pixel automaticamente a cada 5 segundos." : (efeito === "potenciaPixelAutomatico" ? "Aumenta os pixels revelados por cada Engrenagem." : (efeito === "valorizacaoObras" ? "Aumenta o valor das obras em 5% por unidade comprada." : ""))))
-                : String(item.descricao)),
+                : String(item.descricao))),
             icone: String(item?.icone || ""),
             preco: Math.max(0, Math.floor(Number(item?.preco) || 0)),
             efeito,
@@ -3168,6 +3228,10 @@ function normalizarItensCompraMercado() {
     const descricoesPorEfeito = new Map();
     configuracao.itensCompraMercado.forEach(item => {
         if (item.efeito === "nenhum") return;
+        if (item.efeito === "cliquePorSegundoSegurado") {
+            item.descricao = descricaoCliqueSeguradoItem(item.nome);
+            return;
+        }
         if (descricoesPorEfeito.has(item.efeito)) item.descricao = descricoesPorEfeito.get(item.efeito);
         else descricoesPorEfeito.set(item.efeito, item.descricao);
     });
@@ -3694,6 +3758,29 @@ function quantidadeEngrenagensCompradas() {
         if (item?.efeito !== "pixelAutomatico") return total;
         return total + Math.max(1, Math.floor(Number(item.quantidade) || 1));
     }, 0);
+}
+
+function efeitoCliqueSeguradoAtivo() {
+    return nivelCliqueSeguradoComprado() > 0;
+}
+
+function nivelCliqueSeguradoComprado() {
+    return historicoItensCompradosMercado.reduce((nivelAtual, itemComprado) => {
+        if (itemComprado?.efeito !== "cliquePorSegundoSegurado") return nivelAtual;
+        const itemConfigurado = configuracao.itensCompraMercado.find(item => item.id === itemComprado.id);
+        return Math.max(nivelAtual, nivelRomanoItem(itemConfigurado?.nome || itemComprado.nome));
+    }, 0);
+}
+
+function intervaloCliqueSeguradoMs(nivel = nivelCliqueSeguradoComprado()) {
+    return Math.round(intervaloCliqueSeguradoParaNivel(nivel || 1) * 1000);
+}
+
+function formatarIntervaloCliqueSegurado(nivel) {
+    return intervaloCliqueSeguradoParaNivel(nivel).toLocaleString(localidadeJogo, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+    });
 }
 
 function potenciaPixelsPorEngrenagem() {
@@ -4877,14 +4964,11 @@ function mostrarOfertaCompraMercado() {
         .map((item, indice) => ({ item, indice }))
         .filter(({ item }) =>
             !itensCompradosMercado.has(item.id) &&
-            (item.itemInicial || (() => {
-                const requisitos = [item.desbloqueiaApos, item.desbloqueiaApos2].filter(Boolean);
-                return requisitos.length > 0 && requisitos.every(id => itensCompradosMercado.has(id));
-            })())
+            itemMercadoDesbloqueado(item)
         )
         .map(oferta => {
             if (oferta.item.itemInicial) return { ...oferta, ordemDesbloqueio: -1 };
-            const requisitos = [oferta.item.desbloqueiaApos, oferta.item.desbloqueiaApos2].filter(Boolean);
+            const requisitos = requisitosDesbloqueioItem(oferta.item);
             const ordemDesbloqueio = Math.max(...requisitos.map(id => {
                 const compraHistorica = historicoItensCompradosMercado.findIndex(item => item?.id === id);
                 return compraHistorica >= 0 ? compraHistorica : [...itensCompradosMercado].indexOf(id);
@@ -4936,6 +5020,18 @@ function mostrarOfertaCompraMercado() {
             );
             efeito.textContent = `${idiomaJogo === "en" ? "Pixels per click" : "Pixel por clique"}: ${pixelsPorCliqueAtual} > ${pixelsPorCliqueAtual + 1}`;
             detalhes.append(efeito);
+        } else if (item.efeito === "cliquePorSegundoSegurado") {
+            const nivelAtual = nivelCliqueSeguradoComprado();
+            const nivelDoItem = nivelRomanoItem(item.nome);
+            const nivelDepoisDaCompra = Math.max(nivelAtual, nivelDoItem);
+            const efeito = document.createElement("span");
+            efeito.className = "efeito-oferta-compra";
+            const rotuloIntervalo = idiomaJogo === "en" ? "Click interval" : "Intervalo por clique";
+            const intervaloAtual = nivelAtual > 0
+                ? `${formatarIntervaloCliqueSegurado(nivelAtual)} > `
+                : "";
+            efeito.textContent = `${rotuloIntervalo}: ${intervaloAtual}${formatarIntervaloCliqueSegurado(nivelDepoisDaCompra)} s`;
+            detalhes.append(efeito);
         } else if (item.efeito === "pixelAutomatico") {
             const pixelsAutomaticosAtuais = quantidadePixelsAutomaticosComprados();
             const quantidadeDoItem = Math.max(1, Math.floor(Number(item.quantidade) || 1));
@@ -4971,7 +5067,7 @@ function mostrarOfertaCompraMercado() {
         const comprar = document.createElement("button");
         comprar.type = "button";
         comprar.className = "botao-comprar-oferta botao-base";
-        comprar.disabled = moedasMercado < item.preco || !["pixelsPorClique", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras", "vendaAutomatica"].includes(item.efeito);
+        comprar.disabled = moedasMercado < item.preco || !["pixelsPorClique", "cliquePorSegundoSegurado", "pixelAutomatico", "potenciaPixelAutomatico", "valorizacaoObras", "vendaAutomatica"].includes(item.efeito);
         comprar.setAttribute("aria-label", textoUI("buyThisItem").replace("{name}", traduzirConteudo(item.nome)).replace("{price}", item.preco.toLocaleString(localidadeJogo)));
         comprar.append(document.createTextNode(`${textoUI("buy").toUpperCase()} ${item.preco.toLocaleString(localidadeJogo)}`));
         const iconeMoeda = document.createElement("span");
@@ -5027,8 +5123,7 @@ window.addEventListener("storage", evento => {
 function comprarItemMercado(item, indice) {
     const itens = configuracao.itensCompraMercado;
     if (itens[indice] !== item || moedasMercado < item.preco) return;
-    const requisitosDesbloqueio = [item.desbloqueiaApos, item.desbloqueiaApos2].filter(Boolean);
-    if (!item.itemInicial && (!requisitosDesbloqueio.length || !requisitosDesbloqueio.every(id => itensCompradosMercado.has(id)))) return;
+    if (!itemMercadoDesbloqueado(item)) return;
     itensCompradosMercado.add(item.id);
     historicoItensCompradosMercado.push({ ...item });
     atualizarFaixaItensCompradosMercado();
@@ -5297,17 +5392,67 @@ botaoContinuar.addEventListener("click", function(evento) {
     reiniciarParaNovaImagem();
 });
 
-container.addEventListener("click", function(evento) {
-    evento.stopPropagation();
+function pararCliquesAutomaticosSegurados(preservarCliquesDaPressao = false) {
+    if (temporizadorCliqueSegurado !== null) {
+        clearInterval(temporizadorCliqueSegurado);
+        temporizadorCliqueSegurado = null;
+    }
+    cliqueSeguradoEmAndamento = false;
+    if (!preservarCliquesDaPressao) cliquesAutomaticosNestaPressao = 0;
+}
+
+function executarCliqueNoQuadrado() {
     if (aguardandoContinuarSegundaImagem) return;
     if (imagemConcluida()) {
         iniciarMovimentoFinal();
         return;
     }
-
     iniciarDeslizamentoQuadrado();
     animarClique();
     revelarPixels();
+}
+
+container.addEventListener("pointerdown", function(evento) {
+    if (evento.button !== 0 || !efeitoCliqueSeguradoAtivo() || cliqueSeguradoEmAndamento) return;
+    pararCliquesAutomaticosSegurados();
+    cliqueSeguradoEmAndamento = true;
+    temporizadorCliqueSegurado = setInterval(function() {
+        if (!cliqueSeguradoEmAndamento || !efeitoCliqueSeguradoAtivo() || aguardandoContinuarSegundaImagem) {
+            pararCliquesAutomaticosSegurados(true);
+            return;
+        }
+        executarCliqueNoQuadrado();
+        cliquesAutomaticosNestaPressao++;
+        // Em obras únicas, encerra a pressão ao abrir a apresentação final.
+        // Em uma repetida, mantém o intervalo ativo para ele continuar na próxima obra.
+        if (aguardandoContinuarSegundaImagem || (movimentoFinalIniciado && etapaImagemAtual !== "duplicada")) {
+            pararCliquesAutomaticosSegurados(true);
+        }
+    }, intervaloCliqueSeguradoMs());
+});
+
+function encerrarPressaoDoQuadrado() {
+    const houveCliquesAutomaticos = cliquesAutomaticosNestaPressao > 0;
+    pararCliquesAutomaticosSegurados(houveCliquesAutomaticos);
+    if (houveCliquesAutomaticos) {
+        setTimeout(() => { cliquesAutomaticosNestaPressao = 0; }, 0);
+    }
+}
+
+window.addEventListener("pointerup", encerrarPressaoDoQuadrado);
+window.addEventListener("pointercancel", encerrarPressaoDoQuadrado);
+window.addEventListener("blur", encerrarPressaoDoQuadrado);
+document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState !== "visible") encerrarPressaoDoQuadrado();
+});
+
+container.addEventListener("click", function(evento) {
+    evento.stopPropagation();
+    if (cliquesAutomaticosNestaPressao > 0) {
+        cliquesAutomaticosNestaPressao = 0;
+        return;
+    }
+    executarCliqueNoQuadrado();
 });
 
 document.addEventListener("click", function(evento) {
@@ -5501,3 +5646,9 @@ if (progressoSalvo) {
 
 </body>
 </html>
+
+
+
+
+
+

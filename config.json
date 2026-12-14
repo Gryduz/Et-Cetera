@@ -309,6 +309,14 @@
       "credito": "- Grydüz",
       "pixelsValidos": 163,
       "peso": 64
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
+      "titulo": "Túnel da Carpa",
+      "corpo": "Termina no portão do dragão.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 175,
+      "peso": 70
     }
   ],
   "dialogosSegundaImagem": [
@@ -489,7 +497,7 @@
       "nome": "Cursor V",
       "descricao": "Revela 1 pixel extra a cada clique.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
-      "preco": 338,
+      "preco": 335,
       "efeito": "pixelsPorClique",
       "quantidade": 1
     },
@@ -573,6 +581,102 @@
       "descricao": "Aumenta o valor das obras em 5% por unidade comprada.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
       "preco": 550,
+      "efeito": "valorizacaoObras",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797208436259",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-mxgykczw-hcvc2ymr",
+      "desbloqueiaApos2": "",
+      "nome": "Túnel da Carpa",
+      "descricao": "Segurar o quadrado gera 1 clique por segundo.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
+      "preco": 150,
+      "efeito": "cliquePorSegundoSegurado",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209022847",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796934339277",
+      "desbloqueiaApos2": "item-1797208436259",
+      "nome": "Túnel da Carpa II",
+      "descricao": "Segurar o quadrado gera 1 clique a cada 0,9 segundos.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
+      "preco": 225,
+      "efeito": "cliquePorSegundoSegurado",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209488943",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-mxgykczw-s00skie4",
+      "desbloqueiaApos2": "",
+      "nome": "Túnel da Carpa III",
+      "descricao": "Segurar o quadrado gera 1 clique a cada 0,8 segundos.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
+      "preco": 335,
+      "efeito": "cliquePorSegundoSegurado",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209556431",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-mxgykczw-s00skie4",
+      "desbloqueiaApos2": "",
+      "nome": "Túnel da Carpa IV",
+      "descricao": "Segurar o quadrado gera 1 clique a cada 0,7 segundos.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
+      "preco": 505,
+      "efeito": "cliquePorSegundoSegurado",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209617717",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-mxgykczw-s00skie4",
+      "desbloqueiaApos2": "",
+      "nome": "Túnel da Carpa V",
+      "descricao": "Segurar o quadrado gera 1 clique a cada 0,6 segundos.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
+      "preco": 760,
+      "efeito": "cliquePorSegundoSegurado",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209680920",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1797099625456",
+      "desbloqueiaApos2": "",
+      "nome": "Vendedor III",
+      "descricao": "Vende automaticamente 1 obra repetida a cada 20 segundos.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
+      "preco": 600,
+      "efeito": "vendaAutomatica",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209721489",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1796967413895",
+      "desbloqueiaApos2": "item-1797093755221",
+      "nome": "Lubrificante V",
+      "descricao": "Engrenagens ficam mais produtivas.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
+      "preco": 1500,
+      "efeito": "potenciaPixelAutomatico",
+      "quantidade": 1
+    },
+    {
+      "id": "item-1797209776412",
+      "itemInicial": false,
+      "desbloqueiaApos": "item-1797100246774",
+      "desbloqueiaApos2": "",
+      "nome": "Mão visível do mercado III",
+      "descricao": "Aumenta o valor das obras em 5% por unidade comprada.",
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
+      "preco": 800,
       "efeito": "valorizacaoObras",
       "quantidade": 1
     }
@@ -724,7 +828,10 @@
     "Reiniciar": "Restart",
     "As vezes é importante começar de novo.": "Sometimes it is important to start over again.",
     "Voltar": "Go back",
-    "Volte e não olhe para trás.": "And don’t look back."
+    "Volte e não olhe para trás.": "And don’t look back.",
+    "Túnel da Carpa": "Carp tunnel",
+    "Segurar o quadrado gera 1 clique por segundo.": "Holding the square generates 1 click per second.",
+    "Termina no portão do dragão.": "Ends on the Dragon Gate."
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {

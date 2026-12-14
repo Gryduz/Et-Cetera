@@ -71,6 +71,7 @@ const translationDefaults={
  'Boneco palito':'Stick Figure','Tabuleiro':'Chessboard','Olho':'Eye','Fatia de pizza':'Pizza Slice','Radioatividade':'Radioactivity','Gêmeos':'Twins','Cubo':'Cube',
  'Carlos Antônio Garibaldi':'Carlos Antônio Garibaldi','Imbu':'Imbu','Clique poderoso':'Powerful Click',
  'Revela 1 pixel extra a cada clique.':'Reveals 1 extra pixel per click.',
+ 'Segurar o quadrado gera 1 clique por segundo.':'Holding the square generates 1 click per second.',
  'Revela +1 pixel automaticamente a cada 5 segundos.':'Automatically reveals +1 pixel every 5 seconds.',
  'Aumenta os pixels revelados por cada Engrenagem.':'Increases the pixels revealed by each Gear.',
  'Aumenta o valor das obras em 5% por unidade comprada.':'Increases artwork value by 5% per unit purchased.',
@@ -79,7 +80,7 @@ const translationDefaults={
  'Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.':'Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin.',
  'Aqui você pode publicar a obra que criou na Tela.':'Here you can publish the artwork you created on the Canvas.'
 };
-const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Revela +1 pixel automaticamente a cada 5 segundos.','Aumenta os pixels revelados por cada Engrenagem.','Aumenta o valor das obras em 5% por unidade comprada.']);
+const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Segurar o quadrado gera 1 clique por segundo.','Revela +1 pixel automaticamente a cada 5 segundos.','Aumenta os pixels revelados por cada Engrenagem.','Aumenta o valor das obras em 5% por unidade comprada.']);
 const dialogueDefs=[
  {title:'Segunda imagem',text:'dialogosSegundaImagem',gifs:'gifsDialogosSegundaImagem'},
  {title:'Primeira visita à galeria',text:'dialogosGaleriaPrimeiraVisita',gifs:'gifsDialogosGaleriaPrimeiraVisita'},
@@ -179,6 +180,24 @@ function renderDialogs(){
 function familiaIconeItem(nome){
  return String(nome||'').trim().replace(/\s+(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV|XVI|XVII|XVIII|XIX|XX)$/i,'').trim().toLocaleLowerCase('pt-BR');
 }
+function nivelRomanoItem(nome){
+ const sufixo=String(nome||'').trim().match(/\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i)?.[1]?.toUpperCase();
+ const valores={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12,XIII:13,XIV:14,XV:15,XVI:16,XVII:17,XVIII:18,XIX:19,XX:20};
+ return sufixo?valores[sufixo]||1:1;
+}
+function requisitoAutomaticoFamiliaItem(item){
+ const texto=String(item?.nome||'').trim();const atual=texto.match(/^(.*?)\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i);if(!atual)return null;
+ const nivel=nivelRomanoItem(texto);if(nivel<=1)return null;const familia=familiaIconeItem(texto);
+ const anteriores=config.itensCompraMercado.filter(peer=>peer?.id&&peer.id!==item.id).map(peer=>({peer,nome:String(peer.nome||'').trim(),nivel:nivelRomanoItem(peer.nome),familia:familiaIconeItem(peer.nome)})).filter(entry=>entry.familia===familia&&entry.nivel<nivel);if(!anteriores.length)return null;
+ const maior=Math.max(...anteriores.map(entry=>entry.nivel));const nivelAnterior=anteriores.filter(entry=>entry.nivel===maior);return (nivel===2?nivelAnterior.find(entry=>!/\s+(?:XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i.test(entry.nome)):null)?.peer||nivelAnterior[0].peer;
+}
+function descricaoCliqueSeguradoItem(nome){
+ const nivel=nivelRomanoItem(nome);
+ if(nivel<=1)return 'Segurar o quadrado gera 1 clique por segundo.';
+ const decimos=Math.max(1,11-nivel);
+ const intervalo=(decimos/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+ return `Segurar o quadrado gera 1 clique a cada ${intervalo} segundos.`;
+}
 function sincronizarIconesItens(){
  const iconesPorFamilia=new Map();
  for(const item of config.itensCompraMercado){const familia=familiaIconeItem(item?.nome);if(familia&&item?.icone&&!iconesPorFamilia.has(familia))iconesPorFamilia.set(familia,item.icone)}
@@ -186,22 +205,22 @@ function sincronizarIconesItens(){
 }
 function renderMarket(){
  sincronizarIconesItens();
- for(const item of config.itensCompraMercado){if(item?.efeito==='vendaAutomatica')item.descricao=descricaoVendaAutomatica()}
+ for(const item of config.itensCompraMercado){if(item?.efeito==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();if(item?.efeito==='cliquePorSegundoSegurado')item.descricao=descricaoCliqueSeguradoItem(item.nome)}
  const sharedDescriptions=new Map();
- for(const item of config.itensCompraMercado){const effect=item?.efeito||'pixelsPorClique';if(sharedDescriptions.has(effect))item.descricao=sharedDescriptions.get(effect);else sharedDescriptions.set(effect,item?.descricao||'')}
+ for(const item of config.itensCompraMercado){const effect=item?.efeito||'pixelsPorClique';if(effect==='cliquePorSegundoSegurado')continue;if(sharedDescriptions.has(effect))item.descricao=sharedDescriptions.get(effect);else sharedDescriptions.set(effect,item?.descricao||'')}
  content.replaceChildren($('h2',{class:'section-title',text:'Mercado'}),$('p',{class:'muted',text:'Itens com o mesmo efeito compartilham a mesma descrição. Ao editar uma, as descrições dos outros itens desse efeito também mudam.'}));
  const tempoField=numField('Tempo para vender cada obra automaticamente (segundos)',config.tempoVendaAutomaticaSegundos,v=>{config.tempoVendaAutomaticaSegundos=Math.max(1,Math.floor(v)||20);const descricao=descricaoVendaAutomatica();for(const item of config.itensCompraMercado){if(item?.efeito==='vendaAutomatica')item.descricao=descricao}content.querySelectorAll('[data-descricao-venda-automatica]').forEach(input=>input.value=descricao)},1,3600,1);content.append(tempoField);
  const descriptionInputs=new Map();
- const rotulosEfeito={pixelsPorClique:'Pixels por clique',pixelAutomatico:'Engrenagem — pixels automáticos',potenciaPixelAutomatico:'Potência da Engrenagem',valorizacaoObras:'Valorização das obras',vendaAutomatica:'Venda automática',nenhum:'Sem efeito especial'};
+ const rotulosEfeito={pixelsPorClique:'Pixels por clique',cliquePorSegundoSegurado:'Clique automático ao segurar',pixelAutomatico:'Engrenagem — pixels automáticos',potenciaPixelAutomatico:'Potência da Engrenagem',valorizacaoObras:'Valorização das obras',vendaAutomatica:'Venda automática',nenhum:'Sem efeito especial'};
  const gruposItens=new Map();config.itensCompraMercado.forEach((item,i)=>{const efeito=item?.efeito||'pixelsPorClique';if(!gruposItens.has(efeito))gruposItens.set(efeito,[]);gruposItens.get(efeito).push({item:item||{},i})});
  for(const [efeito,grupo] of gruposItens){const grupoDetails=$('details',{class:'card'});grupoDetails.append($('summary',{text:`${rotulosEfeito[efeito]||efeito} (${grupo.length})`}));for(const {item,i} of grupo){const details=$('details',{class:'card'});details.append($('summary',{text:(item.nome||'Novo item')+' — '+(item.preco||0)+' moedas'}));const grid=$('div',{class:'grid'});
   const effectKey=()=>item.efeito||'pixelsPorClique';
   const nameField=textField('Nome',item.nome,v=>{item.nome=v;details.querySelector('summary').textContent=v||'Novo item'});nameField.querySelector('input').addEventListener('change',()=>{sincronizarIconesItens();render()});grid.append(nameField);
-  const descriptionField=textField('Descrição',item.descricao,v=>{for(const peer of config.itensCompraMercado){if((peer.efeito||'pixelsPorClique')===effectKey())peer.descricao=v}for(const input of descriptionInputs.get(effectKey())||[])input.value=v},true);
-  const descriptionInput=descriptionField.querySelector('textarea');if(effectKey()==='vendaAutomatica'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoVendaAutomatica='true'}if(effectKey()==='pixelAutomatico'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoEngrenagem='true'}if(!descriptionInputs.has(effectKey()))descriptionInputs.set(effectKey(),[]);descriptionInputs.get(effectKey()).push(descriptionInput);grid.append(descriptionField);
+  const descriptionField=textField('Descrição',item.descricao,v=>{if(effectKey()==='cliquePorSegundoSegurado')return;for(const peer of config.itensCompraMercado){if((peer.efeito||'pixelsPorClique')===effectKey())peer.descricao=v}for(const input of descriptionInputs.get(effectKey())||[])input.value=v},true);
+  const descriptionInput=descriptionField.querySelector('textarea');if(effectKey()==='vendaAutomatica'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoVendaAutomatica='true'}if(effectKey()==='pixelAutomatico'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoEngrenagem='true'}if(effectKey()==='cliquePorSegundoSegurado')descriptionInput.readOnly=true;if(!descriptionInputs.has(effectKey()))descriptionInputs.set(effectKey(),[]);descriptionInputs.get(effectKey()).push(descriptionInput);grid.append(descriptionField);
   grid.append(numField('Preço',item.preco,v=>item.preco=v));
-  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['potenciaPixelAutomatico','Aumenta os pixels revelados por Engrenagem'],['valorizacaoObras','Aumenta o valor das obras em 5%'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='potenciaPixelAutomatico')item.descricao='Aumenta os pixels revelados por cada Engrenagem.';else if(sel.value==='valorizacaoObras')item.descricao='Aumenta o valor das obras em 5% por unidade comprada.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
-  const unlock=$('div',{class:'grid'});const opcoesDesbloqueio=()=>{const options=[];for(const [value,text] of [['','Sem condição']])options.push([value,text]);config.itensCompraMercado.forEach((o,j)=>{if(j!==i&&o?.id)options.push([o.id,o.nome||o.id])});return options};const requisitoPrincipal=$('label');requisitoPrincipal.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');opcoesDesbloqueio().forEach(([value,text])=>us.append($('option',{value,text})));us.value=item.desbloqueiaApos||'';const requisitoAdicional=$('label');requisitoAdicional.append($('span',{text:'E também comprar (opcional)'}));const us2=$('select');opcoesDesbloqueio().forEach(([value,text])=>us2.append($('option',{value,text})));us2.value=item.desbloqueiaApos2||'';us2.disabled=!us.value;us.addEventListener('change',()=>{item.desbloqueiaApos=us.value;if(us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value;us2.disabled=!us.value});us2.addEventListener('change',()=>{if(us2.value&&us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value});requisitoPrincipal.append(us);requisitoAdicional.append(us2);unlock.append(requisitoPrincipal,requisitoAdicional);grid.append(unlock);
+  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['cliquePorSegundoSegurado','Clique automático ao segurar (cada versão reduz 0,1 s)'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['potenciaPixelAutomatico','Aumenta os pixels revelados por Engrenagem'],['valorizacaoObras','Aumenta o valor das obras em 5%'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sel.value==='cliquePorSegundoSegurado')item.descricao=descricaoCliqueSeguradoItem(item.nome);else if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='potenciaPixelAutomatico')item.descricao='Aumenta os pixels revelados por cada Engrenagem.';else if(sel.value==='valorizacaoObras')item.descricao='Aumenta o valor das obras em 5% por unidade comprada.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
+  const unlock=$('div',{class:'grid'});const requisitoAutomatico=requisitoAutomaticoFamiliaItem(item);if(requisitoAutomatico){if(item.desbloqueiaApos===requisitoAutomatico)item.desbloqueiaApos='';if(item.desbloqueiaApos2===requisitoAutomatico)item.desbloqueiaApos2='';unlock.append($('p',{class:'muted',text:`Requisito automático: comprar ${requisitoAutomatico.nome||requisitoAutomatico.id}`}))}const opcoesDesbloqueio=()=>{const options=[];for(const [value,text] of [['','Sem condição']])options.push([value,text]);config.itensCompraMercado.forEach((o,j)=>{if(j!==i&&o?.id&&o.id!==requisitoAutomatico?.id)options.push([o.id,o.nome||o.id])});return options};const requisitoPrincipal=$('label');requisitoPrincipal.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');opcoesDesbloqueio().forEach(([value,text])=>us.append($('option',{value,text})));us.value=item.desbloqueiaApos||'';const requisitoAdicional=$('label');requisitoAdicional.append($('span',{text:'E também comprar (opcional)'}));const us2=$('select');opcoesDesbloqueio().forEach(([value,text])=>us2.append($('option',{value,text})));us2.value=item.desbloqueiaApos2||'';us2.disabled=!us.value;us.addEventListener('change',()=>{item.desbloqueiaApos=us.value;if(us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value;us2.disabled=!us.value});us2.addEventListener('change',()=>{if(us2.value&&us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value});requisitoPrincipal.append(us);requisitoAdicional.append(us2);unlock.append(requisitoPrincipal,requisitoAdicional);grid.append(unlock);
   grid.append(imageUpload(item.icone,v=>{const familia=familiaIconeItem(item.nome);for(const peer of config.itensCompraMercado){if(familiaIconeItem(peer?.nome)===familia)peer.icone=v}render()},'Ícone do item'));grid.append(numField('Quantidade do efeito por compra',item.quantidade??1,v=>item.quantidade=v));details.append(grid);
   const del=$('button',{type:'button',text:'REMOVER ITEM'});del.addEventListener('click',()=>{config.itensCompraMercado.splice(i,1);render()});details.append(del);grupoDetails.append(details)
  }content.append(grupoDetails)}const add=$('button',{type:'button',text:'+ ADICIONAR ITEM'});add.addEventListener('click',()=>{config.itensCompraMercado.push({id:'item-'+Date.now(),itemInicial:false,desbloqueiaApos:config.itensCompraMercado[0]?.id||'',desbloqueiaApos2:'',nome:'Novo item',descricao:'',icone:'',preco:0,efeito:'pixelsPorClique',quantidade:1});render()});content.append(add)
@@ -219,8 +238,13 @@ function traducaoAutomaticaNomeNumerado(nome){
  const traducaoBase=String(traducaoConfigurada??traducaoPadrao??'').trim();
  return traducaoBase?{base:nomeBase,texto:`${traducaoBase} ${partes[2].toUpperCase()}`}:null;
 }
+function traducaoAutomaticaDescricaoItem(texto){
+ const original=String(texto||'').trim();if(original==='Segurar o quadrado gera 1 clique por segundo.')return 'Holding the square generates 1 click per second.';
+ const partes=original.match(/^Segurar o quadrado gera 1 clique a cada ([0-9]+(?:,[0-9]+)?) segundos\.$/i);return partes?`Holding the square generates 1 click every ${partes[1].replace(',','.')} seconds.`:null;
+}
+function traducaoAutomaticaItem(original){return traducaoAutomaticaDescricaoItem(original)||traducaoAutomaticaNomeNumerado(original)?.texto||null}
 function renderTranslations(){
- content.replaceChildren($('h2',{class:'section-title',text:'Tradução'}),$('p',{class:'muted',text:'O texto original aparece à esquerda e a tradução editável à direita. Nomes de itens com numeral romano usam automaticamente a tradução do item base.'}));
+ content.replaceChildren($('h2',{class:'section-title',text:'Tradução'}),$('p',{class:'muted',text:'O texto original aparece à esquerda e a tradução editável à direita. Nomes de itens com numeral romano e descrições do Túnel da Carpa são traduzidos automaticamente.'}));
  const categorias=[['works','OBRAS'],['dialogs','DIÁLOGOS'],['buttons','BOTÕES'],['items','ITENS'],['interface','INTERFACE']];
  const entradas=new Map(categorias.map(([id])=>[id,new Set()]));
  const adicionar=(categoria,texto)=>{const original=String(texto||'').trim();if(original)entradas.get(categoria).add(original)};
@@ -245,7 +269,7 @@ function renderTranslations(){
 
  const linhasUI=new Map();
  const atualizarContagens=[];
- const traducaoAtual=original=>traducaoAutomaticaNomeNumerado(original)?.texto??String(config.traducoes[original]??'');
+ const traducaoAtual=original=>traducaoAutomaticaItem(original)??String(config.traducoes[original]??'');
  for(const [id,label] of categorias){
   const originais=[...entradas.get(id)];if(!originais.length)continue;
   const section=$('details',{class:'card translation-category'});const sectionSummary=$('summary');section.append(sectionSummary);
@@ -256,7 +280,7 @@ function renderTranslations(){
    const badge=$('span',{class:'translation-badge'});const sourceLabel=$('span',{text:original});rowSummary.append(badge,sourceLabel);
    const fields=$('div',{class:'translation-fields'});const source=$('label');source.append($('span',{text:'ORIGINAL'}));const sourceArea=$('textarea',{readonly:'',rows:'3'});sourceArea.value=original;source.append(sourceArea);
    const field=$('label');const translationLabel=$('span');field.append(translationLabel);const area=$('textarea',{rows:'3','aria-label':'Tradução de: '+original});
-   const atualizarLinha=()=>{const derivada=traducaoAutomaticaNomeNumerado(original);const valor=derivada?.texto??String(config.traducoes[original]??'');area.value=valor;area.readOnly=!!derivada;translationLabel.textContent=derivada?'TRADUÇÃO AUTOMÁTICA':'TRADUÇÃO';badge.textContent=derivada?'AUTOMÁTICA':'SEM TRADUÇÃO';badge.hidden=derivada||!!valor.trim();badge.style.display=badge.hidden?'none':'inline-block'};
+   const atualizarLinha=()=>{const derivada=traducaoAutomaticaItem(original);const valor=derivada??String(config.traducoes[original]??'');area.value=valor;area.readOnly=!!derivada;translationLabel.textContent=derivada?'TRADUÇÃO AUTOMÁTICA':'TRADUÇÃO';badge.textContent=derivada?'AUTOMÁTICA':'SEM TRADUÇÃO';badge.hidden=derivada||!!valor.trim();badge.style.display=badge.hidden?'none':'inline-block'};
    linhasUI.set(original,{area,atualizarLinha});atualizarLinha();
    area.addEventListener('input',()=>{config.traducoes[original]=area.value;for(const [nomeItem,linha] of linhasUI){if(traducaoAutomaticaNomeNumerado(nomeItem)?.base===original)linha.atualizarLinha()}for(const atualizar of atualizarContagens)atualizar()});
    field.append(area);fields.append(source,field);card.append(rowSummary,fields);section.append(card);
@@ -298,3 +322,4 @@ buildTabs();fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Er
 </script>
 </body>
 </html>
+
