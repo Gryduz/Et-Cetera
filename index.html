@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 125525)
+Total output lines: 7395
+
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -368,7 +371,17 @@ button, input, textarea, select, option {
     padding: 0 12px 24px;
 }
 
+.canvas-desenho-linha {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
 #canvas-pixelart {
+    margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(var(--tamanho-tela, 20), minmax(0, 1fr));
     grid-template-rows: repeat(var(--tamanho-tela, 20), minmax(0, 1fr));
@@ -403,9 +416,58 @@ button, input, textarea, select, option {
 #canvas-pixelart .canvas-pixel.pixel-branco:active { background: #fff !important; border: 0 !important; color: #000 !important; transform: none !important; box-shadow: none !important; }
 
 .canvas-paleta { display: flex; justify-content: center; gap: 12px; }
-#seletor-tamanho-tela { color: #fff; font: 10px "Et Cetera Moeda", "Press Start 2P", cursive; }
+#seletor-tamanho-tela { display: flex; align-items: center; gap: 10px; color: #fff; font: 10px "Et Cetera Moeda", "Press Start 2P", cursive; }
 #seletor-tamanho-tela[hidden] { display: none; }
-#tamanho-tela { background: #000; color: #fff; border: 2px solid #fff; border-radius: 0; font: inherit; padding: 8px; }
+#controle-tamanho-tela { position: relative; }
+#tamanho-tela {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 2px solid #fff;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+#tamanho-tela:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#tamanho-tela .seta-tamanho-tela {
+    width: 0;
+    height: 0;
+    border-top: 6px solid currentColor;
+    border-right: 6px solid transparent;
+    border-left: 6px solid transparent;
+}
+#opcoes-tamanho-tela {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    z-index: 40;
+    min-width: 100%;
+    padding: 0;
+    border: 2px solid #fff;
+    background: #000;
+}
+#opcoes-tamanho-tela[hidden] { display: none; }
+#opcoes-tamanho-tela button {
+    display: block;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+#opcoes-tamanho-tela button:hover,
+#opcoes-tamanho-tela button:focus-visible,
+#opcoes-tamanho-tela button[aria-selected="true"] { background: #fff; color: #000; }
 .canvas-acoes { display: flex; justify-content: center; gap: 12px; }
 .botao-base.canvas-desfazer {
     width: 52px !important;
@@ -460,11 +522,11 @@ button, input, textarea, select, option {
     .canvas-publicacao-voltar { top: max(10px, env(safe-area-inset-top)); left: 10px; }
 }
 #botao-publicar-canvas {
-    position: fixed;
-    left: 50%;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    z-index: 10;
-    --botao-layout-transform: translateX(-50%);
+    position: absolute;
+    top: 50%;
+    left: calc(50% + min(41vw, 27vh, 220px) + 12px);
+    z-index: 1;
+    --botao-layout-transform: translate(0, -50%);
 }
 .canvas-amostra { display: inline-block; width: 18px; height: 18px; border: 1px solid currentColor; vertical-align: middle; }
 .canvas-amostra.preto { background: #000; }
@@ -657,6 +719,7 @@ button, input, textarea, select, option {
     scrollbar-width: none;
     -ms-overflow-style: none;
     overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
 }
 #lista-ofertas-compra-mercado.com-arvore::-webkit-scrollbar { display: none; }
 .estrutura-arvore-mercado { position: relative; margin: 0 auto; }
@@ -1170,6 +1233,9 @@ button, input, textarea, select, option {
     #saldo-mercado, #saldo-canvas, #saldo-tela, #saldo-fabrica { margin-top: 8px; gap: 6px; font-size: 9px; }
     #canvas-pixelart { width: min(88vw, 48vh, 400px); }
     .canvas-conteudo { gap: 12px; margin-top: 14px; }
+    .canvas-desenho-linha { flex-direction: column; gap: 12px; }
+    .canvas-desenho-linha #canvas-pixelart { width: min(88vw, 48vh, 400px); flex: 0 1 auto; }
+    #botao-publicar-canvas { position: static; transform: none; padding: 11px 8px !important; font-size: 8px !important; }
     .canvas-paleta { gap: 8px; }
     #botao-desfazer-canvas,
     #botao-limpar-canvas { padding: 0 !important; }
@@ -1513,7 +1579,6 @@ button, input, textarea, select, option {
     <button id="botao-voltar-canvas" class="botao-base" type="button">VOLTAR</button>
     <h1 id="cabecalho-canvas">TELA</h1>
     <p id="saldo-tela" aria-label="Moedas disponíveis" aria-live="polite"><span aria-hidden="true">■</span><span>: <span id="saldo-moedas-tela">0</span></span></p>
-    <button id="botao-publicar-canvas" class="botao-base" type="button">PUBLICAR</button>
     <div id="dialogo-primeira-tela" class="dialogo-padrao" aria-live="polite">
         <img id="personagem-dialogo-tela" alt="">
         <p id="texto-dialogo-tela"></p>
@@ -1522,9 +1587,15 @@ button, input, textarea, select, option {
     <section class="canvas-conteudo" aria-label="Editor de pixel art">
         <label id="seletor-tamanho-tela" hidden>
             <span id="rotulo-tamanho-tela">Tamanho</span>
-            <select id="tamanho-tela" aria-label="Tamanho da tela"></select>
+            <div id="controle-tamanho-tela">
+                <button id="tamanho-tela" type="button" aria-label="Tamanho da tela" aria-haspopup="listbox" aria-expanded="false"><span id="valor-tamanho-tela">20×20</span><span class="seta-tamanho-tela" aria-hidden="true"></span></button>
+                <div id="opcoes-tamanho-tela" role="listbox" aria-label="Tamanho da tela" hidden></div>
+            </div>
         </label>
-        <div id="canvas-pixelart" role="group" aria-label="Grade de desenho de 20 por 20 pixels"></div>
+        <div class="canvas-desenho-linha">
+            <div id="canvas-pixelart" role="group" aria-label="Grade de desenho de 20 por 20 pixels"></div>
+            <button id="botao-publicar-canvas" class="botao-base" type="button">PUBLICAR</button>
+        </div>
         <div class="canvas-paleta" role="group" aria-label="Cores disponíveis">
             <button id="cor-canvas-preto" class="botao-base" type="button" aria-label="Preto" title="Preto" aria-pressed="false"></button>
             <button id="cor-canvas-branco" class="botao-base" type="button" aria-label="Branco" title="Branco" aria-pressed="true"></button>
@@ -1730,1381 +1801,7 @@ function nivelRomanoItem(nome) {
     const valores = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20 };
     return sufixo ? valores[sufixo] || 1 : 1;
 }
-function dadosFamiliaItem(nome) {
-    const texto = String(nome ?? "").trim();
-    const correspondencia = texto.match(/^(.*?)\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i);
-    return {
-        familia: (correspondencia ? correspondencia[1] : texto).trim().toLocaleLowerCase("pt-BR"),
-        nivel: correspondencia ? nivelRomanoItem(texto) : 1,
-        temNumeral: Boolean(correspondencia)
-    };
-}
-function requisitoAutomaticoFamiliaItem(item, itens = configuracao.itensCompraMercado || []) {
-    const atual = dadosFamiliaItem(item?.nome);
-    if (!atual.temNumeral || atual.nivel <= 1) return "";
-    const anteriores = itens
-        .filter(candidato => candidato?.id && candidato.id !== item.id)
-        .map(candidato => ({ item: candidato, dados: dadosFamiliaItem(candidato?.nome) }))
-        .filter(candidato => candidato.dados.familia === atual.familia && candidato.dados.nivel < atual.nivel);
-    if (!anteriores.length) return "";
-    const nivelMaisAlto = Math.max(...anteriores.map(candidato => candidato.dados.nivel));
-    const mesmoNivel = anteriores.filter(candidato => candidato.dados.nivel === nivelMaisAlto);
-    // Para o nível II, prefira o item base sem numeral quando houver.
-    const anterior = atual.nivel === 2
-        ? (mesmoNivel.find(candidato => !candidato.dados.temNumeral) || mesmoNivel[0])
-        : mesmoNivel[0];
-    return anterior.item.id;
-}
-function requisitosDesbloqueioItem(item) {
-    return [...new Set([
-        requisitoAutomaticoFamiliaItem(item),
-        item?.desbloqueiaApos,
-        item?.desbloqueiaApos2
-    ].filter(Boolean))];
-}
-function itemMercadoDesbloqueado(item) {
-    if (item?.efeito === "obras25") return mercadoEmArvoreDesbloqueado() &&
-        requisitosDesbloqueioItem(item).every(id => itensCompradosMercado.has(id));
-    const requisitoAutomatico = requisitoAutomaticoFamiliaItem(item);
-    if (item?.itemInicial && !requisitoAutomatico) return true;
-    const requisitos = requisitosDesbloqueioItem(item);
-    return requisitos.length > 0 && requisitos.every(id => itensCompradosMercado.has(id));
-}
-function intervaloCliqueSeguradoParaNivel(nivel) {
-    return Math.max(1, 11 - Math.max(1, Math.floor(Number(nivel) || 1))) / 10;
-}
-function descricaoCliqueSeguradoItem(nome) {
-    const nivel = nivelRomanoItem(nome);
-    if (nivel <= 1) return "Segurar o quadrado gera 1 clique por segundo.";
-    const intervalo = intervaloCliqueSeguradoParaNivel(nivel).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    return `Segurar o quadrado gera 1 clique a cada ${intervalo} segundos.`;
-}
-function traduzirNomeNumeradoItem(texto) {
-    const nomeOriginal = String(texto ?? "").trim();
-    const partes = nomeOriginal.match(/^(.*?)\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i);
-    if (!partes) return "";
-
-    const nomeBase = partes[1].trim();
-    const chaveBase = chaveTextoTraduzivel(nomeBase);
-    const traducaoBaseConfigurada = Object.entries(traducoesConfiguradas).find(
-        ([original]) => chaveTextoTraduzivel(original) === chaveBase
-    )?.[1];
-    const traducaoBase = typeof traducaoBaseConfigurada === "string" && traducaoBaseConfigurada.trim()
-        ? traducaoBaseConfigurada.trim()
-        : conteudoPadraoIngles.get(chaveBase);
-    return traducaoBase ? `${traducaoBase} ${partes[2].toUpperCase()}` : "";
-}
-function traduzirConteudo(texto) {
-    if (idiomaJogo !== "en") return texto;
-    const descricaoCliqueSegurado = String(texto ?? "").match(/^Segurar o quadrado gera 1 clique a cada ([0-9]+(?:,[0-9]+)?) segundos\.$/i);
-    if (descricaoCliqueSegurado) {
-        const base = traducoesConfiguradas["Segurar o quadrado gera 1 clique por segundo."] || "Holding the square generates 1 click per second.";
-        const intervalo = descricaoCliqueSegurado[1].replace(",", ".");
-        const padrao = /(?:per second|every [\d.,]+ seconds?)\.?$/i;
-        if (base.includes("{intervalo}")) return base.replaceAll("{intervalo}", intervalo);
-        return padrao.test(base) ? base.replace(padrao, `every ${intervalo} seconds.`) : `Holding the square generates 1 click every ${intervalo} seconds.`;
-    }
-    const traducaoAutomaticaItem = traduzirNomeNumeradoItem(texto);
-    if (traducaoAutomaticaItem) return traducaoAutomaticaItem;
-    const chave = chaveTextoTraduzivel(texto);
-    const traducaoConfigurada = Object.entries(traducoesConfiguradas).find(([original]) => chaveTextoTraduzivel(original) === chave)?.[1];
-    if (typeof traducaoConfigurada === "string" && traducaoConfigurada.trim()) return traducaoConfigurada;
-    if (conteudoPadraoIngles.has(chave)) return conteudoPadraoIngles.get(chave);
-    const entradaCatalogo = Object.entries(CATALOGO_TRADUCAO_JOGO).find(([original]) => chaveTextoTraduzivel(original) === chave);
-    if (entradaCatalogo?.[1].traducao) return entradaCatalogo[1].traducao;
-    if (chave.startsWith("tente clicar nas obras para coletar")) return "Click the artworks to collect ■ as a reward.";
-    if (chave.startsWith("voce pode vender as obras por")) return "You can sell artworks here by clicking them, then use ■ to buy things.";
-    if (chave.startsWith("e o gato primordial")) return "This is the Primordial Cat. It is primordial because it came first.";
-    return texto;
-}
-function aplicarIdiomaInterface() {
-    document.documentElement.lang = idiomaJogo === "en" ? "en" : "pt-BR";
-    if (idiomaJogo !== "en") return;
-    const textos = {
-        "#botao-galeria": "gallery", "#botao-mercado": "market", "#botao-canvas": "canvas",
-        "#botao-fabrica": "factory", "#cabecalho-fabrica": "factory",
-        "#editar-fabrica": "editFactory",
-        "#cabecalho-mercado": "market", "#cabecalho-canvas": "canvas",
-        "#botao-voltar-galeria": "back", "#botao-voltar-mercado": "back", "#botao-voltar-canvas": "back", "#botao-publicar-canvas": "publish",
-        "#botao-vender": "sell", "#botao-comprar": "buy", "#rotulo-botao-limpar-canvas": "clear", "#texto-confirmacao-limpeza": "confirmClearCanvas", "#botao-cancelar-limpeza-canvas": "cancel",
-        "#botao-confirmar-limpeza-canvas": "clear",
-        "#titulo-publicacao-canvas": "publishArtwork", "#rotulo-titulo-publicacao": "title", "#rotulo-descricao-publicacao": "description", "#rotulo-autor-publicacao": "author", "#botao-voltar-publicacao-canvas": "back", "#botao-baixar-publicacao-canvas": "download", "#aba-galeria-jogo": "game", "#aba-galeria-pessoal": "myArtworks", "#texto-estado-publicacao-canvas": "publishedArtwork",
-        "#botao-editar-obra-galeria": "editArtwork", "#titulo-editar-obra-galeria": "editArtwork", "#rotulo-titulo-edicao-obra": "title", "#rotulo-descricao-edicao-obra": "description", "#rotulo-autor-edicao-obra": "author", "#botao-cancelar-edicao-obra": "cancel", "#botao-excluir-obra-galeria": "deleteArtwork", "#botao-salvar-edicao-obra": "saveChanges", "#texto-confirmacao-exclusao-obra": "deleteArtworkConfirm", "#botao-cancelar-exclusao-obra": "cancel", "#botao-confirmar-exclusao-obra": "deleteArtwork",
-        "#botao-recompensa-apresentacao-galeria": "reward", "#botao-recompensa-final": "reward",
-        "#botao-continuar-apresentacao-galeria": "continue", "#botao-continuar": "continue",
-        "#mensagem-comprar-mercado": "noBuyOffers"
-    };
-    for (const [seletor, chave] of Object.entries(textos)) {
-        const elemento = document.querySelector(seletor);
-        if (elemento) elemento.textContent = textoUI(chave);
-    }
-    for (const [seletor, chave] of [
-        ["#adicionar-fabrica", "addFactory"],
-        ["#adicionar-esteira", "addConveyor"],
-        ["#adicionar-buraco", "addHole"]
-    ]) document.querySelector(seletor)?.setAttribute("aria-label", textoUI(chave));
-    for (const [seletor, chave] of [["#cor-canvas-preto", "black"], ["#cor-canvas-branco", "white"]]) {
-        const elemento = document.querySelector(seletor);
-        if (elemento) {
-            elemento.setAttribute("aria-label", textoUI(chave));
-            elemento.title = textoUI(chave);
-        }
-    }
-    const cabecalhoGaleria = document.getElementById("cabecalho-galeria");
-    if (cabecalhoGaleria?.firstChild) cabecalhoGaleria.firstChild.textContent = textoUI("gallery");
-    const contagem = document.getElementById("contagem-galeria");
-    if (contagem) contagem.textContent = `${textoUI("revealed")}: 0 / 0`;
-    const rotulos = [
-        ["#tela-galeria", "gallery"], ["#tela-mercado", "market"], ["#tela-canvas", "canvas"], ["#saldo-mercado", "availableCoins"], ["#saldo-canvas", "availableCoins"], ["#saldo-tela", "availableCoins"],
-        ["#grade-galeria", "galleryWorks"], ["#lista-ofertas-compra-mercado", "buyOffers"],
-        ["#itens-comprados-mercado", "purchasedIcons"], ["#imagem-apresentacao-galeria", "selectedArtwork"],
-        ["#botao-avancar-intro-galeria", "continue"], ["#botao-avancar-dialogo-mercado", "continueDialog"],
-        ["#botao-continuar-segunda", "nextMessage"]
-    ];
-    for (const [seletor, chave] of rotulos) document.querySelector(seletor)?.setAttribute("aria-label", textoUI(chave));
-}
-aplicarIdiomaInterface();
-
-const configuracaoPadrao = {
-    posicao: 0,
-    posicaoArte: 75,
-    posicaoFinalArte: 25,
-    escalaArte: 100,
-    escalaFinalArte: 100,
-    velocidadeDeslizamentoFinal: 0.5,
-    velocidadeDeslizamento: 0.3,
-    velocidadeDeslizamentoFinal: 0.5,
-    velocidadeFadeOut: 0.5,
-    velocidadeFadeImagemRepetida: 0.5,
-    tamanhoObraGaleria: 180,
-    espacamentoObrasGaleria: 10,
-    velocidadeClique: 0.15,
-    intensidadeClique: 10,
-    tempoVendaAutomaticaSegundos: 20,
-    velocidadeFade: 0.5,
-    pixelsPorClique: 2,
-    pesoMaximoPorClique: {},
-    versaoSorteioPesos: 0,
-    imagem: null,
-    imagensColecao: [],
-
-    tituloTextoFinal: "",
-    corpoTextoFinal: "",
-    creditoTextoFinal: "",
-    tamanhoTituloTextoFinal: 36,
-    tamanhoCorpoTextoFinal: 24,
-    tamanhoCreditoTextoFinal: 14,
-    textoFinal: "",
-    dialogosSegundaImagem: [],
-    gifsDialogosSegundaImagem: [],
-    tamanhosGifsDialogosSegundaImagem: [],
-    dialogosGaleriaPrimeiraVisita: [],
-    dialogosGaleriaAposMercado: ["As obras que você ainda não encontrou agora aparecem como espaços brilhantes na galeria."],
-    gifsDialogosGaleriaAposMercado: [""],
-    tamanhosGifsDialogosGaleriaAposMercado: [96],
-    gifsDialogosGaleriaPrimeiraVisita: [],
-    tamanhosGifsDialogosGaleriaPrimeiraVisita: [],
-    dialogosMercadoPrimeiraVisita: ["Bem-vindo ao mercado! Venda obras repetidas para ganhar moedas."],
-    gifsDialogosMercadoPrimeiraVisita: [""],
-    tamanhosGifsDialogosMercadoPrimeiraVisita: [96],
-    dialogosComprarPrimeiraVisita: [],
-    gifsDialogosComprarPrimeiraVisita: [],
-    tamanhosGifsDialogosComprarPrimeiraVisita: [],
-    dialogosArvorePrimeiraVisita: ["Agora os itens do mercado estão organizados em uma árvore de habilidades."],
-    gifsDialogosArvorePrimeiraVisita: [""],
-    tamanhosGifsDialogosArvorePrimeiraVisita: [96],
-    dialogosTelaPrimeiraVisita: ["Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda."],
-    gifsDialogosTelaPrimeiraVisita: [""],
-    tamanhosGifsDialogosTelaPrimeiraVisita: [96],
-    dialogosPublicarPrimeiraVisita: ["Aqui você pode publicar a obra que criou na Tela."],
-    gifsDialogosPublicarPrimeiraVisita: [""],
-    tamanhosGifsDialogosPublicarPrimeiraVisita: [96],
-    itensCompraMercado: [{ nome: "Clique poderoso", descricao: "Revela 1 pixel extra a cada clique.", icone: "", preco: 100, efeito: "pixelsPorClique", quantidade: 1 }],
-    gifsPersonagensGaleria: [],
-    gifSegundaImagem: "",
-    gifGaleriaPrimeiraVisita: "",
-    textoSegundaImagem: "",
-    textoProximaEtapa: "",
-    textoExplicacaoGaleria: "Ol\u00e1! Bem-vindo \u00e0 galeria. Aqui voc\u00ea pode rever as pixel arts que descobriu durante o jogo. Volte sempre para encontrar novas imagens!",
-    posicaoHorizontalBotaoGaleria: 5,
-    posicaoVerticalBotaoGaleria: 5,
-    tamanhoBotaoGaleria: 100,
-    posicaoHorizontalBotaoSegundaImagem: 50,
-    posicaoVerticalBotaoSegundaImagem: 90,
-    posicaoHorizontalTextoFinal: 50,
-    posicaoVerticalTextoFinal: 50,
-    larguraCaixaTextoFinal: 80,
-    alturaCaixaTextoFinal: 50,
-    velocidadeFadeTextoFinal: 0.5,
-    esperaBotaoFinal: 2
-};
-
-const CONFIGURACAO_FIXA = {"posicao":30,"posicaoArte":70,"posicaoFinalArte":30,"escalaArte":125,"escalaFinalArte":200,"velocidadeDeslizamento":1.805,"velocidadeDeslizamentoFinal":1.064,"velocidadeFadeOut":0.7909999999999999,"velocidadeFadeImagemRepetida":0.50275,"tamanhoObraGaleria":200,"espacamentoObrasGaleria":50,"velocidadeClique":0.4025,"intensidadeClique":2,"velocidadeFade":0.8495000000000001,"tamanhosGifsDialogosSegundaImagem":[96,96],"tamanhosGifsDialogosGaleriaPrimeiraVisita":[96,96],"tamanhosGifsDialogosGaleriaAposMercado":[96,96],"tamanhosGifsDialogosMercadoPrimeiraVisita":[96,96],"tamanhosGifsDialogosComprarPrimeiraVisita":[96,96],"gifsPersonagensGaleria":[],"textoSegundaImagem":"Ei... Aqui embaixo...","textoProximaEtapa":"Eu quero te mostrar uma coisa.","textoExplicacaoGaleria":"Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...","posicaoHorizontalBotaoSegundaImagem":85,"posicaoVerticalBotaoSegundaImagem":90,"posicaoHorizontalBotaoGaleria":5,"posicaoVerticalBotaoGaleria":5,"tamanhoBotaoGaleria":105,"tituloTextoFinal":"Gato Primordial","corpoTextoFinal":"É o Gato Primordial, é primordial pois vem primeiro.","creditoTextoFinal":"- Grydüz","tamanhoTituloTextoFinal":36,"tamanhoCorpoTextoFinal":20,"tamanhoCreditoTextoFinal":14,"textoFinal":"Gato Primordial\n\nÉ o Gato Primordial, é primordial pois vem primeiro.","posicaoHorizontalTextoFinal":70,"posicaoVerticalTextoFinal":50,"larguraCaixaTextoFinal":40,"alturaCaixaTextoFinal":40,"velocidadeFadeTextoFinal":0.5,"esperaBotaoFinal":0.5,"tamanhoTextoFinal":40,"posicaoFinal":30,"velocidadeFinal":1,"escalaFinal":2,"versaoEfeitosMercado":1,"pixelsPorClique":2};
-const CONFIGURACAO_EDITAVEL = ["blocosFabrica","dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosArvorePrimeiraVisita","gifsDialogosArvorePrimeiraVisita","tamanhosGifsDialogosArvorePrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","dialogosTelaPrimeiraVisita","gifsDialogosTelaPrimeiraVisita","dialogosPublicarPrimeiraVisita","gifsDialogosPublicarPrimeiraVisita","itensCompraMercado","posicoesArvoreMercado","saidasArvoreMercado","imagem","imagensColecao","pesoMaximoPorClique","frequenciasPesosPorClique","frequenciasPesosTravadasPorClique","versaoSorteioPesos","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique","tempoVendaAutomaticaSegundos","traducoes"];
-
-let configuracao = { ...configuracaoPadrao };
-let obrasPublicadasPessoais = [];
-let conteudoImagemAtual = null;
-let sorteiosRealizados = 0;
-let indicesJaSorteados = [];
-let ultimoIndiceSorteado = -1;
-let imagemSegundaNaSessao = null;
-let idSegundaNaSessao = null;
-let imagensJaApresentadas = new Set();
-let obrasDescobertas = new Set();
-let obrasRepetidasMercado = [];
-let valoresObrasMercado = new Map();
-let moedasMercado = 0;
-let bonusPixelsPorClique = 0;
-let itensCompradosMercado = new Set();
-let historicoItensCompradosMercado = [];
-let temporizadorCliqueSegurado = null;
-let cliqueSeguradoEmAndamento = false;
-let cliquesAutomaticosNestaPressao = 0;
-let temporizadorRevelacaoAutomatica = null;
-let pixelsAutomaticosAgendados = 0;
-let proximaRevelacaoAutomaticaEm = 0;
-let pixelsAutomaticosPendentes = 0;
-let processadorRevelacaoAutomatica = null;
-let aguardandoAvancoAutomaticoRepetida = false;
-let temporizadorAvancoAutomaticoRepetida = null;
-let workerTemporizadoresVenda = null;
-let workerTemporizadoresVendaUrl = null;
-let workerTemporizadoresVendaIndisponivel = false;
-const callbacksTemporizadoresVenda = new Map();
-let proximoIdTemporizadorVenda = 0;
-document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") retomarProcessosEmSegundoPlano();
-});
-window.addEventListener("focus", retomarProcessosEmSegundoPlano);
-window.addEventListener("pageshow", retomarProcessosEmSegundoPlano);
-const vendasAutomaticasEmAndamento = new Map();
-const obrasSendoVendidas = new Set();
-let imagemAtualDataURL = null;
-let versaoCarregamentoImagem = 0;
-let temporizadorProximaImagem = null;
-let etapaImagemAtual = "revelando";
-let progressoParaRestaurar = null;
-
-const container = document.getElementById("container");
-const arteContainer = document.getElementById("arte-container");
-const canvas = document.getElementById("arte");
-const ctx = canvas.getContext("2d");
-const textoFinal = document.getElementById("texto-final");
-const acoesJogoFinal = document.getElementById("acoes-jogo-final");
-const botaoContinuar = document.getElementById("botao-continuar");
-const botaoRecompensaFinal = document.getElementById("botao-recompensa-final");
-const mensagemSegundaImagem = document.getElementById("mensagem-segunda-imagem");
-const textoMensagemSegunda = mensagemSegundaImagem.querySelector(".texto-mensagem");
-const personagemSegundaImagem = document.getElementById("personagem-segunda-imagem");
-const botaoContinuarSegunda = document.getElementById("botao-continuar-segunda");
-const botaoGaleria = document.getElementById("botao-galeria");
-const botaoMercado = document.getElementById("botao-mercado");
-const botaoCanvas = document.getElementById("botao-canvas");
-const botaoFabrica = document.getElementById("botao-fabrica");
-{
-    const area = document.getElementById("area-tabuleiro-fabrica");
-    const tabuleiro = document.getElementById("tabuleiro-fabrica");
-    const modelo = document.getElementById("objeto-fabrica");
-    const dicaBloco = document.getElementById("tooltip-fabrica");
-    const objetosFabricaComprados = new Set();
-    const historicoComprasFabrica = [];
-    const precoObjetoFabrica = tipo => {
-        const valorInicial = Math.max(0, Math.floor(Number(configuracao.blocosFabrica?.[tipo]?.preco) || 0));
-        return Math.round(valorInicial * Math.pow(1.5, objetosFabricaComprados.size));
-    };
-    const indiceUltimaCompraDoTipo = tipo => {
-        for (let i = historicoComprasFabrica.length - 1; i >= 0; i--) {
-            if (historicoComprasFabrica[i].tipo === tipo) return i;
-        }
-        return -1;
-    };
-    const valorReembolsoObjeto = objeto => {
-        if (!objetosFabricaComprados.has(objeto)) return 0;
-        const indice = indiceUltimaCompraDoTipo(objeto.dataset.tipo);
-        return indice < 0 ? 0 : historicoComprasFabrica[indice].preco;
-    };
-    const dispositivoToque = () => matchMedia("(max-width: 640px)").matches || matchMedia("(pointer: coarse)").matches;
-    const mostrarDicaBloco = (botao, tipo, evento, compraMobile = false) => {
-        const padroes = {
-            fabrica: { nome: "Fábrica", descricao: "Produz moedas para as esteiras.", preco: 0 },
-            esteira: { nome: "Esteira", descricao: "Transporta moedas pelo tabuleiro.", preco: 0 },
-            buraco: { nome: "Buraco", descricao: "Recolhe as moedas e adiciona ao saldo.", preco: 0 }
-        };
-        const bloco = { ...padroes[tipo], ...configuracao.blocosFabrica?.[tipo] };
-        const preco = precoObjetoFabrica(tipo);
-        dicaBloco.classList.toggle("com-compra", compraMobile);
-        dicaBloco.replaceChildren(...[traduzirConteudo(bloco.nome), traduzirConteudo(bloco.descricao), preco.toLocaleString(localidadeJogo) + " ■"].map(texto => {
-            const linha = document.createElement("span");
-            linha.textContent = texto;
-            return linha;
-        }));
-        if (compraMobile) {
-            const comprar = document.createElement("button");
-            comprar.type = "button";
-            comprar.className = "botao-comprar-bloco";
-            comprar.textContent = `${textoUI("buy").toUpperCase()} ${preco.toLocaleString(localidadeJogo)} ■`;
-            const casaCriacao = posicaoCasa(1, 7);
-            const casaOcupada = [...posicoes.values()].some(p => p.x === casaCriacao.x && p.y === casaCriacao.y);
-            comprar.disabled = !editandoFabrica || moedasMercado < preco || casaOcupada;
-            comprar.addEventListener("click", eventoCompra => {
-                eventoCompra.stopPropagation();
-                if (comprar.disabled) return;
-                const quantidadeAntes = posicoes.size;
-                adicionarObjeto(tipo);
-                if (posicoes.size > quantidadeAntes) {
-                    dicaBloco.hidden = true;
-                    dicaBloco.classList.remove("com-compra");
-                }
-            });
-            dicaBloco.appendChild(comprar);
-        }
-        dicaBloco.hidden = false;
-        const rect = botao.getBoundingClientRect(), dica = dicaBloco.getBoundingClientRect();
-        const x = evento?.clientX ?? rect.left + rect.width / 2;
-        const y = evento?.clientY ?? rect.top;
-        dicaBloco.style.left = Math.max(8, Math.min(x - dica.width / 2, innerWidth - dica.width - 8)) + "px";
-        dicaBloco.style.top = Math.max(8, y - dica.height - 12) + "px";
-    };
-    for (const [id, origem, nome] of [
-        ["adicionar-fabrica", modelo, "Adicionar fábrica"],
-        ["adicionar-esteira", document.getElementById("modelo-esteira"), "Adicionar esteira"],
-        ["adicionar-buraco", document.getElementById("modelo-buraco"), "Adicionar buraco"]
-    ]) {
-        const botao = document.getElementById(id);
-        const icone = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        icone.setAttribute("viewBox", id === "adicionar-esteira" ? "1 31 67 33" : id === "adicionar-buraco" ? "1 31 67 34" : "0 0 69 65");
-        icone.setAttribute("aria-hidden", "true");
-        icone.style.cssText = "display:block;width:54px;height:54px;pointer-events:none;shape-rendering:crispEdges";
-        for (const parte of origem.children) icone.appendChild(parte.cloneNode(true));
-        botao.replaceChildren(icone);
-        botao.setAttribute("aria-label", nome);
-        botao.title = nome;
-        botao.removeAttribute("title");
-        const tipo = id.replace("adicionar-", "");
-        botao.addEventListener("click", evento => {
-            if (!dispositivoToque()) return;
-            evento.preventDefault();
-            evento.stopImmediatePropagation();
-            mostrarDicaBloco(botao, tipo, evento, true);
-        });
-        botao.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") mostrarDicaBloco(botao, tipo, e); });
-        botao.addEventListener("pointermove", e => {
-            if (e.pointerType === "mouse" && !dicaBloco.hidden) mostrarDicaBloco(botao, tipo, e);
-        });
-        botao.addEventListener("pointerleave", () => { if (!dicaBloco.classList.contains("com-compra")) dicaBloco.hidden = true; });
-        botao.addEventListener("focus", () => mostrarDicaBloco(botao, tipo));
-        botao.addEventListener("blur", () => { if (!dicaBloco.classList.contains("com-compra")) dicaBloco.hidden = true; });
-        botao.style.setProperty("width", "60px", "important");
-        botao.style.setProperty("height", "60px", "important");
-        botao.style.setProperty("padding", "0", "important");
-        botao.style.display = "grid";
-        botao.style.placeItems = "center";
-    }
-    document.addEventListener("pointerdown", evento => {
-        if (!dicaBloco.classList.contains("com-compra") || dicaBloco.contains(evento.target)) return;
-        dicaBloco.hidden = true;
-        dicaBloco.classList.remove("com-compra");
-    }, true);
-    const posicaoCasa = (linha, coluna) => ({ x: 340 + (linha - coluna) * 34, y: (linha + coluna) * 16 });
-    const posicoes = new Map([[modelo, posicaoCasa(1, 3)]]);
-    let editandoFabrica = false;
-    const botaoEditarFabrica = document.getElementById("editar-fabrica");
-    const botaoVoltarFabrica = document.getElementById("voltar-fabrica");
-    const acoesEdicao = document.getElementById("acoes-edicao-fabrica");
-    botaoEditarFabrica.addEventListener("click", () => {
-        editandoFabrica = !editandoFabrica;
-        botaoEditarFabrica.hidden = editandoFabrica;
-        botaoEditarFabrica.style.display = editandoFabrica ? "none" : "";
-        botaoVoltarFabrica.textContent = editandoFabrica
-            ? (idiomaJogo === "en" ? "FINISH EDITING" : "CONCLUIR EDIÇÃO")
-            : (idiomaJogo === "en" ? "BACK" : "VOLTAR");
-        acoesEdicao.hidden = !editandoFabrica;
-        acoesEdicao.style.display = editandoFabrica ? "flex" : "none";
-        if (editandoFabrica) {
-            pixelsEmTransporte.forEach(pixel => pixel.elemento.remove());
-            pixelsEmTransporte.length = 0;
-        } else {
-            selecionarEsteira(null);
-        }
-        ultimaAtualizacaoTransporte = performance.now();
-        if (!editandoFabrica) atualizarCurvasAutomaticas();
-    });
-    botaoVoltarFabrica.addEventListener("click", evento => {
-        if (!editandoFabrica) return;
-        evento.stopImmediatePropagation();
-        botaoEditarFabrica.click();
-    });
-    const ordemEsteiras = new Map();
-    let ordemColocacao = 0;
-    const vetoresEsteira = { N: [-1, 0], S: [1, 0], O: [0, 1], L: [0, -1] };
-    const direcoesRetas = ["S", "O", "N", "L"];
-    const modelosRetos = [
-        ["modelo-esteira", false], ["modelo-esteira", true],
-        ["modelo-esteira-n", false], ["modelo-esteira-n", true]
-    ];
-    const modelosCurvos = {
-        "N-O": ["modelo-esteira-curva", false], "L-S": ["modelo-esteira-curva", true],
-        "O-N": ["modelo-esteira-curva-on", false], "S-L": ["modelo-esteira-curva-on", true],
-        "S-O": ["modelo-curva-so", false], "O-S": ["modelo-curva-so", true],
-        "N-L": ["modelo-curva-nl", false], "L-N": ["modelo-curva-nl", true]
-    };
-    const aplicarSpriteEsteira = (objeto, modeloId, flip) => {
-        objeto.replaceChildren(...[...document.getElementById(modeloId).children].map(p => p.cloneNode(true)));
-        if (flip) for (const caminho of objeto.children) caminho.setAttribute("transform", "translate(69 0) scale(-1 1)");
-    };
-    const casaEsteira = p => [
-        Math.round((p.y / 16 + (p.x - 340) / 34) / 2),
-        Math.round((p.y / 16 - (p.x - 340) / 34) / 2)
-    ];
-    const camadaPixels = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    camadaPixels.setAttribute("pointer-events", "none");
-    tabuleiro.appendChild(camadaPixels);
-    const camadaIndicadorSelecao = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    camadaIndicadorSelecao.setAttribute("id", "camada-indicador-selecao-esteira");
-    camadaIndicadorSelecao.setAttribute("pointer-events", "none");
-    const pixelsEmTransporte = [];
-    const quadrosFabrica = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALcSURBVHhe7ZnbbuMwDET7/z+9iy5WBns6I5GynMpODzBBQg2vr/n42IA/Ab69HeEQh972OOoY1NscJ3MM6rHHGR0jwjd6WPt2ZBeNvvhdKbzfi+xiRHmYK973JruIg34sLxXe9+GYKjG4I/qYyxqM8/2/52cYDclBFT0fa9HLuPG8hspQjqzvE9ZmLuPGcw2VIRxZn4K9WItx41lDpakj68vA3qzNuPHMUWniyPpm4Czsxbjx5KgUdWR9K+Bs7M248WgqRRxZ3xVwVs7CuPE84xiEs3M2xqWnGStJ9O4IZ+Mu3b2YcDyIZHruAGfP7PHtKExgXHl2hLNW5rZHYQHGlWcHONvMnMOjsCDjyvMTcJYzc8mjqBgbMK48r4C9V8xhj6Lis54rYK+Vfe1RYnG+0zvyrYS1L+nx70M04G/GlEa+M7DWmZqj3NRRWIRxauSrwNyZGo1sjdJRWIxxauTrQW8mx8Eao1pTR2FRxqmRL8I35cnCGpTj1FFYnHEq61M5FVjDybHkKDEvk5vxzcAaIzmWHiXmZ2oo3wysm5XjkqM0HU3Em/JVYZ2qHJcepeloJt7oycDcWTlecpSmo2nnrQdzzsrx0qM0qfo96F0lx/ZHoW+lHL9HEWx/lE/oXSXH9kfJ/g0zI8ctjlL5j6oix62O0ghvp+S45VEawTMlx62P0gjekhyPOEoj5KTksEdR8VVStR1cPEPI7cohj8Ikxs9K1XRw4QqhhpSjexQmMz4rVcvBRWcItXI9jy9ieKri7UnVcHDBM4SauZ4hMFTFq6RyHV+2WgR7NOg7CIahKl7mqZiC862k3CMkDFXxNr+KKTjXFoThhsp6lcfBebYiDDnUyKveHJxjS8KwQzmviynYf2vC0EPRq/Ic7HsLsEBXPa+D/W5HWKQr5XGwx20JC6XlYO3bExYbysGajyEsaOVgrccRFv0mB2s8lrDw71FIWPzrJd7xGGS3Y/wFt2wuXAUELgoAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALkSURBVHhe7ZnbbgMhDET7/z/dKlVZOaczYFg2hU2PNFFijy/4NR8fC/AZYO7tCIc49LbHUceg3uY4mWNQtz1O6xgR5uhh7+3IPjT64nelkN+L7MOI8rBW5Ncm+xAH/Xi8VMivw7FVYnFH9LGWPRhn/sfzN7SW5KKKmo+96GXceF5Dz1KOrO8Be7OWceO5hp4lHFmfgrPYi3HjmUPPUEfWl4Gz2Ztx4xmjZ4gj6xuBu3AW48aTo6epI+ubAXfjbMaNR9PTxJH1XQF35S6MG889jkG4O3djXHqKsaeI3hXhbnxL9V0sOBKimJ4d4O6Zd/w6CgsYV54V4a49e9ujsAHjyrMC3G1kz+ZR2JBx5fkLuMuZveRRVIwDGFeeV8DZM/awR1HxUc8VcNbMufYosTnz9LZ8M2HvS2Z8f4gB/M2YUst3BvY607NVmzoKmzBOtXw9sHakRyHbo+sobMY41fLVoDdT42CPVq+ho7Ap41TLF2FOebKwB+U4dRQ2Z5zK+lRND+zh5JhylFiXqc34RmCPlhxTjxLrMz2UbwT2zcpxyVGKjiEip3y9sE+vHJcepegYJnL0ZGDtqBwvOUrRMbSSq8Gas3K89ChFqn8NemfJsfxR6Jspx/9RBMsf5QG9s+RY/ijZv2FG5NjiKD3/UfXIsdVRCiF3So4tj1IIniE5tj5KIXi75LBHUfFZUr0dPECNUJOSo3qUwyQanpHq6eDDM4TaqhzyKK6I+VGpXg4+uIfQQ8pRPYorZr5XqoeDDx0h9MrNPL6I5SnCfFaq1sEHniH0zM0MgaYI8y2pGsfTqybBGQX6DoKhKcK8k/I6uN9MumeEgqYI85TyOLjXEoTlmiLMR5+KKbjPUoQlmyIqr2IK7rEkYdmmyG2PUghLN6XIeB5w7hbgAVXVvA7O247wkKqUx8EZ2xIelJaDvbcnPKwpB3vehvBAKwd73Y7w0F9ysMdtCQ/+PwoJD3++xDseg6x2jC8bXHMX6EqTvAAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALqSURBVHhe7ZntTuUwDER5/5feFatNZQ4zsZOml7SXIw0Cd/yR+cvHxwb8CfDb2xGCOPS24agwqLcJpxIG9dhwsjAi/EYPZ9+O6kOjL/6uFL7fi+rDiPKwV3zfm+pDHPTj8VLh+z4cVxUOd0QfezmDdX7/7/kZsiN5qKLn4yx6WTee1zBylKPq+4Sz2cu68VzDyBGOqk/BXZzFuvGsYWSpo+qrwN2czbrxzDGyxFH1zcBbuIt146kxMtRR9a2At3E368ajGRniqPqugLfyFtaN5xlhEN7O21iXnmYcaaJ3R3gb39J9FxuOD6KZnjvA2yvv+BYKG1hXnh3hrSN321A4gHXl2QHeNnNnGgoHsq48PwFvOXOXDEXVuIB15XkF3L3iDhuKqs96roC7Vu61ocTh/E5v5lsJZ1+y498PsYB/s6aU+c7AWWdmZr2lUDiEdSrzjcDemRmN6oyhUDiMdSrz9aC30uPgjGzWVCgcyjqV+SL8pjxVOINynAqFw1mnqj7VMwJnODmWhBL7Kr0V3wyckcmxNJTYX5mhfDNwblWOS0JpOpaIb8o3CueMynFpKE3HMvGNngrsnZXjJaE0HUs733qw56wcLw2lSc3vQe8qObYPhb6VcvyGItg+lE/oXSXH9qFU/w0zI8ctQhn5H9WIHLcKpRG+nZLjlqE0gmdKDhuKqq+Smu1gEIrgHZKjG8phEgPPSM10MIAeoackRymUBn2zUrMcfHiF0NuVQ4aSNgnviNQMBx88Qpgh5eiGkjYLb0Wq18GHzhBm1XYev4jjKQd9mVSPgw88Q5hZ2xkKqRz0OSmv48urFsEdDfoOgiGVgz5KeRy8byXDO0JDKgd90a9qCt61BeG4VA7lUzUF79mKcGQqx+NCaYRjU/Woerl/a8LRqRQVzyfcewvwgK56Xgf33Y7wkK6Ux8EdtyU8qCwHZ9+e8LBUDs58DOGBVg7Oehzhod/k4IzHEh78GwoJD/+axDuGQXYL4y/h6rfSk+xY9QAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALwSURBVHhe7ZntTuUwDER5/5feFatNZQ4zsZOml7SXIw0Cd/yR+cvHxwb8CfDb2xGCOPS24agwqLcJpxIG9dhwsjAi/EYPZ9+O6kOjL/6uFL7fi+rDiPKwV3zfm+pDHPTj8VLh+z4cVxUOd0QfezmDdX7/7/kZsiN5qKLn4yx6WTee1zBylKPq+4Sz2cu68VzDyBGOqk/BXZzFuvGsYWSpo+qrwN2czbrxzDGyxFH1zcBbuIt146kxMtRR9a2At3E368ajGRniqPqugLfyFtaN5xlhEN7O21iXnmYcaaJ3R3gb39J9FxuOD6KZnjvA2yvv+BYKG1hXnh3hrSN321A4gHXl2QHeNnNnGgoHsq48PwFvOXOXDEXVuIB15XkF3L3iDhuKqs96roC7Vu61ocTh/E5v5lsJZ1+y498PsYB/s6aU+c7AWWdmZr2lUDiEdSrzjcDemRmN6oyhUDiMdSrz9aC30uPgjGzWVCgcyjqV+SL8pjxVOINynAqFw1mnqj7VMwJnODmWhBL7Kr0V3wyckcmxNJTYX5mhfDNwblWOS0JpOpaIb8o3CueMynFpKE3HMvGNngrsnZXjJaE0HUs733qw56wcLw2lSc3vQe8qObYPhb6VcvyGItg+lE/oXSXH9qFU/w0zI8ctQhn5H9WIHLcKpRG+nZLDhqLqq6RmOxhIJHim5OiGcpjEwDNSMx0MQhG8Q3KUQmnQNys1y8EAeoSekhxDoTToH5Wa4eDDK4TerhwylKypQX9VqtfBB48QZkg5uqFkzQ36M6keBx86Q5hV23n8Io6nMuh3Ul4HH3iGMLO2MxRSZdBPKY/jy6sWwR0N+g6CIVUG/bFP1RS8byXDO0JDqgzlVzUF79qCcFyqjMeE0ghHpqpQ7eEdWxKOTdWj6uX+rQlHp1JUPJ9w7y3AA7rqeR3cdzvCQ7pSHgd33JbwoLIcnH17wsNSOTjzMYQHWjk463GEh36TgzMeS3jwbygkPPxrEu8YBtktjL8LQ/yN0DUHoAAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALwSURBVHhe7ZntTuUwDER5/5feFatNZQ4zsZOml7SXIw0Cd/yR+cvHxwb8CfDb2xGCOPS24agwqLcJpxIG9dhwsjAi/EYPZ9+O6kOjL/6uFL7fi+rDiPKwV3zfm+pDHPTj8VLh+z4cVxUOd0QfezmDdX7/7/kZsiN5qKLn4yx6WTee1zBylKPq+4Sz2cu68VzDyBGOqk/BXZzFuvGsYWSpo+qrwN2czbrxzDGyxFH1zcBbuIt146kxMtRR9a2At3E368ajGRniqPqugLfyFtaN5xlhEN7O21iXnmYcaaJ3R3gb39J9FxuOD6KZnjvA2yvv+BYKG1hXnh3hrSN321A4gHXl2QHeNnNnGgoHsq48PwFvOXOXDEXVuIB15XkF3L3iDhuKqs96roC7Vu61ocTh/E5v5lsJZ1+y498PsYB/s6aU+c7AWWdmZr2lUDiEdSrzjcDemRmN6oyhUDiMdSrz9aC30uPgjGzWVCgcyjqV+SL8pjxVOINynAqFw1mnqj7VMwJnODmWhBL7Kr0V3wyckcmxNJTYX5mhfDNwblWOS0JpOpaIb8o3CueMynFpKE3HMvGNngrsnZXjJaE0HUs733qw56wcLw2lSc3vQe8qObYPhb6VcvyGItg+lE/oXSXH9qFU/w0zI8ctQhn5H9WIHLcKpRG+nZLDhqLqq6RmOxhIJHim5OiGcpjEwDNSMx0MQhG8Q3KUQmnQNys1y8EAeoSekhxDoTToH5Wa4eDDK4TerhwylKypQX9VqtfBB48QZkg5uqFkzQ36M6keBx86Q5hV23n8Io6nMuh3Ul4HH3iGMLO2MxRSZdBPKY/jy6sWwR0N+g6CIVUG/bFP1RS8byXDO0JDqgzlVzUF79qCcFyqjMeE0ghHpqpQ7eEdWxKOTdWj6uX+rQlHp1JUPJ9w7y3AA7rqeR3cdzvCQ7pSHgd33JbwoLIcnH17wsNSOTjzMYQHWjk463GEh36TgzMeS3jwbygkPPxrEu8YBtktjL8LQ/yN0DUHoAAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL5SURBVHhe7ZntTuwwDER5/5e+aK9IZQ4zsZOmS7rLkQaBO/7I/OXjYwP+Bfjt7QhBHHrbcFQY1NuEUwmDetlwsjAi/EYPZ9+O6kOjL/6uFL7fi+rDiPKwV3zfm+pDHPTj8VLh+z4cVxUOd0QfezmDdX7/8vwO2ZE8VNHzcRa9rBvPcxg5ylH1PeBs9rJuPNcwcoSj6lNwF2exbjxrGFnqqPoqcDdns248c4wscVR9M/AW7mLdeGqMDHVUfSvgbdzNuvFoRoY4qr4r4K28hXXjeY0wCG/nbaxLTzOONNG7I7yNb+m+iw3HB9FMzx3g7ZV3/AiFDawrz47w1pG7bSgcwLry7ABvm7kzDYUDWVee34C3nLlLhqJqXMC68jwD7l5xhw1F1Wc9V8BdK/faUOJwfqc3862Esy/Z8f+HWMC/WVPKfGfgrDMzs95SKBzCOpX5RmDvzIxGdcZQKBzGOpX5etBb6XFwRjZrKhQOZZ3KfBF+U54qnEE5ToXC4axTVZ/qGYEznBxLQol9ld6KbwbOyORYGkrsr8xQvhk4tyrHJaE0HUvEN+UbhXNG5bg0lKZjmfhGTwX2zsrxlFCajqWdbz3Yc1aOp4bSpOb3oHeVHNuHQt9KOf5CEWwfygN6V8mxfSjVf8PMyHGLUEb+RzUihw1F1VdJzXbEUBrh2yk5uqEcJjHwjNRMBwOJBM+UHKVQGvTNSs1yMAhF8A7JMRRKg/5RqRkOBtAj9JTkmAqlwb6qVK+DD68QertyyFCyJsK+TKrHwQePEGZIObqhZM2EfU7K6+BDZwizajuPX8TxVBX2Ucrj4APPEGbWdoZCqirsi/2qpvj2qkVwR4O+g2BIVUX1qZqC961keEdoSFUl+qszeNcWhONSjVDt5T1bEY5MVaHawzu2JBybqkfVy/1bE45Opah4HnDvLcADuup5Hdx3O8JDulIeB3fclvCgshycfXvCw1I5OPNlCA+0cnDWyxEe+kMOznhZwoP/QiHh4d+TeMcwyG5hfAKXOkFXZIfQBQAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL8SURBVHhe7ZntTuwwDER5/5e+aK9IZQ4ziZ2mS7rLkQaBO/7I/OXjYwP+Bfjt7QhBHHrbcFQY1NuEkwmDetlwRmFE+I0ezr4d2YdGX/xdKXy/F9mHEeVhr/i+N9mHOOjH46XC9304rkoc7og+9nIG6/z+5fkdRkfyUEXPx1n0sm48z6FylCPre8DZ7GXdeK6hcoQj61NwF2exbjxrqCx1ZH0ZuJuzWTeeOSpLHFnfDLyFu1g3nhyVoY6sbwW8jbtZNx5NZYgj67sC3spbWDee1wiD8Hbexrr0NGOlid4d4W18S/ddbDg+iGZ67gBvz7zjRyhsYF15doS3Vu62oXAA68qzA7xt5s5hKBzIuvL8BrzlzF0yFFXjAtaV5xlw94o7bCiqPuu5Au5audeGEofzO70j30o4+5Id/3+IBfybNaWR7wycdWbmqDcVCoewTo18Fdg7M6ORnVEKhcNYp0a+HvRmehycMZo1FQqHsk6NfBF+U54snEE5ToXC4axTWZ/qqcAZTo4locS+TG/GNwNnjORYGkrsz8xQvhk4NyvHJaE0HUvEN+WrwjlVOS4NpelYJr7Rk4G9s3I8JZSmY2nnWw/2nJXjqaE0qfk96F0lx/ah0LdSjr9QBNuH8oDeVXJsH0r23zAzcthQVH2V1GxH9R92FTm6oRwmMfCM1ExHDKURvp2SIxVKg75ZqVkOBhIJnik5SqE06K9KzXAwCEXwluSYCqXBvqxUr4MB9Ag9KTlOhdJg/0iqx8GHZwi9XTlkKKMmB/udlNfBB1cIM6Qc3VBGzQ72U8rj4ENnCLNyO49fxPFUFfbHOaqm4APPEGbmdobCUFVUv6opvr1qEdzRoO8gGIaqEvuys3jfSso7QsNQM2Rn8K4tCMcNVSHby3u2Ihw5VIZsD+/YknDsUD2yXu7fmnD0UIqM5wH33gI8oKue18F9tyM8pCvlcXDHbQkPSsvB2bcnPGwoB2e+DOGBVg7OejnCQ3/IwRkvS3jwXygkPPx7Eu8YBtktjE+F7YYSdixI3AAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMASURBVHhe7ZnRTuwwDET5/5++aK9IZQ4zsZOmS7rLkQaBOx47fuXjYwP+Bfjt7QiHOPS2x1HHoN7mOJVjUC97nOwYEX6jh9m3o/rQ6Iu/K4Xv96L6MKI87BXf96b6EAf9eLxU+L4Px1aFxR3Rx15msM7vX57fIVuSiyp6PmbRy7rxPIeRpRxV3wNms5d147mGkSUcVZ+Cs5jFuvGsYWSoo+qrwNnMZt145hgZ4qj6ZuAunMW68dQYCXVUfSvgbpzNuvFoRkIcVd8VcFfuwrrxvMYxCHfnbqxLTzOONNG7I9yNb+m+iw3HB9FMzx3g7pV3/DgKG1hXnh3hriN726MwgHXl2QHuNrNnehQGsq48vwF3ObOXPIqqcQDryvMMOHvFHvYoqj7ruQLOWjnXHiWG8zu9mW8lzL5kxv8fYgD/Zk0p852BWWcys97SURjCOpX5RmDvTEajmjF0FIaxTmW+HvRWehzMyLKmjsJQ1qnMF+E35anCDMpx6igMZ52q+lTPCMxwciw5Suyr9FZ8MzAjk2PpUWJ/JUP5ZmBuVY5LjtJ0DBHflG8U5ozKcelRmo5h4hs9Fdg7K8dTjtJ0DO1868Ges3I89ShNKr8Hvavk2P4o9K2U4+8ogu2P8oDeVXLYo6j6KqlsR/XfMDNydI9ymETgGalMx+g/7EbkKB2lQd+sVJYjHqURvp2SY+goDfpHpTIcPEgkeKbkmDpKg31VqV4HD6EI3iE5Th2lwf5MqsfBA/QIPSU5lhylwRwn5XXw4RVCb1cOeZSsKYM5lPI4+OARQoaUo3uUrDmDOTFP1RR86Awhqzbz+EUsT82iclRNwQeeIWTWZoZCqllifzXz26sWwRkN+g6CIdUZqlncbyXDM0JDqhmqGdxrC8JyqUao9nKfrQhLpqpQ7eEeWxKWTdWj6uX8rQlLp1JUPA849xbgAV31vA7Oux3hIV0pj4Mzbkt4UFkOZt+e8LBUDma+DOGBVg5mvRzhoT/kYMbLEh78dxQSHv79Eu94DLLbMT4B103KzaYhjBcAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMCSURBVHhe7ZnRTuUwDET5/5/eFatNZQ4zsZOml7SXIw0Cdzx2/MrHxwb8CfDb2xEOcehtj6OOQb3NcSrHoB57nOwYEX6jh9m3o/rQ6Iu/K4Xv96L6MKI87BXf96b6EAf9eLxU+L4Px1aFxR3Rx15msM7v/z0/Q7YkF1X0fMyil3XjeQ0jSzmqvk+YzV7WjecaRpZwVH0KzmIW68azhpGhjqqvAmczm3XjmWNkiKPqm4G7cBbrxlNjJNRR9a2Au3E268ajGQlxVH1XwF25C+vG84xjEO7O3ViXnmYcaaJ3R7gb39J9FxuOD6KZnjvA3Svv+HYUNrCuPDvCXUf2tkdhAOvKswPcbWbP9CgMZF15fgLucmYveRRV4wDWlecVcPaKPexRVH3WcwWctXKuPUoM53d6M99KmH3JjH8/xAD+zZpS5jsDs85kZr2lozCEdSrzjcDemYxGNWPoKAxjncp8Peit9DiYkWVNHYWhrFOZL8JvylOFGZTj1FEYzjpV9ameEZjh5FhylNhX6a34ZmBGJsfSo8T+SobyzcDcqhyXHKXpGCK+Kd8ozBmV49KjNB3DxDd6KrB3Vo6XHKXpGNr51oM9Z+V46VGaVH4PelfJsf1R6Fspx+9RBPYoqr5KKrsHvavk6B7lMInAM1KZjuq/YWbkKB2lQd+sVJZj9B92I3IMHaVB/6hUhiMepRG+nZJj6igN9lWleh08SCR4puQ4dZQG+zOpHgcPoQjeITmWHKXBHCfldfAAPUJPSY6lR2kwj1IeBx9eIfR25ZBHyZqqMC/mqpqCDx4hZEg5ukfJmquoPFVT8KEzhKzazOMXcQzqLDGnms0HniFk1maGQqoVVDO/vGoRnNGg7yAYUp2hmsX9VjI8IzSkmqGawb22ICyXaoRqL/fZirBkqgrVHu6xJWHZVD2qXs7fmrB0KkXF8wnn3gI8oKue18F5tyM8pCvlcXDGbQkPKsvB7NsTHpbKwczHEB5o5WDW4wgP/SYHMx5LePDvUUh4+NdLvOMxyG7H+AuLaQ+XUKkZ+wAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMISURBVHhe7ZnRTuUwDET5/5/eFWhTmcNMYqfpJe3dIw0Cdzx2/MrHxwb8CfDb2xEOcehtj6OOQb3NcTLHoB57nNExIvxGD7NvR/ah0Rd/Vwrf70X2YUR52Cu+7032IQ768Xip8H0fjq0Sizuij73MYJ3f/3l+h9GSXFTR8zGLXtaN5zVUlnJkfZ8wm72sG881VJZwZH0KzmIW68azhspQR9aXgbOZzbrxzFEZ4sj6ZuAunMW68eSohDqyvhVwN85m3Xg0lRBH1ncF3JW7sG48zzgG4e7cjXXpacZKE707wt34lu672HB8EM303AHunnnHj6OwgXXl2RHuWtnbHoUBrCvPDnC3mT2HR2Eg68rzG3CXM3vJo6gaB7CuPK+As1fsYY+i6rOeK+CslXPtUWI4v9M78q2E2ZfM+PohBvBv1pRGvjMw60zmqDd1FIawTo18Fdg7k9HIZpSOwjDWqZGvB72ZHgczRllTR2Eo69TIF+E35cnCDMpx6igMZ53K+lRPBWY4OZYcJfZlejO+GZgxkmPpUWJ/JkP5ZmBuVo5LjtJ0DBHflK8Kc6pyXHqUpmOY+EZPBvbOyvGSozQdQzvferDnrBwvPUqTyu9B7yo5tj8KfSvlsEdR9VVS2Q76VsrRPcphEoFnpDJ70LtKjtRRGvTNSmU5sv+GmZGjdJQG/VWpDEf1H3YVOaaO0mBfVqrXEY/SCN9OyXHqKA32j6R6HDxIJHim5FhylAZznJTXwUMogrckx9KjNJhHKY+DB+gRelJyXHKUBnNjvqop+PAMobcrhzzKqKmKylU1BR9cIWRIObpHGTVXiXnZGXzoDCErN/P4RRyDWkk2mw88Q8jMzQyFoVaQzfz2qkVwRoO+g2AY6gzZLO63kvKM0DDUDNkM7rUFYbmhKmR7uc9WhCWHypDt4R5bEpYdqkfWy/lbE5YeSpHxfMK5twAP6KrndXDe7QgP6Up5HJxxW8KD0nIw+/aEhw3lYOZjCA+0cjDrcYSH/pCDGY8lPPj/UUh4+PdLvOMxyG7H+AuiMlRS0A62RQAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMLSURBVHhe7ZntTuVADEN5/5feFWinCgd7kvnope3dIxlB6jiZ/OXj4wL8CfDb2xEOcehtj6OOQb3NcSrHoB57nOwYEX6jh9m3o/rQ6Iu/K4Xv96L6MKI87BXfr031IQ768Xip8P06HFsVFndEH3uZwTq///P8DtmSXFTR8zGLXtaN5zWMLOWo+j5hNntZN55zGFnCUfUpOItZrBvPHkaGOqq+CpzNbNaNZ46RIY6qbwbuwlmsG0+NkVBH1bcD7sbZrBuPZiTEUfWdAXflLqwbzzOOQbg7d2NdeppxpIneK8Ld+Jbuu9hwfBDN9NwB7l55x4+jsIF15bki3HVkb3sUBrCuPFeAu83smR6Fgawrz2/AXVb2kkdRNQ5gXXleAWfv2MMeRdVnPWfAWTvn2qPEcH6nN/PthNmnzPj6IQbwb9aUMt8KzFrJzHpLR2EI61TmG4G9MxmNasbQURjGOpX5etBb6XEwI8uaOgpDWacyX4TflKcKMyjH0lEYzjpV9ameEZjh5NhylNhX6a34ZmBGJsfWo8T+SobyzcDcqhynHKXpGCK+Kd8ozBmV49SjNB3DxDd6KrB3Vo6XHKXpGNr51oM9q3K89ChNKr8HvbvksEdR9V1S2Q76dsrRPcphEoErUpkO+nbKUTpKg75Zqawe9O6SY+goDfpHpTIc1X/DzMgxdZQG+6pSvY7Rf9iNyLF0lAb7M6keRzxKI3xbkmPLURrMcVJeBw8SCZ4pObYepcE8SnkcPIQieIfkOOUoDebGfFVT8AA9Qk9JjlOP0lD5qqbgwyuE3q4c8ihZ0ywxtzqLDx4hZEg5ukfJmleozuBDZwhZtZnHL+IY1E6q2XzgCiGzNjMUUu2gmvntVZvgjAZ9B8GQaoVqFvfbyfCM0JBqhmoG97oEYblUI1R7uc+lCEumqlDt4R6XJCybqkfVy/mXJiydSlHxfMK5twAP6KrndXDe7QgP6Up5HJxxW8KDynIw+/aEh6VyMPMxhAdaOZj1OMJDf8jBjMcSHvz/KCQ8/Psl3vEY5GrH+Asbt5kNf/NblQAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMKSURBVHhe7ZntTuVADEN5/5feFWinCgd7kvnope3dIxlB6jiZ/OXj4wL8CfDb2xEOcehtj6OOQb3NcSrHoB57nOwYEX6jh9m3o/rQ6Iu/K4Xv96L6MKI87BXfr031IQ768Xip8P06HFsVFndEH3uZwTq///P8DtmSXFTR8zGLXtaN5zWMLOWo+j5hNntZN55zGFnCUfUpOItZrBvPHkaGOqq+CpzNbNaNZ46RIY6qbwbuwlmsG0+NkVBH1bcD7sbZrBuPZiTEUfWdAXflLqwbzzOOQbg7d2NdeppxpIneK8Ld+Jbuu9hwfBDN9NwB7l55x4+jsIF15bki3HVkb3sUBrCuPFeAu83smR6Fgawrz2/AXVb2kkdRNQ5gXXleAWfv2MMeRdVnPWfAWTvn2qPEcH6nN/PthNmnzPj6IQbwb9aUMt8KzFrJzHpLR2EI61TmG4G9MxmNasbQURjGOpX5etBb6XEwI8uaOgpDWacyX4TflKcKMyjH0lEYzjpV9ameEZjh5NhylNhX6a34ZmBGJsfWo8T+SobyzcDcqhynHKXpGCK+Kd8ozBmV49SjNB3DxDd6KrB3Vo6XHKXpGNr51oM9q3LYo6j6LqnsHvTukqN7lMMkAlekMh307ZSjdJQGfbNSWQ76dsoxdJQG/aNSGT3o3SXH1FEa7KtK9Tqq/4aZkWPpKA32Z1I9jtF/2I3IseUoDeY4Ka8jHqURvi3JsfUoDeZRyuPgQSLBMyXHKUdpMDfmq5qCh1AE75Acpx6lofJVTcED9Ag9JTlecpRGzK/O5MMrhN6uHPIoWdMOqrP44BFChpSje5SseYXqDD50hpBVm3n8Io5B7aSazQeuEDJrM0Mh1Q6qmd9etQnOaNB3EAypVqhmcb+dDM8IDalmqGZwr0sQlks1QrWX+1yKsGSqCtUe7nFJwrKpelS9nH9pwtKpFBXPJ5x7C/CArnpeB+fdjvCQrpTHwRm3JTyoLAezb094WCoHMx9DeKCVg1mPIzz0hxzMeCzhwf+PQsLDv1/iHY9BrnaMv/fa3chUhJh/AAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMISURBVHhe7ZntTuVADEN5/5feFWinCod44vnope3dIxlB6jiZ/OXj4wL8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9m3w31o9MXfM4Xv98J9GMk87E2+Xxv3IQr68fhU4ft1OLYyFldEH3uZwTq///P8DtWSXDSj52MWvawLz2sYWUrh+j5hNntZF55zGFlC4foyOItZrAvPHkaGKlyfA2czm3XhmWNkiML1zcBdOIt14fEYCVW4vh1wN85mXXhyRkIUru8MuCt3YV14nnEMwt25G+uppxlHmui9ItyNb+m+iw3Hh6SZnjvA3Z13/DgKG1jPPFeEu47sLY/CANYzzxXgbjN7lkdhIOuZ5zfgLit7pUfJahzAeuZ5BZy9Yw95lKw+6zkDzto5Vx4lhvM7vZVvJ8w+ZcbXj2QA/2YtU+VbgVkrmVWvdRSGsE5VvhHYO5PRcDOGjsIw1qnK14Nep0fBjCpr6igMZZ2qfBF+yzwuzKAUS0dhOOuU68t6RmCGkmLLUWKf0+v4ZmBGJcXWo8R+JyPzzcBcV4pTjtJ0DEm+Zb5RmDMqxalHaTqGJd/ocWDvrBTyKFl9Vb1cB/asStE9ymFKAleUZfagd5cU1lEa9M0qy1LQt1OKoaM06B9VlqGgb6cUU0dpsM9V1tuD3l1SLB2lwf5KWY/C/TfMjBRbjtJgjlLmVYz+w25Eiq1HaTCPyjyKeJRG+LYkxSlHaTA35me1DB4kEjxTUpx6lEaWn9UyeIiM4B2S4iVHacR8dyYP0CP0WFK89CgRdyYf7hB6u1KkR6maduDO4oNHCBmpFN2jVM0ruDP40BlCljfz+CU5BrUTN5sPXCFkejNDodQO3Mxvr9oEZzToOwiGUiu4WdxvJ8MzQkOpGdwM7nUJwnKlRnB7uc+lCEuWcnB7uMclCcuW6uF6Of/ShKVLZTieTzj3FuABXfW8Cs67HeEhXWUeBWfclvAgWwpm357wsFIKZj6G8EApBbMeR3joDymY8VjCg/8fhYSHf7/EOx6DXO0YfwE2yCKSsvyVBAAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL/SURBVHhe7ZnRTuUwDET5/5/eFWhTmYMnnqTpJe3dIw0Cdzx2/MrHxwb8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9m3w31o9MXfM4Xv98J9GMk87E2+7437EAX9eHyq8H0fjq2MxRXRx15msM7v/zy/Q7UkF83o+ZhFL+vC8xpGllK4vk+YzV7WhecaRpZQuL4MzmIW68KzhpGhCtfnwNnMZl145hgZonB9M3AXzmJdeDxGQhWubwXcjbNZF56ckRCF67sC7spdWBeeZxyDcHfuxnrqacaRJnp3hLvxLd13seH4kDTTcwe4u/OOH0dhA+uZZ0e468je8igMYD3z7AB3m9mzPAoDWc88vwF3ObNXepSsxgGsZ55XwNkr9pBHyeqznivgrJVz5VFiOL/TW/lWwuxLZnz9SAbwb9YyVb4zMOtMZtVrHYUhrFOVbwT2zmQ03IyhozCMdary9aDX6VEwo8qaOgpDWacqX4TfMo8LMyjFqaMwnHXK9WU9IzBDSbHkKLHP6XV8MzCjkmLpUWK/k5H5ZmCuK8UlR2k6hiTfMt8ozBmVQh4lq8/KyRuBvbNSdI9ymJLAGfXyHNhzVgrrKA36ZpVl9aB3lRRDR2nQP6osQ0HfSimmjtJgn6usV0HfSilOHaXB/kpZTw96V0mx5CgN5ihlXoX7b5gZKZYepcE8KvMoRv9hNyLFJUdpMDfmZ7WMeJRG+HZKikuP0sjys1oGDxIJnikpXnKURsx3Z/IQGcE7JMVLjxJxZ/IAPUKPJcWjjtIIvV0p0qNUTStwZ/HBI4SMVIruUarmM7gz+NAZQpY38/glOQa1EjebDzxDyPRmhkKpFbiZ3161CM5o0HcQDKXO4GZxv5UMzwgNpWZwM7jXFoTlSo3g9nKfrQhLlnJwe7jHloRlS/VwvZy/NWHpUhmO5xPOvQV4QFc9r4Lzbkd4SFeZR8EZtyU8yJaC2bcnPKyUgpmPITxQSsGsxxEe+kMKZjyW8OD/RyHh4d8v8Y7HILsd4y/YVGdNkaYEgwAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL2SURBVHhe7ZnRTuUwDET5/5/eFWhTmYMnGafpJe3dIw0Cdzx2/MrHxwb8CfDb2xEOcehtj5Mdg3qb4zjHoB57nNExIvxGD7Nvh/vQ6Iu/Zwrf74X7MJJ52Jt83xv3IQr68fhU4fs+HFsZiyuij73MYJ3f/3l+h9GSXDSj52MWvawLz2uoLKVwfZ8wm72sC881VJZQuL4MzmIW68KzhspQhetz4Gxmsy48c1SGKFzfDNyFs1gXHo9KqML1rYC7cTbrwpNTCVG4vivgrtyFdeF5xjEId+durKeeZqw00bsj3I1v6b6LDceHpJmeO8DdnXf8OAobWM88O8JdK3vLozCA9cyzA9xtZs/hURjIeub5DbjLmb3So2Q1DmA987wCzl6xhzxKVp/1XAFnrZwrjxLD+Z3ekW8lzL5kxtePZAD/Zi3TyHcGZp3JHPVaR2EI69TIV4G9MxkNN6N0FIaxTo18Peh1ehTMGGVNHYWhrFMjX4TfMo8LMyjFqaMwnHXK9WU9FZihpFhylNjn9Dq+GZgxkmLpUWK/k5H5ZmCuK4U8Slavys2ZhTlVKbpHOUxJYEVOTgX2zkphHaVBX1W9HAf2nJWidJQG/VVlGT3oXSXF1FEa7HOV9SroWynFqaM02D9S1qOgb6UUS47SYI5S5u1B7yoplh6lwTwq8yjcf8PMSHHJURrMjflZLaP6D7uKFJcepZHlZ7WMeJRG+HZKipccpRHz3Zk8SCR4pqR46VEi7kweIiN4S1I84iiN0GNJ8aijNEJvV4r0KKOmFbiz+OAKISOVonuUUfMZ3Bl86Awhy5t5/JIcg1qJm80HniFkejNDYagVuJnfXrUIzmjQdxAMQ53BzeJ+KynPCA1DzeBmcK8tCMsNVcHt5T5bEZYcysHt4R5bEpYdqofr5fytCUsPleF4PuHcW4AHdNXzKjjvdoSHdJV5FJxxW8KDbCmYfXvCw4ZSMPMxhAdKKZj1OMJDf0jBjMcSHvz/KCQ8/Psl3vEYZLdj/AXcnKwIuijrNQAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALvSURBVHhe7ZnRTuUwDET5/5/eFWhTmYMnnqTpJe3dIw0Cdzx2/MrHxwb8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9m3w31o9MXfM4Xv98J9GMk87E2+7437EAX9eHyq8H0fjq2MxRXRx15msM7v/zy/Q7UkF83o+ZhFL+vC8xpGllK4vk+YzV7WhecaRpZQuL4MzmIW68KzhpGhCtfnwNnMZl145hgZonB9M3AXzmJdeDxGQhWubwXcjbNZF56ckRCF67sC7spdWBeeZxyDcHfuxnrqacaRJnp3hLvxLd13seH4kDTTcwe4u/OOH0dhA+uZZ0e468je8igMYD3z7AB3m9mzPAoDWc88vwF3ObNXepSsxgGsZ55XwNkr9pBHyeqznivgrJVz5VFiOL/TW/lWwuxLZnz9SAbwb9YyVb4zMOtMZtVrHYUhrFOVbwT2zmQ03IyhozCMdary9aDX6VEwo8qaOgpDWacqX4TfMo8LMyjFqaMwnHXK9WU9IzBDSbHkKLHP6XV8MzCjkkIeJau7cvsz3wzMdaXoHuUwJYGO3P5ZmDMqhXWUBn2unP4R2DsrxdBRGvS76vU7sOesFFNHabDPVdbbg95VUpw6SoP9lbIeBX0rpVhylAZzlDKvgr6VUiw9SoN5VObpQe8qKS45SoO5MT+rZbj/hpmR4tKjNLL8rJYx+g+7ESlecpRGzHdnxqM0wrdTUrz0KBF3Jg8SCZ4pKW59lEbwDknxiKM0Qo8lxaOO0gi9XSnSo1RNK3Bn8cEjhIxUiu5RquYzuDP40BlCljfz+CU5BrUSN5sPPEPI9GaGQqkVuJnfXrUIzmjQdxAMpc7gZnG/lQzPCA2lZnAzuNcWhOVKjeD2cp+tCEuWcnB7uMeWhGVL9XC9nL81YelSGY7nE869BXhAVz2vgvNuR3hIV5lHwRm3JTzIloLZtyc8rJSCmY8hPFBKwazHER76QwpmPJbw4P9HIeHh3y/xjscgux3jL0Og8MMEslR5AAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALpSURBVHhe7ZnRTuUwDET5/5/eFWhTmYMnnqTpJe3dIw0Cdzx2/MrHxwb8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9m3w31o9MXfM4Xv98J9GMk87E2+7437EAX9eHyq8H0fjq2MxRXRx15msM7v/zy/Q7UkF83o+ZhFL+vC8xpGllK4vk+YzV7WhecaRpZQuL4MzmIW68KzhpGhCtfnwNnMZl145hgZonB9M3AXzmJdeDxGQhWubwXcjbNZF56ckRCF67sC7spdWBeeZxyDcHfuxnrqacaRJnp3hLvxLd13seH4kDTTcwe4u/OOH0dhA+uZZ0e468je8igMYD3z7AB3m9mzPAoDWc88vwF3ObNXepSsxgGsZ55XwNkr9pBHyeqznivgrJVz5VFiOL/TW/lWwuxLZnz9SAbwb9YyVb4zMOtMZtVrHYUhrFOVbwT2zmQ03IyhozCMdary9aDX6VEwo8qaOgpDWacqX4TfMo8LMyjFqaMwnHXK9WU9IzBDSSGPktUruX2ObwZmVFJ0j3KYksCe3L7MNwNzXSmsozToq+T2zcKcUSmGjtKgv5LTNwJ7Z6WYOkqDfZV6fQ7sOSvFqaM02F8p6+lB7yoplhylwRylzKugb6UUS4/SYB6VeRT0rZTikqM0mBvzs5qC3lVSXHqURpaf1TLcf8PMSPGSozRivjtz9B92I1K89CgRd2Y8SiN8OyXFLY/SCJ4pKW59lEbwDknxiKM0Qo8lxaOO0gi9XSnSo1RNK3Bn8cEjhIxUiu5RquYzuDP40BlCljfz+CU5BrUSN5sPPEPI9GaGQqkVuJnfXrUIzmjQdxAMpc7gZnG/lQzPCA2lZnAzuNcWhOVKjeD2cp+tCEuWcnB7uMeWhGVL9XC9nL81YelSGY7nE869BXhAVz2vgvNuR3hIV5lHwRm3JTzIloLZtyc8rJSCmY8hPFBKwazHER76QwpmPJbw4P9HIeHh3y/xjscgux3jLw1RNY10LbfcAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALiSURBVHhe7ZnRTuUwDET5/5/eFWhTmYMnnqTpJe3dIw0Cdzx2/MrHxwb8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9m3w31o9MXfM4Xv98J9GMk87E2+7437EAX9eHyq8H0fjq2MxRXRx15msM7v/zy/Q7UkF83o+ZhFL+vC8xpGllK4vk+YzV7WhecaRpZQuL4MzmIW68KzhpGhCtfnwNnMZl145hgZonB9M3AXzmJdeDxGQhWubwXcjbNZF56ckRCF67sC7spdWBeeZxyDcHfuxnrqacaRJnp3hLvxLd13seH4kDTTcwe4u/OOH0dhA+uZZ0e468je8igMYD3z7AB3m9mzPAoDWc88vwF3ObNXepSsxgGsZ55XwNkr9pBHyeqznivgrJVz5VFiOL/TW/lWwuxLZnz9SAbwb9YyVb4zMOtMZtVrHYUhrFOVbwT2zmQ03IyhozCMdary9aDX6VEwo8qaOgpDWacqX4TfMo8LMyiFPEpWV3L9ri/rGYEZSoruUQ5TEpjJ9Tu+GZhRSWEdpUGfkuvPfDMw15Vi6CgN+pVc/yzMGZVi6igN9ik5/hHYOyvFqaM02K/U8zuw56wUS47SYI5S5u1B7yoplh6lwTwq8yjoWynFJUdpMDfmZ7UM+lZKcelRGll+VlPQu0qKlxylEfPdme6/YWakeOlRIu7M0X/YjUhxq6M0wrdTUtzyKI3gmZLi1kdpBO+QFI84SiP0WFI86iiN0NuVIj1K1bQCdxYfPELISKXoHqVqPoM7gw+dIWR5M49fkmNQK3Gz+cAzhExvZiiUWoGb+e1Vi+CMBn0HwVDqDG4W91vJ8IzQUGoGN4N7bUFYrtQIbi/32YqwZCkHt4d7bElYtlQP18v5WxOWLpXheD7h3FuAB3TV8yo473aEh3SVeRSccVvCg2wpmH17wsNKKZj5GMIDpRTMehzhoT+kYMZjCQ/+fxQSHv79Eu94DLLbMf4COa96SLNxXaUAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALZSURBVHhe7ZlRTiUxDAS5/6V3BdqMTOGO7STzSOZtSY3A0247/uXjYwP+GPjt7TCHuPS2x/GOQb3NcTLHoB57nOgYFn6jh9nHkX2o9dnfPZnvZ5F9GPE87HW+7032IQr68XhX5vs+XFslFldYH3uZwTq///P8DtGSXNSj52MWvawLz2uoLKXI+j5hNntZF557qCyhyPo8OItZrAvPGipDFVlfBs5mNuvCM0ZliCLrG4G7cBbrwpOjEqrI+lbA3TibdeHxqYQosr474K7chXXhecYxCHfnbqy7nmasNNG7I9yNb+m+iw3XB6eZnhPg7pl3/DgKG1j3PDvCXSt7y6MwgHXPswPcbWTP8CgMZN3z/AbcZWYv9yhejQNY9zyvgLNX7CGP4tVHPXfAWSvnyqPYcH6nN/KthNm3zPj64Qzg36x5inwzMGsmM+pNHYUhrFORrwJ7RzIa2YzSURjGOhX5etCb6VEwI8qSR/Hq1Cqfhd88TxZmUIruUS6TE+j5WaeyPq+nAjOUFKmjNOijVvpGYEYkRekoDfqpGd8IzM1KMXSUBvuoqq8Kc6pSTB2lwX4q46vA3lEplhylwRyq58vAnlkplh6lwTzK8/Sgd5UUtxylwVyb79U86Fspxa1HaXj5Xs2DvpVSvOQoDZtfmUnvKileehRLdmb23zAjUhxxlMr/qCpSHHWUhvk2JcWRR2kYz5AURx+lYbwlKR5xlIbpSUnxqKM0TG9XCvcoUdMKsrP44Aomw5Wie5SoeYbsDD50BJOVm3n94hyDWkk2mw+cwWTmZppCqBVkM7+9ahGc0aDvwhhCzZDN4n4rKc8wDaFGyGZwry0wy4WqkO3lPlthlgyVIdvDPbbELBuqR9bL+Vtjlg7lkfF8wrlHgAd01fMqOO84zEO68jwKzjgW86C0FMw+HvOwUApmPgbzQCkFsx6HeegPKZjxWMyD/x+FmId/v8Q7HoPsdoy/yLq/A6fSLyQAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALfSURBVHhe7ZnRTuUwDET5/5/eFWhTmYOnnqTpJendIw0Cdzx2/MrHxwL8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9nb4T40+uLvmcL3vXAfRjIPe5Pva+M+REE/Hp8qfF+HYytjcUX0sZcZrPP7P8/vUC3JRTPOfMyil3XheQ09Sylc3yfMZi/rwnMPPUsoXF8GZzGLdeGZQ89Qhetz4Gxmsy48Y/QMUbi+EbgLZ7EuPB49oQrXNwPuxtmsC09OT4jC9d0Bd+UurAvPM45BuDt3Yz31NGNPE70rwt34ltN3seH4kDTTswPc3XnHj6OwgfXMsyLctWdveRQGsJ55VoC7jexZHoWBrGee34C7XNkrPUpW4wDWM88r4OwZe8ijZPVRzx1w1sy58igxnN/prXwzYfYtM75+JAP4N2uZKt8VmHUls+q1jsIQ1qnK1wN7RzIaboY8SlZ3v7u+M+h1ehTMqLJOj3KYksDoY52qfBF+yzwuzKAU1lEa9NHPOuX6sp4emKGk6DpKg372sU45vhGYUUkxdJQG+9jPOpX5RmCuK8WlozTYzxzWqVGY0yvFlKM0mMM81jOPA3tHpZh6lAbzmMu6O5M9V6W45SgN5sb8rKagd5YUtx6lkeVntQz6ZkrxkqM0Yr47k76ZUrz0KJGemfTOkmL5o7j/hhmRYouj9PyPqkeKrY7SCN8uSbHlURrBMyTF1kdpBG+XFI84SiP0WFI86iiN0HsqRXqUqmkG7iw+uIeQkUpxepSq+QruDD50hJDlzTx+SY5BzcTN5gOvEDK9maFQagZu5rdXTYIzGvQdBEOpK7hZ3G8m3TNCQ6kR3AzutQRhuVI9uL3cZynCkqUc3B7usSRh2VJnuF7OX5qwdKkMx/MJ524BHnCqM6+C87YjPORUmUfBGdsSHmRLweztCQ8rpWDmYwgPlFIw63GEh/6QghmPJTz4/1FIePj3S7zjMchqx/gLuoEDzZAz55IAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALSSURBVHhe7ZntTuUwDER5/5feFWhTmYOnnqTpJendIw0Cd/yR+cvHxwL8CfDb2xGCOPS24WRhUG8TjhMG9dhwqjAi/EYPZ2+H+9Doi79nCt/3wn0YyTzsTb6vjfsQBf14fKrwfR2Oq4zDFdHHXs5gnd//eX6H6kgemnHm4yx6WRee19BzlML1fcLZ7GVdeO6h5wiF68vgLs5iXXjm0LNU4focuJuzWReeMXqWKFzfCLyFu1gXHo+eoQrXNwPext2sC09OzxCF67sD3spbWBeeZ4RBeDtvYz31NGNPE70rwtv4ltN3seH4kDTTswO83XnHj1DYwHrmWRHe2nO3DIUDWM88K8DbRu4sQ+FA1jPPb8BbrtyVhpLVuID1zPMKuHvGHTKUrD7quQPumrlXhhKH8zu9lW8mnH3Ljq8fyQL+zVqmyncFzroys+qVofTUqcrXA3tHZjTcGaehHCbxnXWq8p1Br9Oj4IxqlhVKQ/lYpypfhN8yjwtnUIquUBrKzzrl+rKeHjhDSTEUSkP1sU45vhE4o5LiUigN1c86lflG4FxXiimhNNQc1qlROKdXiqmhNNQ81jOPA3tHpbgllIaay7q7kz1Xpbg1lEY2P6sp6J0lxUtCacT57k76Zkrx0lAi7k76ZkqxfCif0DtLiuVDcf8NMyLFFqH0/I+qR4qtQmmEb5ek2DKURvAMSbF1KI3g7ZLiEaE0Qo8lxaNCaYTeUynSUKqmGbi7+OAewoxUitNQquYruDv40BHCLG/n8UsSBjUTdzYfeIUw09sZCqVm4M789qpJcEeDvoNgKHUFdxbvm0n3jtBQagR3Bu9agnBcqR7cXt6zFOHIUg5uD+9YknBsqTNcL/cvTTi6VIbj+YR7twAPONWZV8F92xEecqrMo+CObQkPsqXg7O0JDyul4MzHEB4opeCsxxEe+kMKzngs4cH/QyHh4d+TeMcwyGph/AUPBEiIvqpi6AAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALISURBVHhe7ZntTuUwDER5/5feFatNZQ6eepKml6SXIw2CdDz++MvHxwL8CfDb2xEOcehtj5Mdg3qb4zjHoB57nOoYEX6jh9nb4S4affH3TOH7XriLkczD2uT72riLKOjH8qnC93U4pjIGV0Qfa5nBd37/7/kZqiE5aMaZj1n08l14XkPPUArX9wmzWct34bmHniEUri+DvZjFd+GZQ09ThetzYG9m8114xuhponB9I3AW9uK78Hj0hCpc3ww4G3vzXXhyekIUru8OOCtn4bvwPOMYhLNzNr6nnmbsKaJ3RTgbdzndiwXHh6SYnh3g7M4e347CAr5nnhXhrD1zy6MwgO+ZZwU428ic5VEYyPfM8xNwlitzpUfJ3tiA75nnFbD3jDnkUbL3Uc8dsNfMvvIoMZzf6a18M2H2LT3+/RAN1N9Kle8KzLqSWdWeHuUwmUu7vh5YO5LRcDOsozT4nXVU5TuDXqdGwYwqq+soDfpYT1W+CL9lHhdmUIqhozToZw7l+rKaHpihpLh0lAbrmEc5vhGYUUkx5SgN1jOXynwjMNeVYupRGsxhPjUKc3qluOUoDeaxz2hP1o5KcetRGsxlP7cna65K8ZKjNGJ+T096Z0nx0qNE3J70zZTi9ygJyx/lE3pnSbH8Udx/w4xIscVRev5H1SPFVkdphG+XpNjyKI3gGZJi66M0grdLikccpRFqLCkedZRGqD2VIj1KVTQDtxcX7iFkpFKcHqUqvoLbg4uOELK8nscvyTGombjZXPAKIdPrGR5KzcDN/LLVJNijQd9BMJS6gpvF+WbS3SMUlBrBzeBcSxCGK9WDW8t5liIMWcrBreEcSxKGLXWG62X/pQlDl8pwPJ+w7xZggVOdeRXstx1hkVNlHgV7bEtYyJaC2dsTFiulYOZjCAtKKZj1OMKi36RgxmMJC/8ehYTFv17iHY9BVjvGX8YljUMUkaa0AAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAK4SURBVHhe7ZnbTsQwDET5/58GLSKVOXhqO0l3ky5HGrRKx7d55eNjAT4N/PZ2mCAOvW04XhjU24STCYO6bThRGBZ+o4e9tyN7qPXZ357M973IHkY8D2ud72uTPURBP453Zb6vw7FVYnGF9bGWPfjO7z+e1xAtyUU9znzsRS/fhec5VJZSZH0P2Ju1fBeea6gsocj6PDiLvfguPHOoDFVkfRk4m735Ljx9VIYosr4euAtn8V14clSaKrK+GXA3zua78PhUmiiyvivgrtyF78JzjzAId+dufHc9zVgpondFuBtvOb2LBccHp5ieHeDumTv+hMICvnueFeGulb1lKGzAd8+zAtytZ88wFDbku+d5BdxlZC83FO+NA/jueZ4BZ8/YQ4bivfd6roCzZs49DeUwOYM9L795nlHY+5IZ33+SA+ijIt8I7DXSM6othdKgn4p8FVjb06OR7dEVSoN1VOQ7g95MjYI9ol5DoTRYT0W+TK8e2INSTAmlwT5U1ufVVGAPJcXUUBrsR2V8PbBHJMUloTTYl/J8PbBvVopLQ2mwP9UL+1SleEooDc7pncnaXimeGkqD87IzWTMqxUtCeVCZSe8sKZYPhb6ZUvyH4rB8KA/onSXF8qFk/w3TI8UWoVT+R1WRYqtQGubbkBRbhtIwni4ptg6lYbwlKW4RSsPUpKS4VSgNU3sqhRtKVDSD7CweXMH0cKU4DSUqHiE7g4f2YHrlZh4/nDComWR788ARTM/cTPMQagbZnr+umgRnNOg7MIZQI2R7cb+ZlGeYglA9ZHtwryUwy4WqkK3lPkthlgyVIVvDPZbELBvqjKyX85fGLB3KI+N5wLlbgANOdeZVcN52mENO5XkUnLEt5qC0FOy9PeawUAr2vA3mQCkFe90Oc+gfKdjjtpiD/0Mh5vDfSbxjGGS1ML4A4ALR/iTIdiIAAAAASUVORK5CYII="];
-    const relogiosFabricas = new Map();
-    const recolherMoedaFabrica = () => {
-        moedasMercado++;
-        atualizarSaldoMoedasExibido();
-        salvarProgressoJogo();
-    };
-    let ultimaAtualizacaoTransporte = performance.now();
-    const consultarCasa = (i, j) => [...posicoes].find(([, p]) => {
-        const [a, b] = casaEsteira(p);
-        return a === i && b === j;
-    })?.[0];
-    const ehFabrica = o => o === modelo || o?.dataset.tipo === "fabrica";
-    const mostrarProducaoFabrica = (objeto, progresso) => {
-        let imagem = objeto.querySelector("image");
-        if (!imagem) {
-            imagem = document.createElementNS("http://www.w3.org/2000/svg", "image");
-            imagem.setAttribute("width", "69");
-            imagem.setAttribute("height", "65");
-            imagem.setAttribute("style", "image-rendering: crisp-edges; image-rendering: pixelated;");
-            objeto.replaceChildren(imagem);
-        }
-        const quadro = Math.min(quadrosFabrica.length - 1, Math.floor(progresso * quadrosFabrica.length));
-        if (imagem.getAttribute("href") !== quadrosFabrica[quadro]) imagem.setAttribute("href", quadrosFabrica[quadro]);
-    };
-    const centroPixel = (i, j) => ({ x: 340 + (i - j) * 34, y: (i + j) * 16 - 20 });
-    // Losango da superfície da esteira em coordenadas do tabuleiro.
-    const dentroEsteira = (x, y, casa) => {
-        const centroX = 340 + (casa.i - casa.j) * 34;
-        const centroY = (casa.i + casa.j) * 16 - 20;
-        return Math.abs(x - centroX) / 34 + Math.abs(y - centroY) / 16 <= 1;
-    };
-    const tamanhoPixelFabrica = 12;
-    const pixelLivre = (i, j, ignorar = null, anterior = null) => {
-        return !pixelsEmTransporte.some(outro => {
-            if (outro === ignorar) return false;
-            const oi = outro.i + outro.di * outro.progresso;
-            const oj = outro.j + outro.dj * outro.progresso;
-            if (outro.i === i && outro.j === j) return true;
-            if (outro.progresso > 0 && outro.i + outro.di === i && outro.j + outro.dj === j) return true;
-            const distancia = Math.hypot(i - oi, j - oj);
-            if (distancia >= 0.4) return false;
-            // Se duas moedas já estão próximas, permita que se afastem para destravar a saída.
-            if (anterior && distancia > Math.hypot(anterior.i - oi, anterior.j - oj) + 0.000001) return false;
-            return true;
-        });
-    };
-    const criarPixelEm = (i, j, direcao) => {
-        const [di, dj] = vetoresEsteira[direcao];
-        i += di; j += dj;
-        const destino = consultarCasa(i, j);
-        if (destino?.dataset.tipo !== "esteira" && destino?.dataset.tipo !== "buraco") return false;
-        if (destino?.dataset.tipo === "buraco") {
-            recolherMoedaFabrica();
-        } else if (destino?.dataset.tipo === "esteira") {
-            if (!pixelLivre(i, j)) return false;
-            const elemento = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-            elemento.setAttribute("width", String(tamanhoPixelFabrica));
-            elemento.setAttribute("height", String(tamanhoPixelFabrica));
-            elemento.setAttribute("fill", "#fff");
-            elemento.setAttribute("stroke", "#000");
-            elemento.setAttribute("stroke-width", "1");
-            camadaPixels.appendChild(elemento);
-            pixelsEmTransporte.push({ i, j, progresso: 0, di: 0, dj: 0, elemento, esteira: destino, nascimento: 0 });
-        }
-        return true;
-    };
-    const atualizarTransporte = () => {
-        const agora = performance.now();
-        if (!fabricaJaPressionada || editandoFabrica) {
-            ultimaAtualizacaoTransporte = agora;
-            return;
-        }
-        const tempoDecorrido = Math.max(0, agora - ultimaAtualizacaoTransporte);
-        for (const [objeto, p] of posicoes) {
-            if (!ehFabrica(objeto)) continue;
-            const [i, j] = casaEsteira(p);
-            const esteiraSul = consultarCasa(i + 1, j);
-            let progresso = relogiosFabricas.get(objeto) || 0;
-            if (esteiraSul?.dataset.tipo === "esteira" && pixelLivre(i + 1, j)) {
-                progresso = Math.min(5000, progresso + tempoDecorrido);
-                if (progresso >= 5000 && criarPixelEm(i, j, "S")) progresso = 0;
-            }
-            relogiosFabricas.set(objeto, progresso);
-            mostrarProducaoFabrica(objeto, progresso / 5000);
-        }
-        const avancar = Math.min(20, (agora - ultimaAtualizacaoTransporte) / 2000);
-        ultimaAtualizacaoTransporte = agora;
-        // A casa atual e a próxima ficam reservadas durante o deslocamento.
-        const reservas = new Map();
-        const chave = (i, j) => i + "," + j;
-        for (const moeda of pixelsEmTransporte) {
-            reservas.set(chave(moeda.i, moeda.j), moeda);
-            if (moeda.progresso > 0) reservas.set(chave(moeda.i + moeda.di, moeda.j + moeda.dj), moeda);
-        }
-        for (const moeda of [...pixelsEmTransporte].reverse()) {
-            if (consultarCasa(moeda.i, moeda.j) !== moeda.esteira) {
-                moeda.elemento.remove();
-                pixelsEmTransporte.splice(pixelsEmTransporte.indexOf(moeda), 1);
-                for (const [c, dono] of reservas) if (dono === moeda) reservas.delete(c);
-                continue;
-            }
-            let restante = avancar;
-            while (restante > 0) {
-                const esteira = consultarCasa(moeda.i, moeda.j);
-                if (esteira?.dataset.tipo !== "esteira") break;
-                if (moeda.progresso === 0) {
-                    const direcao = direcoesRetas[Number(esteira.dataset.direcao) || 0];
-                    [moeda.di, moeda.dj] = vetoresEsteira[direcao];
-                }
-                const ni = moeda.i + moeda.di, nj = moeda.j + moeda.dj;
-                const destino = consultarCasa(ni, nj);
-                if (destino?.dataset.tipo !== "esteira" && destino?.dataset.tipo !== "buraco") break;
-                const alvo = chave(ni, nj);
-                if (reservas.has(alvo) && reservas.get(alvo) !== moeda) break;
-                reservas.set(alvo, moeda);
-                const passo = Math.min(restante, 1 - moeda.progresso);
-                moeda.progresso += passo;
-                restante -= passo;
-                if (moeda.progresso < 1 - 0.000001) break;
-                reservas.delete(chave(moeda.i, moeda.j));
-                if (destino.dataset.tipo === "buraco") {
-                    recolherMoedaFabrica();
-                    reservas.delete(alvo);
-                    moeda.elemento.remove();
-                    pixelsEmTransporte.splice(pixelsEmTransporte.indexOf(moeda), 1);
-                    break;
-                }
-                moeda.i = ni; moeda.j = nj; moeda.esteira = destino;
-                moeda.progresso = 0; moeda.di = 0; moeda.dj = 0;
-            }
-            const i = moeda.i + moeda.di * moeda.progresso;
-            const j = moeda.j + moeda.dj * moeda.progresso;
-            moeda.nascimento = Math.min(1, (moeda.nascimento ?? 1) + tempoDecorrido / 450);
-            const escala = 1 - Math.pow(1 - moeda.nascimento, 3);
-            const destinoMoeda = consultarCasa(moeda.i + moeda.di, moeda.j + moeda.dj);
-            const queda = destinoMoeda?.dataset.tipo === "buraco"
-                ? Math.max(0, Math.min(1, (moeda.progresso - 0.45) / 0.55)) : 0;
-            const tamanho = tamanhoPixelFabrica * Math.max(0.05, escala * (1 - queda * queda));
-            moeda.elemento.setAttribute("width", tamanho);
-            moeda.elemento.setAttribute("height", tamanho);
-            moeda.elemento.setAttribute("x", 340 - tamanho / 2 + (i - j) * 34);
-            moeda.elemento.setAttribute("y", (i + j) * 16 - 20 - tamanho / 2 - (1 - escala) * 5 + queda * queda * 8);
-        }
-        ordenarObjetos();
-    };
-    const animarTransporte = () => {
-        atualizarTransporte();
-        requestAnimationFrame(animarTransporte);
-    };
-    requestAnimationFrame(animarTransporte);
-    const atualizarCurvasAutomaticas = () => {
-        const esteiras = [...posicoes.keys()].filter(o => o.dataset.tipo === "esteira");
-        const origens = [...posicoes.keys()].filter(o => o.dataset.tipo === "esteira" || o === modelo || o.dataset.tipo === "fabrica");
-        for (const alvo of esteiras) {
-            const [i, j] = casaEsteira(posicoes.get(alvo));
-            const saida = direcoesRetas[Number(alvo.dataset.direcao) || 0];
-            const entradas = origens.filter(origem => {
-                if (origem === alvo) return false;
-                const [oi, oj] = casaEsteira(posicoes.get(origem));
-                const d = origem === modelo || origem.dataset.tipo === "fabrica"
-                    ? "S" : direcoesRetas[Number(origem.dataset.direcao) || 0];
-                const [di, dj] = vetoresEsteira[d];
-                return oi + di === i && oj + dj === j;
-            }).sort((a, b) => (ordemEsteiras.get(b) || 0) - (ordemEsteiras.get(a) || 0));
-            const origem = entradas[0];
-            const entrada = !origem ? null : origem === modelo || origem.dataset.tipo === "fabrica"
-                ? "S" : direcoesRetas[Number(origem.dataset.direcao) || 0];
-            const curva = entrada && modelosCurvos[entrada + "-" + saida];
-            const [modeloId, flip] = curva || modelosRetos[direcoesRetas.indexOf(saida)];
-            aplicarSpriteEsteira(alvo, modeloId, flip);
-        }
-    };
-    let arrastoObjeto = null;
-    let esteiraSelecionada = null;
-    const botaoRodarEsteira = document.getElementById("rodar-esteira");
-    const previewReembolso = document.getElementById("preview-reembolso-fabrica");
-    const atualizarDestaqueEsteira = () => {
-        camadaIndicadorSelecao.replaceChildren();
-        if (!esteiraSelecionada?.isConnected) {
-            camadaIndicadorSelecao.remove();
-            return;
-        }
-        const limites = esteiraSelecionada.getBBox();
-        const margem = 2;
-        const indicador = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        indicador.setAttribute("class", "indicador-selecao-esteira");
-        indicador.setAttribute("x", String(limites.x - margem));
-        indicador.setAttribute("y", String(limites.y - margem));
-        indicador.setAttribute("width", String(limites.width + margem * 2));
-        indicador.setAttribute("height", String(limites.height + margem * 2));
-        indicador.setAttribute("fill", "none");
-        indicador.setAttribute("stroke", "#fff");
-        indicador.setAttribute("stroke-width", "1");
-        indicador.setAttribute("stroke-dasharray", "3 2");
-        indicador.setAttribute("shape-rendering", "crispEdges");
-        indicador.setAttribute("pointer-events", "none");
-        camadaIndicadorSelecao.setAttribute("transform", esteiraSelecionada.getAttribute("transform") || "");
-        camadaIndicadorSelecao.appendChild(indicador);
-        tabuleiro.appendChild(camadaIndicadorSelecao);
-    };
-    const mostrarDicaRotacao = (evento) => {
-        if (matchMedia("(max-width: 640px)").matches || (evento?.pointerType && evento.pointerType !== "mouse")) return;
-        dicaBloco.replaceChildren();
-        const linha = document.createElement("span");
-        linha.textContent = textoUI("rotateConveyorHint");
-        dicaBloco.appendChild(linha);
-        dicaBloco.hidden = false;
-        const rectBotao = botaoRodarEsteira.getBoundingClientRect();
-        const rectDica = dicaBloco.getBoundingClientRect();
-        const x = evento?.clientX ?? rectBotao.left + rectBotao.width / 2;
-        const y = evento?.clientY ?? rectBotao.top;
-        dicaBloco.style.left = Math.max(8, Math.min(x - rectDica.width / 2, innerWidth - rectDica.width - 8)) + "px";
-        dicaBloco.style.top = Math.max(8, y - rectDica.height - 12) + "px";
-    };
-    botaoRodarEsteira.addEventListener("pointerenter", evento => {
-        if (evento.pointerType === "mouse") mostrarDicaRotacao(evento);
-    });
-    botaoRodarEsteira.addEventListener("pointermove", evento => {
-        if (evento.pointerType === "mouse" && !dicaBloco.hidden) mostrarDicaRotacao(evento);
-    });
-    botaoRodarEsteira.addEventListener("pointerleave", () => { dicaBloco.hidden = true; });
-    botaoRodarEsteira.addEventListener("focus", () => mostrarDicaRotacao());
-    botaoRodarEsteira.addEventListener("blur", () => { dicaBloco.hidden = true; });
-    const mostrarIconeGiroEsteira = () => {
-        const icone = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        icone.setAttribute("viewBox", "0 0 54 54");
-        icone.setAttribute("aria-hidden", "true");
-        icone.style.cssText = "display:block;width:54px;height:54px;pointer-events:none;shape-rendering:crispEdges";
-        const arte = document.createElementNS("http://www.w3.org/2000/svg", "image");
-        arte.setAttribute("x", "2");
-        arte.setAttribute("y", "2");
-        arte.setAttribute("width", "50");
-        arte.setAttribute("height", "50");
-        arte.setAttribute("preserveAspectRatio", "none");
-        arte.setAttribute("style", "image-rendering:pixelated");
-        arte.setAttribute("href", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAALZJREFUSIm9VVEOxSAIs+Td/8rsZybLViooeXwtaluwMsZoCHf3v4D9DrZnihwAOhL7iLi775ArIXtvngowIWOLO8GSm5zUk4po5pyNQ6MzSYSVdIadepESmR9dV4U7qEiXAFv/rYDqOrPVLyuJiJRA2PGVjKv+pT2ZxDsPxJ6g1XPOCDAOaXxHDyGqYrdnWFIAIIdWh8BQHV8dvWo/nAEsowr5E1MGZ+LTV+pwVSz8O2TAp/1zAY4wiBb/furZAAAAAElFTkSuQmCC");
-        icone.appendChild(arte);
-        botaoRodarEsteira.replaceChildren(icone);
-        botaoRodarEsteira.setAttribute("aria-label", textoUI("rotateConveyor"));
-        botaoRodarEsteira.title = textoUI("rotateConveyor");
-        botaoRodarEsteira.style.setProperty("width", "60px", "important");
-        botaoRodarEsteira.style.setProperty("height", "60px", "important");
-        botaoRodarEsteira.style.setProperty("min-width", "60px", "important");
-        botaoRodarEsteira.style.setProperty("min-height", "60px", "important");
-        botaoRodarEsteira.style.setProperty("padding", "0", "important");
-        botaoRodarEsteira.style.display = "grid";
-        botaoRodarEsteira.style.placeItems = "center";
-    };
-    mostrarIconeGiroEsteira();
-    const selecionarEsteira = (objeto, evento) => {
-        esteiraSelecionada = ["esteira", "esteira-curva"].includes(objeto?.dataset.tipo) ? objeto : null;
-        botaoRodarEsteira.disabled = !esteiraSelecionada;
-        if (!esteiraSelecionada) dicaBloco.hidden = true;
-        atualizarDestaqueEsteira();
-        mostrarIconeGiroEsteira();
-    };
-    const rodarEsteira = () => {
-        if (!editandoFabrica || !esteiraSelecionada) return;
-        const curva = esteiraSelecionada.dataset.tipo === "esteira-curva";
-        const direcao = ((Number(esteiraSelecionada.dataset.direcao) || 0) + 1) % (curva ? 8 : 4);
-        esteiraSelecionada.dataset.direcao = direcao;
-        if (curva) {
-            const orientacoesCurva = [
-                ["modelo-esteira-curva", ""],
-                ["modelo-esteira-curva", "translate(69 0) scale(-1 1)"],
-                ["modelo-esteira-curva-on", ""],
-                ["modelo-esteira-curva-on", "translate(69 0) scale(-1 1)"],
-                ["modelo-curva-so", ""],
-                ["modelo-curva-so", "translate(69 0) scale(-1 1)"],
-                ["modelo-curva-nl", ""],
-                ["modelo-curva-nl", "translate(69 0) scale(-1 1)"]
-            ];
-            const [modeloCurva, transformacao] = orientacoesCurva[direcao];
-            esteiraSelecionada.replaceChildren(...[...document.getElementById(modeloCurva).children].map(p => p.cloneNode(true)));
-            for (const caminho of esteiraSelecionada.children) {
-                caminho.setAttribute("transform", transformacao);
-            }
-            atualizarDestaqueEsteira();
-            mostrarIconeGiroEsteira();
-            return;
-        }
-        // Ordem de rotação: Sul, Oeste, Norte, Leste.
-        const orientacoes = [
-            { modelo: "modelo-esteira", flip: false },
-            { modelo: "modelo-esteira", flip: true },
-            { modelo: "modelo-esteira-n", flip: false },
-            { modelo: "modelo-esteira-n", flip: true }
-        ];
-        const orientacao = orientacoes[direcao];
-        const modeloDirecao = document.getElementById(orientacao.modelo);
-        esteiraSelecionada.replaceChildren(...[...modeloDirecao.children].map(p => p.cloneNode(true)));
-        if (orientacao.flip) {
-            for (const caminho of esteiraSelecionada.children) caminho.setAttribute("transform", "translate(69 0) scale(-1 1)");
-        }
-        ordemEsteiras.set(esteiraSelecionada, ++ordemColocacao);
-        atualizarCurvasAutomaticas();
-        atualizarDestaqueEsteira();
-        mostrarIconeGiroEsteira();
-    };
-    botaoRodarEsteira.addEventListener("click", rodarEsteira);
-    document.addEventListener("keydown", evento => {
-        if (evento.key.toLowerCase() === "r" && !evento.repeat &&
-            getComputedStyle(document.getElementById("tela-fabrica")).display !== "none" && esteiraSelecionada) {
-            evento.preventDefault();
-            rodarEsteira();
-        }
-    });
-    const mostrarObjeto = (objeto, x, y) => {
-        objeto.setAttribute("transform", `translate(${x - 35} ${y - 65})`);
-    };
-    const ordenarObjetos = () => {
-        const elementos = [...posicoes].map(([objeto, p]) => ({ elemento: objeto, profundidade: p.y }));
-        for (const pixel of pixelsEmTransporte) {
-            elementos.push({ elemento: pixel.elemento, profundidade: (pixel.i + pixel.j + (pixel.di + pixel.dj) * pixel.progresso) * 16 });
-        }
-        elementos.sort((a, b) => {
-            if (a.elemento === arrastoObjeto?.objeto) return 1;
-            if (b.elemento === arrastoObjeto?.objeto) return -1;
-            const nivel = item => ["esteira", "buraco"].includes(item.elemento.dataset?.tipo) ? 0 : 1;
-            if (nivel(a) !== nivel(b)) return nivel(a) - nivel(b);
-            return a.profundidade - b.profundidade || Number(posicoes.has(a.elemento)) - Number(posicoes.has(b.elemento));
-        });
-        for (let i = elementos.length - 1; i >= 0; i--) {
-            const elemento = elementos[i].elemento;
-            const seguinte = i + 1 < elementos.length ? elementos[i + 1].elemento : null;
-            if (elemento.parentNode !== tabuleiro || elemento.nextElementSibling !== seguinte) tabuleiro.insertBefore(elemento, seguinte);
-        }
-        if (esteiraSelecionada?.isConnected) tabuleiro.appendChild(camadaIndicadorSelecao);
-    };
-    const pontoTabuleiro = evento => {
-        const ponto = tabuleiro.createSVGPoint();
-        ponto.x = evento.clientX;
-        ponto.y = evento.clientY;
-        return ponto.matrixTransform(tabuleiro.getScreenCTM().inverse());
-    };
-    const encaixarObjeto = (x, y) => {
-        const inicio = posicaoCasa(1, 7); // 1G
-        const descarte = posicaoCasa(3, 7); // 3G
-        if (Math.abs(x - inicio.x) / 34 + Math.abs(y - (inicio.y - 16)) / 16 <= 1) return inicio;
-        // Mede a sobreposição das bases no espaço isométrico da grade.
-        const deslocamentoX = (x - descarte.x) / 34;
-        const deslocamentoY = (y - descarte.y) / 16;
-        const sobreposicao = Math.max(0, 1 - Math.abs((deslocamentoY + deslocamentoX) / 2))
-            * Math.max(0, 1 - Math.abs((deslocamentoY - deslocamentoX) / 2));
-        if (sobreposicao >= 0.5) return descarte;
-        const a = (y / 16 + (x - 340) / 34) / 2;
-        const b = (y / 16 - (x - 340) / 34) / 2;
-        const i = Math.max(1, Math.min(5, Math.round(a)));
-        const j = Math.max(1, Math.min(5, Math.round(b)));
-        return { x: 340 + (i - j) * 34, y: (i + j) * 16 };
-    };
-    const atualizarPreviaReembolso = (objeto, x, y) => {
-        const descarte = posicaoCasa(3, 7);
-        const encaixe = encaixarObjeto(x, y);
-        if (encaixe.x !== descarte.x || encaixe.y !== descarte.y) {
-            previewReembolso.hidden = true;
-            return;
-        }
-        previewReembolso.textContent = `+${valorReembolsoObjeto(objeto).toLocaleString(localidadeJogo)} ■`;
-        previewReembolso.hidden = false;
-        const ponto = tabuleiro.createSVGPoint();
-        ponto.x = descarte.x;
-        ponto.y = descarte.y - 65;
-        const posicaoTela = ponto.matrixTransform(tabuleiro.getScreenCTM());
-        const caixa = previewReembolso.getBoundingClientRect();
-        previewReembolso.style.left = Math.max(8, Math.min(posicaoTela.x - caixa.width / 2, innerWidth - caixa.width - 8)) + "px";
-        previewReembolso.style.top = Math.max(8, posicaoTela.y - caixa.height - 8) + "px";
-    };
-    const prepararObjeto = objeto => {
-    objeto.style.display = "";
-    const posObjeto = posicoes.get(objeto);
-    mostrarObjeto(objeto, posObjeto.x, posObjeto.y);
-    objeto.style.cursor = "grab";
-    objeto.addEventListener("pointerdown", evento => {
-        if (!editandoFabrica) return;
-        if (evento.button !== 0) return;
-        if (arrastoObjeto) return;
-        evento.preventDefault();
-        evento.stopPropagation();
-        selecionarEsteira(objeto, evento);
-        const p = pontoTabuleiro(evento);
-        arrastoObjeto = { objeto, id: evento.pointerId, dx: posObjeto.x - p.x, dy: posObjeto.y - p.y, x: posObjeto.x, y: posObjeto.y };
-        ordenarObjetos();
-        area.setPointerCapture(evento.pointerId);
-        objeto.style.cursor = "grabbing";
-    });
-    area.addEventListener("pointermove", evento => {
-        if (!arrastoObjeto || arrastoObjeto.objeto !== objeto || evento.pointerId !== arrastoObjeto.id) return;
-        evento.stopPropagation();
-        const p = pontoTabuleiro(evento);
-        arrastoObjeto.x = p.x + arrastoObjeto.dx;
-        arrastoObjeto.y = p.y + arrastoObjeto.dy;
-        atualizarPreviaReembolso(objeto, arrastoObjeto.x, arrastoObjeto.y);
-        mostrarObjeto(objeto, arrastoObjeto.x, arrastoObjeto.y);
-        atualizarDestaqueEsteira();
-        ordenarObjetos();
-    });
-    const soltarObjeto = evento => {
-        if (!arrastoObjeto || arrastoObjeto.objeto !== objeto || evento.pointerId !== arrastoObjeto.id) return;
-        if (evento.type === "pointercancel" || evento.type === "lostpointercapture") {
-            previewReembolso.hidden = true;
-            mostrarObjeto(objeto, posObjeto.x, posObjeto.y);
-            arrastoObjeto = null;
-            ordenarObjetos();
-            return;
-        }
-        const pontoFinal = pontoTabuleiro(evento);
-        arrastoObjeto.x = pontoFinal.x + arrastoObjeto.dx;
-        arrastoObjeto.y = pontoFinal.y + arrastoObjeto.dy;
-        const encaixe = encaixarObjeto(arrastoObjeto.x, arrastoObjeto.y);
-        previewReembolso.hidden = true;
-        const descarte = posicaoCasa(3, 7);
-        if (encaixe.x === descarte.x && encaixe.y === descarte.y) {
-            const indiceCompraReembolsada = indiceUltimaCompraDoTipo(objeto.dataset.tipo);
-            const valorReembolsado = valorReembolsoObjeto(objeto);
-            if (objetosFabricaComprados.has(objeto) && indiceCompraReembolsada >= 0) {
-                historicoComprasFabrica.splice(indiceCompraReembolsada, 1);
-                moedasMercado += valorReembolsado;
-                if (valorReembolsado > 0) atualizarSaldoMoedasExibido();
-                salvarProgressoJogo();
-            }
-            previewReembolso.hidden = true;
-            objeto.remove();
-            posicoes.delete(objeto);
-            objetosFabricaComprados.delete(objeto);
-            ordemEsteiras.delete(objeto);
-            relogiosFabricas.delete(objeto);
-            if (esteiraSelecionada === objeto) selecionarEsteira(null);
-            arrastoObjeto = null;
-            atualizarCurvasAutomaticas();
-            ordenarObjetos();
-            return;
-        }
-        const ocupado = [...posicoes].some(([outro, p]) => outro !== objeto && p.x === encaixe.x && p.y === encaixe.y);
-        if (!ocupado) Object.assign(posObjeto, encaixe);
-        mostrarObjeto(objeto, posObjeto.x, posObjeto.y);
-        arrastoObjeto = null;
-        if (objeto.dataset.tipo === "esteira") ordemEsteiras.set(objeto, ++ordemColocacao);
-        atualizarCurvasAutomaticas();
-        atualizarDestaqueEsteira();
-        ordenarObjetos();
-        objeto.style.cursor = "grab";
-    };
-    area.addEventListener("pointerup", soltarObjeto);
-    area.addEventListener("pointercancel", soltarObjeto);
-    area.addEventListener("lostpointercapture", soltarObjeto);
-    };
-    modelo.dataset.tipo = "fabrica";
-    for (const [tipo, linha, coluna] of [["esteira", 2, 3], ["buraco", 3, 3]]) {
-        const objeto = document.getElementById("modelo-" + tipo).cloneNode(true);
-        objeto.removeAttribute("id");
-        objeto.dataset.tipo = tipo;
-        if (tipo === "esteira") {
-            objeto.dataset.direcao = "0"; // Sul
-            ordemEsteiras.set(objeto, ++ordemColocacao);
-        }
-        tabuleiro.appendChild(objeto);
-        posicoes.set(objeto, posicaoCasa(linha, coluna));
-        prepararObjeto(objeto);
-    }
-    prepararObjeto(modelo);
-    ordenarObjetos();
-    const adicionarObjeto = tipo => {
-        if (!editandoFabrica) return;
-        const casaCriacao = posicaoCasa(1, 7); // 1G
-        if ([...posicoes.values()].some(p => p.x === casaCriacao.x && p.y === casaCriacao.y)) return;
-        const preco = precoObjetoFabrica(tipo);
-        if (moedasMercado < preco) return;
-        moedasMercado -= preco;
-        atualizarSaldoMoedasExibido();
-        salvarProgressoJogo();
-        const objeto = (tipo === "fabrica" ? modelo : document.getElementById("modelo-" + tipo)).cloneNode(true);
-        objeto.removeAttribute("id");
-        objeto.dataset.tipo = tipo;
-        if (tipo === "fabrica") {
-            relogiosFabricas.set(objeto, 0);
-            mostrarProducaoFabrica(objeto, 0);
-        }
-        tabuleiro.appendChild(objeto);
-        posicoes.set(objeto, casaCriacao);
-        objetosFabricaComprados.add(objeto);
-        historicoComprasFabrica.push({ tipo, preco, objeto });
-        if (tipo === "esteira") ordemEsteiras.set(objeto, ++ordemColocacao);
-        prepararObjeto(objeto);
-        atualizarCurvasAutomaticas();
-        ordenarObjetos();
-    };
-    document.getElementById("adicionar-fabrica").addEventListener("click", () => adicionarObjeto("fabrica"));
-    document.getElementById("adicionar-esteira").addEventListener("click", () => adicionarObjeto("esteira"));
-    document.getElementById("adicionar-buraco").addEventListener("click", () => adicionarObjeto("buraco"));
-    const zoomInicialFabrica = 0.75;
-    let zoom = zoomInicialFabrica, panX = 0, panY = 0;
-    const atualizarVista = () => {
-        area.style.setProperty("--zoom", zoom);
-        area.style.setProperty("--pan-x", panX + "px");
-        area.style.setProperty("--pan-y", panY + "px");
-    };
-    area.addEventListener("fabrica-aberta", () => {
-        zoom = zoomInicialFabrica;
-        panX = 0;
-        panY = 0;
-        atualizarVista();
-    });
-    const toques = new Map();
-    let gesto = null;
-    let arrastoRoda = null;
-    const medirGesto = () => {
-        const pontos = [...toques.values()];
-        if (!pontos.length) return null;
-        if (pontos.length === 1) return { x: pontos[0].x, y: pontos[0].y, distancia: 0 };
-        const [a, b] = pontos;
-        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distancia: Math.hypot(a.x - b.x, a.y - b.y) };
-    };
-    area.addEventListener("pointerdown", evento => {
-        if (evento.pointerType === "mouse" && evento.button === 1) {
-            evento.preventDefault();
-            arrastoRoda = { id: evento.pointerId, x: evento.clientX, y: evento.clientY };
-            area.setPointerCapture(evento.pointerId);
-            area.style.cursor = "grabbing";
-            return;
-        }
-        if (evento.pointerType !== "touch" && evento.pointerType !== "pen") return;
-        toques.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
-        area.setPointerCapture(evento.pointerId);
-        gesto = medirGesto();
-    });
-    area.addEventListener("pointermove", evento => {
-        if (arrastoRoda && evento.pointerId === arrastoRoda.id) {
-            if (!(evento.buttons & 4)) {
-                encerrarArrastoRoda();
-                return;
-            }
-            panX += evento.clientX - arrastoRoda.x;
-            panY += evento.clientY - arrastoRoda.y;
-            arrastoRoda.x = evento.clientX;
-            arrastoRoda.y = evento.clientY;
-            atualizarVista();
-            return;
-        }
-        if (!toques.has(evento.pointerId)) return;
-        toques.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
-        const atual = medirGesto();
-        if (gesto && atual) {
-            const caixa = area.getBoundingClientRect();
-            const cx = caixa.left + caixa.width / 2, cy = caixa.top + caixa.height / 2;
-            const novoZoom = gesto.distancia && atual.distancia
-                ? Math.min(5, Math.max(0.5, zoom * atual.distancia / gesto.distancia)) : zoom;
-            const fator = novoZoom / zoom;
-            panX = atual.x - cx - (gesto.x - cx - panX) * fator;
-            panY = atual.y - cy - (gesto.y - cy - panY) * fator;
-            zoom = novoZoom;
-            atualizarVista();
-        }
-        gesto = atual;
-    });
-    const encerrarToque = evento => {
-        if (arrastoRoda && evento.pointerId === arrastoRoda.id) encerrarArrastoRoda();
-        toques.delete(evento.pointerId);
-        gesto = medirGesto();
-    };
-    function encerrarArrastoRoda() {
-        arrastoRoda = null;
-        area.style.cursor = "";
-    }
-    area.addEventListener("auxclick", evento => {
-        if (evento.button === 1) evento.preventDefault();
-    });
-    area.addEventListener("pointerup", encerrarToque);
-    area.addEventListener("pointercancel", encerrarToque);
-    area.addEventListener("lostpointercapture", encerrarToque);
-    window.addEventListener("blur", encerrarArrastoRoda);
-    area.addEventListener("wheel", evento => {
-        evento.preventDefault();
-        const caixa = area.getBoundingClientRect();
-        const x = evento.clientX - caixa.left - caixa.width / 2;
-        const y = evento.clientY - caixa.top - caixa.height / 2;
-        const novoZoom = Math.min(5, Math.max(0.5, zoom * Math.exp(-evento.deltaY * 0.0015)));
-        const fator = novoZoom / zoom;
-        panX = x - (x - panX) * fator;
-        panY = y - (y - panY) * fator;
-        zoom = novoZoom;
-        atualizarVista();
-    }, { passive: false });
-}
-{
-    const vertices = [[340, 0], [510, 80], [340, 160], [170, 80], [340, 0]];
-    const pixelsContorno = [];
-    for (let i = 0; i < 4; i++) {
-        const [x1, y1] = vertices[i];
-        const [x2, y2] = vertices[i + 1];
-        const passos = Math.abs(x2 - x1);
-        for (let passo = 0; passo < passos; passo++) {
-            const x = Math.round(x1 + (x2 - x1) * passo / passos);
-            const y = Math.round(y1 + (y2 - y1) * passo / passos);
-            pixelsContorno.push(`M ${x} ${y} h 1 v 1 h -1 Z`);
-        }
-    }
-    document.getElementById("linhas-tabuleiro-fabrica").setAttribute("d", pixelsContorno.join(" "));
-    // As coordenadas dos blocos indicam a ponta inferior da casa.
-    // O contorno usa os quatro vértices relativos a essa mesma ponta.
-    for (const linha of [1, 3]) {
-        const centro = { x: 340 + (linha - 7) * 34, y: (linha + 7) * 16 - 16 };
-        const extensao = [[centro.x, centro.y - 16], [centro.x + 34, centro.y],
-            [centro.x, centro.y + 16], [centro.x - 34, centro.y], [centro.x, centro.y - 16]];
-        for (let lado = 0; lado < 4; lado++) {
-            const [x1, y1] = extensao[lado], [x2, y2] = extensao[lado + 1];
-            for (let passo = 0; passo < 34; passo++) {
-                const x = Math.round(x1 + (x2 - x1) * passo / 34);
-                const y = Math.round(y1 + (y2 - y1) * passo / 34);
-                pixelsContorno.push(`M ${x} ${y} h 1 v 1 h -1 Z`);
-            }
-        }
-        const ponto = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        ponto.setAttribute("x", String(centro.x - 0.5));
-        ponto.setAttribute("y", String(centro.y - 0.5));
-        ponto.setAttribute("width", "1");
-        ponto.setAttribute("height", "1");
-        document.getElementById("pontos-tabuleiro-fabrica").appendChild(ponto);
-    }
-    document.getElementById("linhas-tabuleiro-fabrica").setAttribute("d", pixelsContorno.join(" "));
-    const pontos = document.getElementById("pontos-tabuleiro-fabrica");
-    for (let i = 1; i < 5; i++) {
-        for (let j = 1; j < 5; j++) {
-            const ponto = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-            ponto.setAttribute("x", 340 + (i - j) * 34 - 0.5);
-            ponto.setAttribute("y", (i + j) * 16 - 0.5);
-            ponto.setAttribute("width", "1");
-            ponto.setAttribute("height", "1");
-            pontos.appendChild(ponto);
-        }
-    }
-}
-const telaGaleria = document.getElementById("tela-galeria");
-const botaoVoltarGaleria = document.getElementById("botao-voltar-galeria");
-const telaMercado = document.getElementById("tela-mercado");
-const botaoVoltarMercado = document.getElementById("botao-voltar-mercado");
-const telaCanvas = document.getElementById("tela-canvas");
-const botaoVoltarCanvas = document.getElementById("botao-voltar-canvas");
-const botaoAbrirPublicacaoCanvas = document.getElementById("botao-publicar-canvas");
-const publicacaoCanvas = document.getElementById("publicacao-canvas");
-const dialogoPrimeiraTela = document.getElementById("dialogo-primeira-tela");
-const personagemDialogoTela = document.getElementById("personagem-dialogo-tela");
-const textoDialogoTela = document.getElementById("texto-dialogo-tela");
-const botaoAvancarDialogoTela = document.getElementById("botao-avancar-dialogo-tela");
-const botaoVoltarPublicacaoCanvas = document.getElementById("botao-voltar-publicacao-canvas");
-const miniaturaPublicacaoCanvas = document.getElementById("miniatura-publicacao-canvas");
-const contextoMiniaturaPublicacaoCanvas = miniaturaPublicacaoCanvas.getContext("2d");
-const contagemPixelsPublicacao = document.getElementById("contagem-pixels-publicacao");
-const campoTituloArtePublicacao = document.getElementById("titulo-arte-publicacao");
-const campoDescricaoArtePublicacao = document.getElementById("descricao-arte-publicacao");
-const campoCreditoArtePublicacao = document.getElementById("credito-arte-publicacao");
-const botaoConfirmarPublicacaoCanvas = document.getElementById("botao-confirmar-publicacao-canvas");
-const botaoBaixarPublicacaoCanvas = document.getElementById("botao-baixar-publicacao-canvas");
-const estadoPublicacaoCanvas = document.getElementById("estado-publicacao-canvas");
-const botaoAvancarDialogoPublicacaoCanvas = document.getElementById("botao-avancar-dialogo-publicacao-canvas");
-const saldoMoedasMercado = document.getElementById("saldo-moedas-mercado");
-const saldoMoedasCanvas = document.getElementById("saldo-moedas-canvas");
-const saldoMoedasTela = document.getElementById("saldo-moedas-tela");
-const saldoMoedasFabrica = document.getElementById("saldo-moedas-fabrica");
-const gradeCanvasPixelArt = document.getElementById("canvas-pixelart");
-const botaoCorCanvasPreto = document.getElementById("cor-canvas-preto");
-const botaoCorCanvasBranco = document.getElementById("cor-canvas-branco");
-const botaoLimparCanvas = document.getElementById("botao-limpar-canvas");
-const botaoDesfazerCanvas = document.getElementById("botao-desfazer-canvas");
-const confirmacaoLimpezaCanvas = document.getElementById("confirmacao-limpeza-canvas");
-const botaoCancelarLimpezaCanvas = document.getElementById("botao-cancelar-limpeza-canvas");
-const botaoConfirmarLimpezaCanvas = document.getElementById("botao-confirmar-limpeza-canvas");
-function atualizarSaldoMoedasExibido() {
-    const saldo = moedasMercado.toLocaleString(localidadeJogo);
-    saldoMoedasMercado.textContent = saldo;
-    saldoMoedasCanvas.textContent = saldo;
-    saldoMoedasTela.textContent = saldo;
-    saldoMoedasFabrica.textContent = saldo;
-    atualizarDisponibilidadeDesfazerCanvas();
-    atualizarDisponibilidadePublicacaoCanvas();
-}
-const botaoVender = document.getElementById("botao-vender");
-const botaoComprar = document.getElementById("botao-comprar");
-const listaObrasRepetidas = document.getElementById("lista-obras-repetidas");
-const listaOfertasCompraMercado = document.getElementById("lista-ofertas-compra-mercado");
-const faixaItensCompradosMercado = document.getElementById("itens-comprados-mercado");
-const tooltipItemComprado = document.getElementById("tooltip-item-comprado");
-const nomeTooltipItemComprado = tooltipItemComprado.querySelector(".tooltip-nome");
-const descricaoTooltipItemComprado = tooltipItemComprado.querySelector(".tooltip-descricao");
-const mensagemComprarMercado = document.getElementById("mensagem-comprar-mercado");
-const dialogoPrimeiroMercado = document.getElementById("dialogo-primeiro-mercado");
-const textoDialogoMercado = document.getElementById("texto-dialogo-mercado");
-const personagemDialogoMercado = document.getElementById("personagem-dialogo-mercado");
-const botaoAvancarDialogoMercado = document.getElementById("botao-avancar-dialogo-mercado");
-const dialogoPrimeiraGaleria = document.getElementById("dialogo-primeira-galeria");
-const textoIntroGaleria = document.getElementById("texto-intro-galeria");
-const personagemFalandoGaleria = document.getElementById("personagem-falando-galeria");
-const botaoAvancarIntroGaleria = document.getElementById("botao-avancar-intro-galeria");
-const gradeGaleria = document.getElementById("grade-galeria");
-const cabecalhoGaleria = document.getElementById("cabecalho-galeria");
-const contagemGaleria = document.getElementById("contagem-galeria");
-const abasGaleria = document.getElementById("abas-galeria");
-const abaGaleriaJogo = document.getElementById("aba-galeria-jogo");
-const abaGaleriaPessoal = document.getElementById("aba-galeria-pessoal");
-const apresentacaoObraGaleria = document.getElementById("apresentacao-obra-galeria");
-const imagemApresentacaoGaleria = document.getElementById("imagem-apresentacao-galeria");
-const detalhesApresentacaoGaleria = document.getElementById("detalhes-apresentacao-galeria");
-const acoesApresentacaoGaleria = document.getElementById("acoes-apresentacao-galeria");
-const tituloApresentacaoGaleria = document.getElementById("titulo-apresentacao-galeria");
-const corpoApresentacaoGaleria = document.getElementById("corpo-apresentacao-galeria");
-const creditoApresentacaoGaleria = document.getElementById("credito-apresentacao-galeria");
-const botaoContinuarApresentacaoGaleria = document.getElementById("botao-continuar-apresentacao-galeria");
-const botaoRecompensaApresentacaoGaleria = document.getElementById("botao-recompensa-apresentacao-galeria");
-const botaoEditarObraGaleria = document.getElementById("botao-editar-obra-galeria");
-const editorObraGaleria = document.getElementById("editor-obra-galeria");
-const campoTituloEdicaoObra = document.getElementById("campo-titulo-edicao-obra");
-const campoDescricaoEdicaoObra = document.getElementById("campo-descricao-edicao-obra");
-const campoAutorEdicaoObra = document.getElementById("campo-autor-edicao-obra");
-const confirmacaoExclusaoObra = document.getElementById("confirmacao-exclusao-obra");
-let estadoVisibilidadeJogoGaleria = null;
-let obraApresentacaoGaleriaAtiva = false;
-let mercadoJaAberto = false;
-let canvasDesbloqueado = false;
-let fabricaJaPressionada = false;
-let canvasJaPressionado = false;
-let canvasPrimeiraVisitaConcluida = false;
-let publicarPrimeiraVisitaConcluida = false;
-let contextoDialogoCanvas = "tela";
-let indiceDialogoTela = 0;
-let dialogoTelaCompleto = false;
-let dialogoTelaPressionado = false;
-let cliqueDialogoTelaIniciadoCompleto = false;
-let temporizadorDialogoTela = null;
-let pixelArtTela = Array(400).fill(0);
-let tamanhoTela = 20;
-let desenhosPorTamanhoTela = {};
-const historicoDesenhoTela = [];
-const LIMITE_HISTORICO_DESENHO_TELA = 50;
-let pixelsValidosPublicacaoCanvas = 0;
-let rascunhoPublicacaoCanvas = { titulo: "", descricao: "", credito: "" };
-let publicacaoCanvasJaPublicada = false;
-let dialogoPublicacaoCanvasPendente = false;
-let corSelecionadaPixelArt = 1;
-let desenhandoPixelArt = false;
-let moedasGastasNaAcaoPixelArt = 0;
-let pixelArtAlteradoDuranteTraco = false;
-let desenhoAntesDoTracoPixelArt = null;
-let idPonteiroTracoPixelArt = null;
-let ultimoPixelTracoPixelArt = null;
-let recompensaNormalDisponivel = false;
-let primeiraAberturaMercadoAguardandoRetorno = false;
-let dialogoGaleriaAposMercadoPendente = false;
-let galeriaPulsoForcado = false;
-let brilhoObrasGaleriaAtivo = false;
-const obrasGaleriaSemBrilho = new Set();
-const obrasGaleriaJaClicadas = new Set();
-const obrasGaleriaRecompensadas = new Set();
-let obraApresentacaoGaleriaAtual = null;
-let telaMercadoAtual = "vender";
-let abaGaleriaAtual = "jogo";
-let abaComprarVisitada = false;
-let arvoreMercadoVisitada = false;
-let dialogoArvoreConcluido = false;
-let tipoDialogoMercado = "mercado";
-let indiceDialogoMercado = 0;
-let dialogoMercadoCompleto = false;
-let dialogoMercadoPressionado = false;
-let temporizadorDialogoMercado = null;
-let cliqueDialogoMercadoIniciadoCompleto = false;
-
-function identificadorObra(imagem) {
-    let hash = 2166136261;
-    for (let indice = 0; indice < imagem.length; indice++) {
-        hash ^= imagem.charCodeAt(indice);
-        hash = Math.imul(hash, 16777619);
-    }
-    return imagem.length + "-" + (hash >>> 0).toString(16);
-}
-
-function assinaturaConfiguracao(valor) {
-    return identificadorObra(JSON.stringify(valor));
-}
-
-function idDaObra(obra) {
-    return obra?.id ? String(obra.id) : identificadorObra(obra?.imagem || "");
-}
-
-function idDaImagemAtual() {
-    const obra = configuracao.imagensColecao?.find(item => item?.imagem === imagemAtualDataURL);
-    return conteudoImagemAtual?.id ? idDaObra(conteudoImagemAtual) : obra ? idDaObra(obra) : identificadorObra(imagemAtualDataURL || "");
-}
-
-function idDaImagem(imagem) {
-    if (imagem === imagemAtualDataURL) return idDaImagemAtual();
-    const obra = configuracao.imagensColecao?.find(item => item?.imagem === imagem);
-    return obra ? idDaObra(obra) : identificadorObra(imagem || "");
-}
-
-function imagemJaId(valor) {
-    if (configuracao.imagensColecao?.some(obra => idDaObra(obra) === valor)) return valor;
-    return typeof valor === "string" && valor.startsWith("data:") ? idDaImagem(valor) : valor;
-}
-
-function imagemEspecialDaTela() {
-    return (Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao : [])
-        .find(obra => obra?.revelacaoFixaVigesima === true && obra.imagem)?.imagem || null;
-}
-
-function obraEspecialDaTelaJaFoiRevelada() {
-    const obra = configuracao.imagensColecao?.find(item => item?.revelacaoFixaVigesima && item.imagem);
-    return Boolean(obra && (obrasDescobertas.has(idDaObra(obra)) || imagensJaApresentadas.has(idDaObra(obra))));
-}
-
-const CHAVE_PROGRESSO_JOGO = "etCeteraProgressoJogo";
-const CHAVE_CONFIGURACAO_EDITOR_LOCAL = "et_cetera_config_editor_local";
-const CHAVE_OBRAS_PUBLICADAS = "etCeteraObrasPublicadas";
-// Preserva o progresso e as configurações salvos antes da mudança de nome.
-for (const [antiga, nova] of [
-    ["pixelmaniaProgressoJogo", CHAVE_PROGRESSO_JOGO],
-    ["pixelmania_config_editor_local", CHAVE_CONFIGURACAO_EDITOR_LOCAL],
-    ["pixelmania_config_editor_local_base", CHAVE_CONFIGURACAO_EDITOR_LOCAL + "_base"],
-    ["pixelmaniaObrasPublicadas", CHAVE_OBRAS_PUBLICADAS]
-]) {
-    try {
-        if (localStorage.getItem(nova) === null && localStorage.getItem(antiga) !== null)
-            localStorage.setItem(nova, localStorage.getItem(antiga));
-    } catch {}
-}
-
-function formatarCreditoObraPublicada(autor) {
-    const valor = String(autor || "").trim();
-    if (!valor) return "";
-    return valor.startsWith("-") ? `- ${valor.slice(1).trim()}` : `- ${valor}`;
-}
-
-function carregarObrasPublicadas() {
-    try {
-        const dados = JSON.parse(localStorage.getItem(CHAVE_OBRAS_PUBLICADAS) || "[]");
-        obrasPublicadasPessoais = Array.isArray(dados) ? dados.filter(obra =>
-            obra && typeof obra.imagem === "string" && obra.imagem.startsWith("data:image/")
-        ).map(obra => ({
-            id: String(obra.id || ""),
-            imagem: obra.imagem,
-            titulo: String(obra.titulo || ""),
-            corpo: String(obra.corpo || ""),
-            credito: formatarCreditoObraPublicada(obra.credito),
-            tamanho: Number(obra.tamanho) === 25 ? 25 : 20,
-            pixelsValidos: Math.max(0, Math.min(Number(obra.tamanho) === 25 ? 625 : 400, Math.floor(Number(obra.pixelsValidos) || 0))),
-            publicadaPeloJogador: true
-        })) : [];
-    } catch {
-        obrasPublicadasPessoais = [];
-    }
-}
-
-function salvarObrasPublicadas() {
-    try {
-        localStorage.setItem(CHAVE_OBRAS_PUBLICADAS, JSON.stringify(obrasPublicadasPessoais));
-        return true;
-    } catch (erro) {
-        console.warn("Não foi possível salvar as obras pessoais neste navegador.", erro);
-        return false;
-    }
-}
-
-function incluirObrasPublicadasNoSorteio() {
-    const obrasDoJogo = (Array.isArray(configuracao.imagensColecao) ? configuracao.imagensColecao : [])
-        .filter(obra => obra && obra.imagem && !obra.publicadaPeloJogador);
-    configuracao.imagensColecao = [...obrasDoJogo, ...obrasPublicadasPessoais];
-}
-
-function persistenciaHabilitada() {
-    return !new URLSearchParams(location.search).has("teste");
-}
-
-function atualizarPulsacaoBotoesNavegacao() {
-    botaoFabrica.classList.toggle("pulsando", botaoFabrica.style.display === "block" && !fabricaJaPressionada);
-    if (botaoGaleria.style.display === "block") {
-        botaoGaleria.classList.toggle("pulsando", !galeriaJaPressionada || galeriaPulsoForcado);
-    } else {
-        botaoGaleria.classList.remove("pulsando");
-    }
-    if (botaoMercado.style.display === "block") {
-        botaoMercado.classList.toggle("pulsando", !mercadoJaPressionado || (mercadoEmArvoreDesbloqueado() && !arvoreMercadoVisitada));
-    } else {
-        botaoMercado.classList.remove("pulsando");
-    }
-    if (botaoCanvas.style.display === "block") {
-        botaoCanvas.classList.toggle("pulsando", !canvasJaPressionado);
-    } else {
-        botaoCanvas.classList.remove("pulsando");
-    }
-    atualizarPulsoComprarArvore();
-}
-function atualizarPulsoComprarArvore() {
-    botaoComprar.classList.toggle("pulsando", mercadoEmArvoreDesbloqueado() && !arvoreMercadoVisitada);
-}
-
-function atualizarPixelVisualCanvas(indice) {
-    const pixel = gradeCanvasPixelArt.children[indice];
-    if (!pixel) return;
-    const branco = pixelArtTela[indice] === 1;
-    pixel.classList.toggle("pixel-branco", branco);
-    pixel.classList.toggle("pixel-preto", !branco);
-    pixel.setAttribute("aria-pressed", String(branco));
-}
-
-function renderizarPixelArtCanvas() {
-    for (let indice = 0; indice < pixelArtTela.length; indice++) atualizarPixelVisualCanvas(indice);
-    renderizarMiniaturaPublicacaoCanvas();
-}
-
-function renderizarMiniaturaPublicacaoCanvas() {
-    if (!contextoMiniaturaPublicacaoCanvas) return;
-    miniaturaPublicacaoCanvas.width = tamanhoTela;
-    miniaturaPublicacaoCanvas.height = tamanhoTela;
-    contextoMiniaturaPublicacaoCanvas.fillStyle = "#000";
-    contextoMiniaturaPublicacaoCanvas.fillRect(0, 0, tamanhoTela, tamanhoTela);
-    let pixelsValidos = 0;
-    pixelArtTela.forEach((pixel, indice) => {
-        if (pixel !== 1) return;
-        pixelsValidos++;
-        contextoMiniaturaPublicacaoCanvas.fillStyle = "#fff";
-        contextoMiniaturaPublicacaoCanvas.fillRect(indice % tamanhoTela, Math.floor(indice / tamanhoTela), 1, 1);
-    });
-    pixelsValidosPublicacaoCanvas = pixelsValidos;
-    contagemPixelsPublicacao.textContent = `${textoUI("usedPixels")}: ${pixelsValidos}`;
-    atualizarDisponibilidadePublicacaoCanvas();
-}
-
-function custoPublicacaoCanvas(pixelsValidos = pixelsValidosPublicacaoCanvas) {
-    return Math.round((tamanhoTela / 20) * pixelsValidos + 100);
-}
-
-function filtrarCaracteresFonteJogo(texto) {
-    return Array.from(String(texto ?? "").normalize("NFC"))
-        .filter(caractere => /[\p{Script=Latin}\p{Mark}]/u.test(caractere) || /^[\x20-\x7E\t\n\r]$/.test(caractere))
-        .join("");
-}
-
-function limitarCampoFonteJogo(campo) {
-    const valorOriginal = campo.value;
-    const inicio = campo.selectionStart ?? valorOriginal.length;
-    const fim = campo.selectionEnd ?? inicio;
-    const valor = filtrarCaracteresFonteJogo(valorOriginal).slice(0, campo.maxLength > 0 ? campo.maxLength : undefined);
+function dadosFamili…25525 tokens truncated…lor = filtrarCaracteresFonteJogo(valorOriginal).slice(0, campo.maxLength > 0 ? campo.maxLength : undefined);
     if (valor === valorOriginal) return;
     campo.value = valor;
     const posicaoInicio = filtrarCaracteresFonteJogo(valorOriginal.slice(0, inicio)).length;
@@ -4439,19 +3136,32 @@ async function carregarConfiguracao() {
 
 function atualizarSeletorTamanhoTela() {
     const seletor = document.getElementById("tamanho-tela");
+    const opcoes = document.getElementById("opcoes-tamanho-tela");
     const disponiveis = obras25Desbloqueadas() ? [20, 25] : [20];
     document.getElementById("seletor-tamanho-tela").hidden = disponiveis.length < 2;
-    seletor.replaceChildren(...disponiveis.map(tamanho => {
-        const opcao = document.createElement("option");
-        opcao.value = tamanho;
+    opcoes.replaceChildren(...disponiveis.map(tamanho => {
+        const opcao = document.createElement("button");
+        opcao.type = "button";
+        opcao.setAttribute("role", "option");
+        opcao.dataset.tamanho = String(tamanho);
         opcao.textContent = `${tamanho}×${tamanho}`;
+        opcao.setAttribute("aria-selected", String(tamanho === tamanhoTela));
+        opcao.addEventListener("click", () => selecionarTamanhoTela(tamanho));
         return opcao;
     }));
-    seletor.value = String(tamanhoTela);
+    document.getElementById("valor-tamanho-tela").textContent = `${tamanhoTela}×${tamanhoTela}`;
+    seletor.setAttribute("aria-expanded", String(!opcoes.hidden));
 }
 
-document.getElementById("tamanho-tela").addEventListener("change", evento => {
-    const novo = Number(evento.target.value);
+function fecharOpcoesTamanhoTela(devolverFoco = false) {
+    const botao = document.getElementById("tamanho-tela");
+    document.getElementById("opcoes-tamanho-tela").hidden = true;
+    botao.setAttribute("aria-expanded", "false");
+    if (devolverFoco) botao.focus();
+}
+
+function selecionarTamanhoTela(novo) {
+    fecharOpcoesTamanhoTela();
     if (novo === tamanhoTela || ![20, 25].includes(novo) || (novo === 25 && !obras25Desbloqueadas())) return;
     if (desenhandoPixelArt) finalizarTracoPixelArt();
     desenhosPorTamanhoTela[tamanhoTela] = pixelArtTela.slice();
@@ -4459,9 +3169,46 @@ document.getElementById("tamanho-tela").addEventListener("change", evento => {
     pixelArtTela = desenhosPorTamanhoTela[novo]?.slice() || Array(novo * novo).fill(0);
     historicoDesenhoTela.length = 0;
     publicacaoCanvasJaPublicada = false;
+    atualizarSeletorTamanhoTela();
     inicializarPixelArtCanvas();
     atualizarDisponibilidadeDesfazerCanvas();
     salvarProgressoJogo();
+}
+
+document.getElementById("tamanho-tela").addEventListener("click", () => {
+    const opcoes = document.getElementById("opcoes-tamanho-tela");
+    opcoes.hidden = !opcoes.hidden;
+    document.getElementById("tamanho-tela").setAttribute("aria-expanded", String(!opcoes.hidden));
+    if (!opcoes.hidden) opcoes.querySelector('[aria-selected="true"]')?.focus();
+});
+document.getElementById("tamanho-tela").addEventListener("keydown", evento => {
+    if (evento.key === "Escape") fecharOpcoesTamanhoTela(true);
+    if (evento.key === "ArrowDown" || evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        const opcoes = document.getElementById("opcoes-tamanho-tela");
+        opcoes.hidden = false;
+        document.getElementById("tamanho-tela").setAttribute("aria-expanded", "true");
+        opcoes.querySelector('[aria-selected="true"]')?.focus();
+    }
+});
+document.getElementById("opcoes-tamanho-tela").addEventListener("keydown", evento => {
+    const itens = [...evento.currentTarget.querySelectorAll("button[role=option]")];
+    const indice = itens.indexOf(document.activeElement);
+    if (evento.key === "Escape") { evento.preventDefault(); fecharOpcoesTamanhoTela(true); }
+    else if (evento.key === "ArrowDown" || evento.key === "ArrowUp") {
+        evento.preventDefault();
+        const deslocamento = evento.key === "ArrowDown" ? 1 : -1;
+        itens[(indice + deslocamento + itens.length) % itens.length]?.focus();
+    } else if (evento.key === "Home" || evento.key === "End") {
+        evento.preventDefault();
+        (evento.key === "Home" ? itens[0] : itens.at(-1))?.focus();
+    } else if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        document.activeElement.click();
+    }
+});
+document.addEventListener("pointerdown", evento => {
+    if (!document.getElementById("controle-tamanho-tela").contains(evento.target)) fecharOpcoesTamanhoTela();
 });
 function aplicarConfiguracao() {
     document.documentElement.style.setProperty(
@@ -6483,9 +5230,9 @@ function rolarPelaBordaArvore() {
     }
     const r = listaOfertasCompraMercado.getBoundingClientRect();
     const velocidade = (v, inicio, fim) => {
-        const margem = Math.min(40, (fim-inicio)/6);
+        const margem = Math.min(80, (fim-inicio)/4);
         if (v < inicio || v > fim) return 0;
-        const velocidadeMaxima = 8;
+        const velocidadeMaxima = 4;
         if (v < inicio+margem) return -velocidadeMaxima * Math.pow(1-(v-inicio)/margem, 2);
         if (v > fim-margem) return velocidadeMaxima * Math.pow(1-(fim-v)/margem, 2);
         return 0;
@@ -6514,6 +5261,49 @@ listaOfertasCompraMercado.addEventListener("wheel", evento => {
     listaOfertasCompraMercado.scrollLeft += novo.left + x*zoomArvoreMercado - evento.clientX;
     listaOfertasCompraMercado.scrollTop += novo.top + y*zoomArvoreMercado - evento.clientY;
 }, {passive:false});
+let gestoZoomArvoreToque = null;
+function distanciaEntreToquesArvore(toques) {
+    const dx = toques[0].clientX - toques[1].clientX;
+    const dy = toques[0].clientY - toques[1].clientY;
+    return Math.hypot(dx, dy);
+}
+function iniciarZoomArvoreToque(evento) {
+    if (!listaOfertasCompraMercado.classList.contains("com-arvore") || evento.touches.length < 2) return;
+    const estrutura = listaOfertasCompraMercado.querySelector(".estrutura-arvore-mercado");
+    const arvore = estrutura?.querySelector(".arvore-mercado");
+    if (!estrutura || !arvore) return;
+    evento.preventDefault();
+    const centroX = (evento.touches[0].clientX + evento.touches[1].clientX) / 2;
+    const centroY = (evento.touches[0].clientY + evento.touches[1].clientY) / 2;
+    const limites = estrutura.getBoundingClientRect();
+    gestoZoomArvoreToque = {
+        distancia: Math.max(1, distanciaEntreToquesArvore(evento.touches)),
+        zoom: zoomArvoreMercado,
+        centroX,
+        centroY,
+        ancoraX: (centroX - limites.left) / zoomArvoreMercado,
+        ancoraY: (centroY - limites.top) / zoomArvoreMercado
+    };
+}
+listaOfertasCompraMercado.addEventListener("touchstart", iniciarZoomArvoreToque, {passive:false});
+listaOfertasCompraMercado.addEventListener("touchmove", evento => {
+    if (!gestoZoomArvoreToque || evento.touches.length < 2 || !listaOfertasCompraMercado.classList.contains("com-arvore")) return;
+    const estrutura = listaOfertasCompraMercado.querySelector(".estrutura-arvore-mercado");
+    const arvore = estrutura?.querySelector(".arvore-mercado");
+    if (!estrutura || !arvore) return;
+    evento.preventDefault();
+    const centroX = (evento.touches[0].clientX + evento.touches[1].clientX) / 2;
+    const centroY = (evento.touches[0].clientY + evento.touches[1].clientY) / 2;
+    const distancia = Math.max(1, distanciaEntreToquesArvore(evento.touches));
+    aplicarZoomArvoreMercado(estrutura, arvore, gestoZoomArvoreToque.zoom * distancia / gestoZoomArvoreToque.distancia);
+    const novo = estrutura.getBoundingClientRect();
+    listaOfertasCompraMercado.scrollLeft += novo.left + gestoZoomArvoreToque.ancoraX * zoomArvoreMercado - centroX;
+    listaOfertasCompraMercado.scrollTop += novo.top + gestoZoomArvoreToque.ancoraY * zoomArvoreMercado - centroY;
+}, {passive:false});
+listaOfertasCompraMercado.addEventListener("touchend", evento => {
+    if (evento.touches.length < 2) gestoZoomArvoreToque = null;
+}, {passive:true});
+listaOfertasCompraMercado.addEventListener("touchcancel", () => { gestoZoomArvoreToque = null; }, {passive:true});
 function renderizarArvoreMercado(itens, cartoes, rolagemAnterior = null) {
     const itensVisiveis = itens.filter(item => itensCompradosMercado.has(item.id) || itemMercadoDesbloqueado(item));
     const porId = new Map(itensVisiveis.map(item => [item.id, item]));
