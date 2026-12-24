@@ -425,6 +425,15 @@
       "pixelsValidos": 86,
       "tamanho": 25,
       "peso": 22
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAANBJREFUSIntVDsOQzEIM1Hvf2U6tCiEf9Slw/MUBRMDAYAH/wZSZ27sFpafcsXAAMC8/YjIctzjwlfcUIwigUIo5Sq+E1niREQ2IvvYRCDEsoSKbMsp3KK0AIBXVfPmbiQgIiMMmyLEmooEGAlEIkdZqv+5gcsk6J6flbTIbRZpM1jIxx8z0H2szNVAkPDNxA2ZOrPYk8x44L8nPos4y8g+KkHIvRYiBAvvyHfvo3bHZTa36puhqzhOKGse/vCYdb0vOKEtktJOWR9XnIn/gxxvz6CH/Rzq6rMAAAAASUVORK5CYII=",
+      "titulo": "Etc.",
+      "corpo": "Ai que não sei o que, não sei o que lá etc. e coisa e tal. ",
+      "credito": "- Grydüz",
+      "pixelsValidos": 124,
+      "tamanho": 25,
+      "peso": 37
     }
   ],
   "dialogosSegundaImagem": [
@@ -1012,7 +1021,10 @@
     "Click interval": "Click interval",
     "Intervalo por clique": "Click interval",
     "É paus, é pedra, é o fim do caminho.": "Not the kind you dance in.",
-    "Paus": "Clubs"
+    "Paus": "Clubs",
+    "R para girar a esteira": "R to rotate the conveyor",
+    "Ai que não sei o que, não sei o que lá etc. e coisa e tal.": "Blah, blah, blah, yadda yadda, etc. and whatnot.",
+    "Etc.": "Etc."
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {
