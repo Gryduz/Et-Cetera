@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editor — Pixelmania</title>
+<title>Editor — Et Cetera</title>
 <style>
+.canvas-layout{height: min(65vh,620px);overflow:auto;border:var(--border);background:#000;position:relative;touch-action:none}
+.layout-board{position:relative;transform-origin:0 0;background-image:radial-gradient(#555 1px,transparent 1px);background-size:32px 32px}
+.layout-board svg{position:absolute;inset:0;pointer-events:none}
+.layout-node{position:absolute;width:48px;height:48px;padding:4px;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none}
+.layout-node img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.layout-node:focus,.layout-node:hover{z-index:2}
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 :root{color-scheme:dark;--white:#fff;--black:#000;--border:2px solid #fff}
 *{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:11px/1.7 'Press Start 2P',monospace}button,input,textarea,select{font:inherit;color:#fff;background:#000;border:var(--border);border-radius:0}button{padding:12px;cursor:pointer}button:hover,.primary{background:#fff;color:#000}input,textarea,select{padding:10px;width:100%}input[type=checkbox]{width:18px;height:18px;accent-color:#fff}input[type=file]{font:10px system-ui,sans-serif}input[type=range]{padding:0;accent-color:#fff}label{display:grid;gap:8px;margin:12px 0}small,.muted{font:12px/1.6 system-ui,sans-serif}.wrap{max-width:1120px;margin:auto;padding:20px}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.head h1{font-size:20px}.shortcuts,.tabs,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.shortcut-panel{border:var(--border);padding:14px 16px;margin:16px 0 22px}.shortcut-panel h2{font-size:13px;margin:0 0 8px}.shortcut-panel p{margin:0 0 12px}.shortcut-panel .shortcuts{margin:0}.tabs{border-bottom:var(--border);padding-bottom:12px;margin-bottom:18px}.tabs button[aria-selected=true]{background:#fff;color:#000}.panel{border:var(--border);padding:16px;min-height:220px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{border:var(--border);padding:12px;margin:10px 0}.card summary{cursor:pointer}.inline{display:flex;align-items:center;gap:8px}.inline>*{width:auto}.dialogue-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,300px);gap:14px;align-items:center;border:var(--border);padding:12px;margin:12px 0}.preview{width:100%;height:120px;object-fit:contain;image-rendering:pixelated;border:1px solid #fff}.thumb{width:80px;height:80px;object-fit:contain;image-rendering:pixelated}.prob-table{width:100%;border-collapse:collapse;font:11px/1.5 system-ui,sans-serif}.prob-table th,.prob-table td{border:1px solid white;padding:7px;text-align:center}.prob-table input[type=number]{min-width:64px}.status{min-height:28px;margin:12px 0;font:12px/1.5 system-ui,sans-serif}.empty{padding:20px;border:1px dashed #fff;text-align:center}.danger{border-style:dashed}.section-title{margin-top:0}.compact{max-width:180px}.collection-head{display:flex;gap:12px;align-items:center}.collection-head>*{width:auto}@media(max-width:650px){.wrap{padding:12px}.head h1{font-size:15px}.dialogue-row{grid-template-columns:1fr}.prob-table{font-size:10px}.prob-table th,.prob-table td{padding:4px}}
@@ -20,7 +26,7 @@
     <h2 id="titulo-atalhos">ATALHOS DE TESTE</h2>
     <p class="muted">Abrem o jogo em outra guia. As altera&ccedil;&otilde;es salvas aqui tamb&eacute;m ficam dispon&iacute;veis nos atalhos deste navegador.</p>
     <label class="compact">IDIOMA DOS ATALHOS<select id="test-language" aria-label="Idioma dos atalhos"><option value="system">IDIOMA DO SISTEMA</option><option value="pt">PORTUGUÊS</option><option value="en">ENGLISH</option></select></label>
-    <div class="inline shortcut-settings"><label class="compact">PIXELS POR CLIQUE<input id="test-pixels-per-click" type="number" min="1" max="100" step="1" value="1"></label><label class="compact">DINHEIRO INICIAL<input id="test-starting-money" type="number" min="0" step="1" value="0"></label></div>
+    <div class="inline shortcut-settings"><label class="compact">PIXELS POR CLIQUE<input id="test-pixels-per-click" type="number" min="1" max="100" step="1" value="2"></label><label class="compact">DINHEIRO INICIAL<input id="test-starting-money" type="number" min="0" step="1" value="0"></label></div>
     <div class="shortcuts" aria-label="Atalhos de teste">
       <button data-test="inicio">IN&Iacute;CIO</button><button data-test="galeria-desbloqueada">GALERIA DESBLOQUEADA</button><button data-test="mercado-desbloqueado">MERCADO DESBLOQUEADO</button><button data-test="tela-desbloqueada">TELA DESBLOQUEADA</button><button data-test="completo">COMPLETO</button>
     </div>
@@ -29,11 +35,16 @@
   <section class="panel" id="content"></section>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 </main>
+<script src="./layout-mercado.js"></script>
+<script src="./textos-traducao-jogo.js"></script>
 <script>
-const LOCAL_KEY='pixelmania_config_editor_local';
-const SHORTCUT_SETTINGS_KEY='pixelmania_shortcut_settings';
+const LOCAL_KEY='et_cetera_config_editor_local';
+const SHORTCUT_SETTINGS_KEY='et_cetera_shortcut_settings';
+for(const [antiga,nova] of [['pixelmania_config_editor_local',LOCAL_KEY],['pixelmania_config_editor_local_base',LOCAL_KEY+'_base'],['pixelmania_shortcut_settings',SHORTCUT_SETTINGS_KEY]]){
+ try{if(localStorage.getItem(nova)===null&&localStorage.getItem(antiga)!==null)localStorage.setItem(nova,localStorage.getItem(antiga))}catch{}
+}
 const groups=[
- {id:'dialogs',label:'DIÁLOGOS'}, {id:'market',label:'MERCADO'}, {id:'collection',label:'COLEÇÃO'}, {id:'reveal',label:'REVELAÇÃO'}, {id:'translations',label:'TRADUÇÃO'}
+ {id:'dialogs',label:'DIÁLOGOS'}, {id:'market',label:'MERCADO'}, {id:'factory',label:'FÁBRICA'}, {id:'tree',label:'ÁRVORE DE HABILIDADES'}, {id:'collection',label:'COLEÇÃO 20×20'}, {id:'collection25',label:'COLEÇÃO 25×25'}, {id:'reveal',label:'REVELAÇÃO'}, {id:'translations',label:'TRADUÇÃO'}
 ];
 const translationDefaults={
  'GALERIA':'GALLERY','MERCADO':'MARKET','TELA':'CANVAS','PRETO':'BLACK','BRANCO':'WHITE','VOLTAR':'BACK','VENDER':'SELL','COMPRAR':'BUY',
@@ -73,20 +84,23 @@ const translationDefaults={
  'Revela 1 pixel extra a cada clique.':'Reveals 1 extra pixel per click.',
  'Segurar o quadrado gera 1 clique por segundo.':'Holding the square generates 1 click per second.',
  'Revela +1 pixel automaticamente a cada 5 segundos.':'Automatically reveals +1 pixel every 5 seconds.',
- 'Aumenta os pixels revelados por cada Engrenagem.':'Increases the pixels revealed by each Gear.',
  'Aumenta o valor das obras em 5% por unidade comprada.':'Increases artwork value by 5% per unit purchased.',
  'Pixels por Engrenagem':'Pixels per Gear',
  'O primeiro item chama Clique poderoso':'The first item is called Powerful Click','<3':'<3',
  'Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.':'Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin.',
  'Aqui você pode publicar a obra que criou na Tela.':'Here you can publish the artwork you created on the Canvas.'
 };
-const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Segurar o quadrado gera 1 clique por segundo.','Revela +1 pixel automaticamente a cada 5 segundos.','Aumenta os pixels revelados por cada Engrenagem.','Aumenta o valor das obras em 5% por unidade comprada.']);
+const itemDescriptionTranslationDefaults=new Set(['Revela 1 pixel extra a cada clique.','Segurar o quadrado gera 1 clique por segundo.','Revela +1 pixel automaticamente a cada 5 segundos.','Aumenta o valor das obras em 5% por unidade comprada.']);
+for(const [original,entrada] of Object.entries(CATALOGO_TRADUCAO_JOGO)){
+ if(!Object.prototype.hasOwnProperty.call(translationDefaults,original))translationDefaults[original]=entrada.traducao;
+}
 const dialogueDefs=[
  {title:'Segunda imagem',text:'dialogosSegundaImagem',gifs:'gifsDialogosSegundaImagem'},
  {title:'Primeira visita à galeria',text:'dialogosGaleriaPrimeiraVisita',gifs:'gifsDialogosGaleriaPrimeiraVisita'},
  {title:'Galeria após a primeira visita ao mercado',text:'dialogosGaleriaAposMercado',gifs:'gifsDialogosGaleriaAposMercado'},
  {title:'Primeira visita ao mercado',text:'dialogosMercadoPrimeiraVisita',gifs:'gifsDialogosMercadoPrimeiraVisita'},
  {title:'Primeira visita à aba Comprar',text:'dialogosComprarPrimeiraVisita',gifs:'gifsDialogosComprarPrimeiraVisita'},
+ {title:'Primeira visita à árvore de habilidades',text:'dialogosArvorePrimeiraVisita',gifs:'gifsDialogosArvorePrimeiraVisita',defaultMessages:['Agora os itens do mercado estão organizados em uma árvore de habilidades.']},
  {title:'Primeira visita à Tela',text:'dialogosTelaPrimeiraVisita',gifs:'gifsDialogosTelaPrimeiraVisita',defaultMessages:['Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.']},
  {title:'Primeira visita à aba Publicar',text:'dialogosPublicarPrimeiraVisita',gifs:'gifsDialogosPublicarPrimeiraVisita',defaultMessages:['Aqui você pode publicar a obra que criou na Tela.']}
 ];
@@ -96,7 +110,9 @@ const content=document.querySelector('#content'), status=document.querySelector(
 const $=(tag,attrs={},children=[])=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v)}for(const c of children)e.append(c);return e};
 function say(text){status.textContent=text}
 let draftSaveTimer=null;
-function saveDraft(){clearTimeout(draftSaveTimer);if(!configLoaded)return;try{ensureArrays();localStorage.setItem(LOCAL_KEY,JSON.stringify(config))}catch(e){say('Não foi possível salvar o rascunho local: '+e.message)}}
+let assinaturaArquivoBase='';
+function assinaturaConfiguracao(valor){const texto=JSON.stringify(valor);let hash=2166136261;for(let i=0;i<texto.length;i++){hash^=texto.charCodeAt(i);hash=Math.imul(hash,16777619)}return texto.length+'-'+(hash>>>0).toString(16)}
+function saveDraft(){clearTimeout(draftSaveTimer);if(!configLoaded)return;try{ensureArrays();localStorage.setItem(LOCAL_KEY,JSON.stringify(config));if(assinaturaArquivoBase)localStorage.setItem(LOCAL_KEY+'_base',assinaturaArquivoBase)}catch(e){say('Não foi possível salvar o rascunho local: '+e.message)}}
 function scheduleDraftSave(){clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(()=>{saveDraft();say('Rascunho salvo automaticamente para o Live Server e os atalhos.')},250)}
 content.addEventListener('input',scheduleDraftSave);
 content.addEventListener('change',scheduleDraftSave);
@@ -211,7 +227,7 @@ function renderMarket(){
  content.replaceChildren($('h2',{class:'section-title',text:'Mercado'}),$('p',{class:'muted',text:'Itens com o mesmo efeito compartilham a mesma descrição. Ao editar uma, as descrições dos outros itens desse efeito também mudam.'}));
  const tempoField=numField('Tempo para vender cada obra automaticamente (segundos)',config.tempoVendaAutomaticaSegundos,v=>{config.tempoVendaAutomaticaSegundos=Math.max(1,Math.floor(v)||20);const descricao=descricaoVendaAutomatica();for(const item of config.itensCompraMercado){if(item?.efeito==='vendaAutomatica')item.descricao=descricao}content.querySelectorAll('[data-descricao-venda-automatica]').forEach(input=>input.value=descricao)},1,3600,1);content.append(tempoField);
  const descriptionInputs=new Map();
- const rotulosEfeito={pixelsPorClique:'Pixels por clique',cliquePorSegundoSegurado:'Clique automático ao segurar',pixelAutomatico:'Engrenagem — pixels automáticos',potenciaPixelAutomatico:'Potência da Engrenagem',valorizacaoObras:'Valorização das obras',vendaAutomatica:'Venda automática',nenhum:'Sem efeito especial'};
+ const rotulosEfeito={pixelsPorClique:'Pixels por clique',cliquePorSegundoSegurado:'Clique automático ao segurar',pixelAutomatico:'Engrenagem — pixels automáticos',potenciaPixelAutomatico:'Potência da Engrenagem',valorizacaoObras:'Valorização das obras',vendaAutomatica:'Venda automática',obras25:'Desbloqueia obras 25×25',nenhum:'Sem efeito especial'};
  const gruposItens=new Map();config.itensCompraMercado.forEach((item,i)=>{const efeito=item?.efeito||'pixelsPorClique';if(!gruposItens.has(efeito))gruposItens.set(efeito,[]);gruposItens.get(efeito).push({item:item||{},i})});
  for(const [efeito,grupo] of gruposItens){const grupoDetails=$('details',{class:'card'});grupoDetails.append($('summary',{text:`${rotulosEfeito[efeito]||efeito} (${grupo.length})`}));for(const {item,i} of grupo){const details=$('details',{class:'card'});details.append($('summary',{text:(item.nome||'Novo item')+' — '+(item.preco||0)+' moedas'}));const grid=$('div',{class:'grid'});
   const effectKey=()=>item.efeito||'pixelsPorClique';
@@ -219,8 +235,8 @@ function renderMarket(){
   const descriptionField=textField('Descrição',item.descricao,v=>{if(effectKey()==='cliquePorSegundoSegurado')return;for(const peer of config.itensCompraMercado){if((peer.efeito||'pixelsPorClique')===effectKey())peer.descricao=v}for(const input of descriptionInputs.get(effectKey())||[])input.value=v},true);
   const descriptionInput=descriptionField.querySelector('textarea');if(effectKey()==='vendaAutomatica'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoVendaAutomatica='true'}if(effectKey()==='pixelAutomatico'){descriptionInput.readOnly=true;descriptionInput.dataset.descricaoEngrenagem='true'}if(effectKey()==='cliquePorSegundoSegurado')descriptionInput.readOnly=true;if(!descriptionInputs.has(effectKey()))descriptionInputs.set(effectKey(),[]);descriptionInputs.get(effectKey()).push(descriptionInput);grid.append(descriptionField);
   grid.append(numField('Preço',item.preco,v=>item.preco=v));
-  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['cliquePorSegundoSegurado','Clique automático ao segurar (cada versão reduz 0,1 s)'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['potenciaPixelAutomatico','Aumenta os pixels revelados por Engrenagem'],['valorizacaoObras','Aumenta o valor das obras em 5%'],['vendaAutomatica','Venda automática de obras repetidas'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sel.value==='cliquePorSegundoSegurado')item.descricao=descricaoCliqueSeguradoItem(item.nome);else if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='potenciaPixelAutomatico')item.descricao='Aumenta os pixels revelados por cada Engrenagem.';else if(sel.value==='valorizacaoObras')item.descricao='Aumenta o valor das obras em 5% por unidade comprada.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
-  const unlock=$('div',{class:'grid'});const requisitoAutomatico=requisitoAutomaticoFamiliaItem(item);if(requisitoAutomatico){if(item.desbloqueiaApos===requisitoAutomatico)item.desbloqueiaApos='';if(item.desbloqueiaApos2===requisitoAutomatico)item.desbloqueiaApos2='';unlock.append($('p',{class:'muted',text:`Requisito automático: comprar ${requisitoAutomatico.nome||requisitoAutomatico.id}`}))}const opcoesDesbloqueio=()=>{const options=[];for(const [value,text] of [['','Sem condição']])options.push([value,text]);config.itensCompraMercado.forEach((o,j)=>{if(j!==i&&o?.id&&o.id!==requisitoAutomatico?.id)options.push([o.id,o.nome||o.id])});return options};const requisitoPrincipal=$('label');requisitoPrincipal.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');opcoesDesbloqueio().forEach(([value,text])=>us.append($('option',{value,text})));us.value=item.desbloqueiaApos||'';const requisitoAdicional=$('label');requisitoAdicional.append($('span',{text:'E também comprar (opcional)'}));const us2=$('select');opcoesDesbloqueio().forEach(([value,text])=>us2.append($('option',{value,text})));us2.value=item.desbloqueiaApos2||'';us2.disabled=!us.value;us.addEventListener('change',()=>{item.desbloqueiaApos=us.value;if(us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value;us2.disabled=!us.value});us2.addEventListener('change',()=>{if(us2.value&&us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value});requisitoPrincipal.append(us);requisitoAdicional.append(us2);unlock.append(requisitoPrincipal,requisitoAdicional);grid.append(unlock);
+  const effect=$('label');effect.append($('span',{text:'Efeito'}));const sel=$('select');[['pixelsPorClique','Pixels por clique'],['cliquePorSegundoSegurado','Clique automático ao segurar (cada versão reduz 0,1 s)'],['pixelAutomatico','Revelação automática (+1 pixel a cada 5 segundos)'],['potenciaPixelAutomatico','Aumenta os pixels revelados por Engrenagem'],['valorizacaoObras','Aumenta o valor das obras em 5%'],['vendaAutomatica','Venda automática de obras repetidas'],['obras25','Desbloqueia obras 25×25'],['nenhum','Sem efeito especial']].forEach(([v,l])=>sel.append($('option',{value:v,text:l})));sel.value=effectKey();sel.addEventListener('change',()=>{const descricaoAnterior=item.descricao;item.efeito=sel.value;const sibling=config.itensCompraMercado.find(peer=>peer!==item&&(peer.efeito||'pixelsPorClique')===sel.value);if(sel.value==='cliquePorSegundoSegurado')item.descricao=descricaoCliqueSeguradoItem(item.nome);else if(sibling)item.descricao=sibling.descricao;else if(sel.value==='pixelAutomatico')item.descricao='Revela +1 pixel automaticamente a cada 5 segundos.';else if(sel.value==='valorizacaoObras')item.descricao='Aumenta o valor das obras em 5% por unidade comprada.';else if(sel.value==='obras25')item.descricao='Permite encontrar obras de 25×25 pixels.';else if(sel.value==='vendaAutomatica')item.descricao=descricaoVendaAutomatica();else if(sel.value==='pixelsPorClique')item.descricao='Revela 1 pixel extra a cada clique.';else item.descricao='';if(translationDefaults[item.descricao]&&!config.traducoes[item.descricao])config.traducoes[item.descricao]=translationDefaults[item.descricao];removerTraducaoSeObsoleta(descricaoAnterior);render()});effect.append(sel);grid.append(effect);
+  const unlock=$('div',{class:'grid'});const requisitoAutomatico=requisitoAutomaticoFamiliaItem(item);if(requisitoAutomatico){if(item.desbloqueiaApos===requisitoAutomatico)item.desbloqueiaApos='';if(item.desbloqueiaApos2===requisitoAutomatico)item.desbloqueiaApos2='';unlock.append($('p',{class:'muted',text:`Requisito automático: comprar ${requisitoAutomatico.nome||requisitoAutomatico.id}`}))}const opcoesDesbloqueio=()=>{const options=[];for(const [value,text] of [['','Sem condição']])options.push([value,text]);const candidatos=config.itensCompraMercado.filter((o,j)=>j!==i&&o?.id).sort((a,b)=>familiaIconeItem(a.nome).localeCompare(familiaIconeItem(b.nome),'pt-BR',{sensitivity:'base'})||nivelRomanoItem(a.nome)-nivelRomanoItem(b.nome)||(a.nome||a.id).localeCompare(b.nome||b.id,'pt-BR',{sensitivity:'base'}));for(const o of candidatos)options.push([o.id,(o.nome||o.id)+(o.id===requisitoAutomatico?.id?' (automático)':'')]);return options};const requisitoPrincipal=$('label');requisitoPrincipal.append($('span',{text:'Desbloquear após comprar'}));const us=$('select');opcoesDesbloqueio().forEach(([value,text])=>us.append($('option',{value,text})));us.value=item.desbloqueiaApos||'';const requisitoAdicional=$('label');requisitoAdicional.append($('span',{text:'E também comprar (opcional)'}));const us2=$('select');opcoesDesbloqueio().forEach(([value,text])=>us2.append($('option',{value,text})));us2.value=item.desbloqueiaApos2||'';us2.disabled=!us.value;us.addEventListener('change',()=>{item.desbloqueiaApos=us.value;if(us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value;us2.disabled=!us.value});us2.addEventListener('change',()=>{if(us2.value&&us2.value===us.value)us2.value='';item.desbloqueiaApos2=us2.value});requisitoPrincipal.append(us);requisitoAdicional.append(us2);unlock.append(requisitoPrincipal,requisitoAdicional);grid.append(unlock);
   grid.append(imageUpload(item.icone,v=>{const familia=familiaIconeItem(item.nome);for(const peer of config.itensCompraMercado){if(familiaIconeItem(peer?.nome)===familia)peer.icone=v}render()},'Ícone do item'));grid.append(numField('Quantidade do efeito por compra',item.quantidade??1,v=>item.quantidade=v));details.append(grid);
   const del=$('button',{type:'button',text:'REMOVER ITEM'});del.addEventListener('click',()=>{config.itensCompraMercado.splice(i,1);render()});details.append(del);grupoDetails.append(details)
  }content.append(grupoDetails)}const add=$('button',{type:'button',text:'+ ADICIONAR ITEM'});add.addEventListener('click',()=>{config.itensCompraMercado.push({id:'item-'+Date.now(),itemInicial:false,desbloqueiaApos:config.itensCompraMercado[0]?.id||'',desbloqueiaApos2:'',nome:'Novo item',descricao:'',icone:'',preco:0,efeito:'pixelsPorClique',quantidade:1});render()});content.append(add)
@@ -239,8 +255,9 @@ function traducaoAutomaticaNomeNumerado(nome){
  return traducaoBase?{base:nomeBase,texto:`${traducaoBase} ${partes[2].toUpperCase()}`}:null;
 }
 function traducaoAutomaticaDescricaoItem(texto){
- const original=String(texto||'').trim();if(original==='Segurar o quadrado gera 1 clique por segundo.')return 'Holding the square generates 1 click per second.';
- const partes=original.match(/^Segurar o quadrado gera 1 clique a cada ([0-9]+(?:,[0-9]+)?) segundos\.$/i);return partes?`Holding the square generates 1 click every ${partes[1].replace(',','.')} seconds.`:null;
+ const original=String(texto||'').trim();const fraseBase='Segurar o quadrado gera 1 clique por segundo.';if(original===fraseBase)return null;
+ const partes=original.match(/^Segurar o quadrado gera 1 clique a cada ([0-9]+(?:,[0-9]+)?) segundos\.$/i);if(!partes)return null;
+ const base=config.traducoes?.[fraseBase]||translationDefaults[fraseBase];const intervalo=partes[1].replace(',','.');if(base.includes('{intervalo}'))return base.replaceAll('{intervalo}',intervalo);const padrao=/(?:per second|every [\d.,]+ seconds?)\.?$/i;return padrao.test(base)?base.replace(padrao,`every ${intervalo} seconds.`):`Holding the square generates 1 click every ${intervalo} seconds.`;
 }
 function traducaoAutomaticaItem(original){return traducaoAutomaticaDescricaoItem(original)||traducaoAutomaticaNomeNumerado(original)?.texto||null}
 function renderTranslations(){
@@ -257,11 +274,15 @@ function renderTranslations(){
  for(const d of dialogueDefs)for(const msg of config[d.text]||[])adicionar('dialogs',msg);
  for(const obra of config.imagensColecao||[])for(const campo of ['titulo','corpo'])adicionar('works',obra?.[campo]);
  for(const item of config.itensCompraMercado||[])for(const campo of ['nome','descricao'])adicionar('items',item?.[campo]);
+ for(const bloco of Object.values(config.blocosFabrica||{}))for(const campo of ['nome','descricao'])adicionar('items',bloco?.[campo]);
  for(const campo of ['textoSegundaImagem','textoProximaEtapa','textoExplicacaoGaleria'])adicionar('dialogs',config[campo]);
  for(const campo of ['tituloTextoFinal','corpoTextoFinal'])adicionar('works',config[campo]);
  const textoFinalLegado=String(config.textoFinal||'').trim().replace(/\r\n/g,'\n');
  const textoFinalSeparado=[config.tituloTextoFinal,config.corpoTextoFinal].map(texto=>String(texto||'').trim()).filter(Boolean).join('\n\n').replace(/\r\n/g,'\n');
  if(textoFinalLegado&&textoFinalLegado!==textoFinalSeparado)adicionar('works',textoFinalLegado);
+ for(const [original,entrada] of Object.entries(CATALOGO_TRADUCAO_JOGO)){
+  if(!categorias.some(([id])=>entradas.get(id).has(original)))adicionar(entrada.categoria,original);
+ }
  const obrasOrdenadas=new Set();
  for(const obra of config.imagensColecao||[]){for(const campo of ['titulo','corpo']){const original=String(obra?.[campo]||'').trim();if(original&&entradas.get('works').has(original))obrasOrdenadas.add(original)}}
  for(const original of entradas.get('works'))obrasOrdenadas.add(original);
@@ -282,25 +303,35 @@ function renderTranslations(){
    const field=$('label');const translationLabel=$('span');field.append(translationLabel);const area=$('textarea',{rows:'3','aria-label':'Tradução de: '+original});
    const atualizarLinha=()=>{const derivada=traducaoAutomaticaItem(original);const valor=derivada??String(config.traducoes[original]??'');area.value=valor;area.readOnly=!!derivada;translationLabel.textContent=derivada?'TRADUÇÃO AUTOMÁTICA':'TRADUÇÃO';badge.textContent=derivada?'AUTOMÁTICA':'SEM TRADUÇÃO';badge.hidden=derivada||!!valor.trim();badge.style.display=badge.hidden?'none':'inline-block'};
    linhasUI.set(original,{area,atualizarLinha});atualizarLinha();
-   area.addEventListener('input',()=>{config.traducoes[original]=area.value;for(const [nomeItem,linha] of linhasUI){if(traducaoAutomaticaNomeNumerado(nomeItem)?.base===original)linha.atualizarLinha()}for(const atualizar of atualizarContagens)atualizar()});
+   area.addEventListener('input',()=>{config.traducoes[original]=area.value;for(const [nomeItem,linha] of linhasUI){if(traducaoAutomaticaNomeNumerado(nomeItem)?.base===original||(original==='Segurar o quadrado gera 1 clique por segundo.'&&traducaoAutomaticaDescricaoItem(nomeItem)))linha.atualizarLinha()}for(const atualizar of atualizarContagens)atualizar()});
    field.append(area);fields.append(source,field);card.append(rowSummary,fields);section.append(card);
   }
   content.append(section);
  }
 }
+function tamanhoImagemObra(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth===25&&img.naturalHeight===25?25:20);img.onerror=()=>resolve(20);img.src=src})}
 async function contarPixelsValidos(src){
- return new Promise(resolve=>{const img=new Image();img.onload=()=>{try{const canvas=document.createElement('canvas');canvas.width=20;canvas.height=20;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,20,20);const data=ctx.getImageData(0,0,20,20).data;let validos=0;for(let p=0;p<data.length;p+=4){const brilho=(data[p]+data[p+1]+data[p+2])/3;if(data[p+3]>0&&brilho>127)validos++}resolve(validos)}catch{resolve(0)}};img.onerror=()=>resolve(0);img.src=src})
+ return new Promise(resolve=>{const img=new Image();img.onload=()=>{try{const canvas=document.createElement('canvas');const tamanho=img.naturalWidth===25&&img.naturalHeight===25?25:20;canvas.width=tamanho;canvas.height=tamanho;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,tamanho,tamanho);const data=ctx.getImageData(0,0,tamanho,tamanho).data;let validos=0;for(let p=0;p<data.length;p+=4){const brilho=(data[p]+data[p+1]+data[p+2])/3;if(data[p+3]>0&&brilho>127)validos++}resolve(validos)}catch{resolve(0)}};img.onerror=()=>resolve(0);img.src=src})
 }
-function faixaDaObra(pixels){return Math.max(0,Math.min(7,Math.ceil((Number(pixels)||0)/50)-1))}
-function renderCollection(openRange=null){
+function faixaDaObra(pixels){return Math.max(0,Math.ceil((Number(pixels)||0)/50)-1)}
+let buscaColecao='';
+function normalizarBuscaObra(texto){return String(texto||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim()}
+function renderCollection(openRange=null,tamanhoColecao=20){
  recalcularPesosSorteio();
  const indiceImagemFixa=config.imagem?config.imagensColecao.findIndex(obra=>obra?.imagem===config.imagem):config.imagensColecao.findIndex(obra=>obra?.imagem);
- content.replaceChildren($('h2',{class:'section-title',text:'Coleção'}),$('p',{class:'muted',text:'As obras são separadas em compartimentos pelo número de pixels válidos. Adicione obras ou abra uma faixa para editar seus dados.'}),$('p',{class:'collection-rules',text:'Regras especiais: a obra marcada “1ª REVELAÇÃO — FIXA” aparece primeiro. A obra marcada “20ª REVELAÇÃO — FIXA” fica fora dos sorteios até a 20ª revelação e aparece nessa posição. Quem já passou da 20ª e ainda não a revelou recebe essa obra na próxima revelação; depois ela entra no sorteio normal. A 2ª e a 3ª revelações sorteiam obras inéditas conforme os pesos; a 4ª repete a obra sorteada na 2ª.'}));
- const add=$('button',{type:'button',text:'+ ADICIONAR OBRA'});const upload=$('input',{type:'file',accept:'image/*','aria-label':'Imagem da nova obra'});upload.hidden=true;add.addEventListener('click',()=>upload.click());upload.addEventListener('change',async()=>{const file=upload.files?.[0];if(!file)return;const imagem=await fileToData(file);const pixelsValidos=await contarPixelsValidos(imagem);const faixa=faixaDaObra(pixelsValidos);config.imagensColecao.push({imagem,titulo:'',corpo:'',credito:'',pixelsValidos,peso:1});ensureArrays();renderCollection(faixa);const inicio=faixa===0?0:faixa*50+1;const fim=(faixa+1)*50;say(`Obra adicionada à faixa ${inicio}–${fim} pixels.`);upload.value=''});content.append(add,upload);
- for(let g=0;g<8;g++){const lo=g*50+(g?1:0),hi=(g+1)*50;const entries=config.imagensColecao.map((o,i)=>({o,i})).filter(({o})=>faixaDaObra(o?.pixelsValidos)===g).sort((a,b)=>(Number(a.o?.pixelsValidos)||0)-(Number(b.o?.pixelsValidos)||0)||a.i-b.i);if(!entries.length)continue;const d=$('details',{class:'card'});d.open=g===openRange;d.append($('summary',{text:`${lo}–${hi} pixels (${entries.length} obras)`}));
-  for(const {o,i} of entries){const item=$('details',{class:'card'});item.append($('summary',{text:o.titulo||`Obra ${i+1}`}));if(i===indiceImagemFixa)item.append($('span',{class:'rule-badge',text:'1ª REVELAÇÃO — FIXA'}));if(o.revelacaoFixaVigesima)item.append($('span',{class:'rule-badge',text:'20ª REVELAÇÃO — FIXA'}));const grid=$('div',{class:'grid'});grid.append(imageUpload(o.imagem,async v=>{o.imagem=v;if(i===indiceImagemFixa)config.imagem=v;o.pixelsValidos=await contarPixelsValidos(v);ensureArrays();renderCollection(faixaDaObra(o.pixelsValidos))},'Imagem da obra'));grid.append(textField('Título',o.titulo,v=>{o.titulo=v;item.querySelector('summary').textContent=v||`Obra ${i+1}`}));grid.append(textField('Descrição',o.corpo,v=>o.corpo=v,true));grid.append(textField('Crédito',o.credito,v=>o.credito=v));const pesoField=$('label');pesoField.append($('span',{text:'Peso do sorteio (calculado automaticamente)'}),$('output',{text:String(Number(o.peso)||1)}));grid.append(pesoField);const pixelsField=$('label');pixelsField.append($('span',{text:'Pixels válidos (calculado pela imagem)'}),$('output',{text:String(Number(o.pixelsValidos)||0)}));grid.append(pixelsField);const regraVigesima=$('label');regraVigesima.append($('span',{text:'Obra fixa na 20ª revelação'}));const marcarVigesima=$('input',{type:'checkbox'});marcarVigesima.checked=Boolean(o.revelacaoFixaVigesima);marcarVigesima.disabled=i===indiceImagemFixa;marcarVigesima.setAttribute('aria-label','Selecionar obra para a 20ª revelação');marcarVigesima.addEventListener('change',()=>{for(const obra of config.imagensColecao)if(obra)obra.revelacaoFixaVigesima=false;if(marcarVigesima.checked)o.revelacaoFixaVigesima=true;renderCollection(g)});regraVigesima.append(marcarVigesima);grid.append(regraVigesima);item.append(grid);const del=$('button',{type:'button',text:'REMOVER OBRA'});del.addEventListener('click',()=>{const removerImagemFixa=i===indiceImagemFixa;config.imagensColecao.splice(i,1);if(removerImagemFixa)config.imagem=config.imagensColecao.find(obra=>obra?.imagem)?.imagem||null;render()});item.append(del);d.append(item)}
+ content.replaceChildren($('h2',{class:'section-title',text:'Coleção '+tamanhoColecao+'×'+tamanhoColecao}),$('p',{class:'muted',text:'As obras são separadas em compartimentos pelo número de pixels válidos. Adicione obras ou abra uma faixa para editar seus dados.'}),$('p',{class:'collection-rules',text:'As obras 25×25 entram no sorteio após comprar o item que as desbloqueia. As regras de revelação fixa continuam disponíveis nas duas coleções.'}));
+ const busca=$('input',{type:'search',placeholder:'Digite o nome da obra','aria-label':'Buscar obra pelo nome'});busca.value=buscaColecao;
+ const campoBusca=$('label');campoBusca.append($('span',{text:'Buscar obra pelo nome'}),busca);const resultadoBusca=$('p',{class:'muted','aria-live':'polite'});content.append(campoBusca,resultadoBusca);
+ const filtrar=()=>{const termo=normalizarBuscaObra(busca.value);let total=0;for(const faixa of content.querySelectorAll('[data-faixa-obras]')){let encontrados=0;for(const obra of faixa.querySelectorAll('[data-nome-obra]')){const visivel=!termo||normalizarBuscaObra(obra.dataset.nomeObra).includes(termo);obra.hidden=!visivel;if(visivel)encontrados++}faixa.hidden=!!termo&&!encontrados;if(termo&&encontrados)faixa.open=true;total+=encontrados}resultadoBusca.textContent=termo?`${total} obra(s) encontrada(s).`:''};
+ busca.addEventListener('input',()=>{buscaColecao=busca.value;filtrar()});
+ const add=$('button',{type:'button',text:'+ ADICIONAR OBRA'});const upload=$('input',{type:'file',accept:'image/*','aria-label':'Imagem da nova obra'});upload.hidden=true;add.addEventListener('click',()=>upload.click());upload.addEventListener('change',async()=>{const file=upload.files?.[0];if(!file)return;const imagem=await fileToData(file);const tamanho=await tamanhoImagemObra(imagem);if(tamanho!==tamanhoColecao){say('Selecione uma imagem '+tamanhoColecao+'×'+tamanhoColecao+' px.');upload.value='';return}const pixelsValidos=await contarPixelsValidos(imagem);const faixa=faixaDaObra(pixelsValidos);config.imagensColecao.push({imagem,titulo:'',corpo:'',credito:'',pixelsValidos,tamanho,peso:1});buscaColecao='';ensureArrays();renderCollection(faixa,tamanhoColecao);say('Obra adicionada à coleção '+tamanhoColecao+'×'+tamanhoColecao+'.');upload.value=''});content.append(add,upload);
+ const obrasDaColecao=config.imagensColecao.map((o,i)=>({o,i})).filter(({o})=>(Number(o?.tamanho)===25||Number(o?.pixelsValidos)>400?25:20)===tamanhoColecao);
+ for(let g=0;g<=Math.max(0,...obrasDaColecao.map(({o})=>faixaDaObra(o?.pixelsValidos)));g++){const lo=g*50+(g?1:0),hi=(g+1)*50;const entries=obrasDaColecao.filter(({o})=>faixaDaObra(o?.pixelsValidos)===g).sort((a,b)=>(Number(a.o?.pixelsValidos)||0)-(Number(b.o?.pixelsValidos)||0)||a.i-b.i);if(!entries.length)continue;const d=$('details',{class:'card'});d.dataset.faixaObras='';d.open=g===openRange;d.append($('summary',{text:`${lo}–${hi} pixels (${entries.length} obras)`}));
+  for(const {o,i} of entries){const item=$('details',{class:'card'});item.dataset.nomeObra=o.titulo||`Obra ${i+1}`;item.append($('summary',{text:o.titulo||`Obra ${i+1}`}));if(i===indiceImagemFixa)item.append($('span',{class:'rule-badge',text:'1ª REVELAÇÃO — FIXA'}));if(o.revelacaoFixaVigesima)item.append($('span',{class:'rule-badge',text:'20ª REVELAÇÃO — FIXA'}));if(o.revelacaoFixaVigesimaQuinta)item.append($('span',{class:'rule-badge',text:'25ª REVELAÇÃO — FIXA'}));const grid=$('div',{class:'grid'});grid.append(imageUpload(o.imagem,async v=>{o.imagem=v;if(i===indiceImagemFixa)config.imagem=v;o.tamanho=await tamanhoImagemObra(v);o.pixelsValidos=await contarPixelsValidos(v);ensureArrays();renderCollection(faixaDaObra(o.pixelsValidos),tamanhoColecao)},'Imagem da obra'));grid.append(textField('Título',o.titulo,v=>{o.titulo=v;item.dataset.nomeObra=v||`Obra ${i+1}`;item.querySelector('summary').textContent=v||`Obra ${i+1}`}));grid.append(textField('Descrição',o.corpo,v=>o.corpo=v,true));grid.append(textField('Crédito',o.credito,v=>o.credito=v));const pesoField=$('label');pesoField.append($('span',{text:'Peso do sorteio (calculado automaticamente)'}),$('output',{text:String(Number(o.peso)||1)}));grid.append(pesoField);const pixelsField=$('label');pixelsField.append($('span',{text:'Pixels válidos (calculado pela imagem)'}),$('output',{text:String(Number(o.pixelsValidos)||0)}));grid.append(pixelsField);const regraVigesima=$('label');regraVigesima.append($('span',{text:'Obra fixa na 20ª revelação'}));const marcarVigesima=$('input',{type:'checkbox'});marcarVigesima.checked=Boolean(o.revelacaoFixaVigesima);marcarVigesima.disabled=i===indiceImagemFixa;marcarVigesima.setAttribute('aria-label','Selecionar obra para a 20ª revelação');marcarVigesima.addEventListener('change',()=>{for(const obra of config.imagensColecao)if(obra)obra.revelacaoFixaVigesima=false;if(marcarVigesima.checked){o.revelacaoFixaVigesima=true;o.revelacaoFixaVigesimaQuinta=false}renderCollection(g,tamanhoColecao)});regraVigesima.append(marcarVigesima);grid.append(regraVigesima);const regra25=$('label');regra25.append($('span',{text:'Obra fixa na 25ª revelação'}));const marcar25=$('input',{type:'checkbox'});marcar25.checked=Boolean(o.revelacaoFixaVigesimaQuinta);marcar25.disabled=i===indiceImagemFixa;marcar25.setAttribute('aria-label','Selecionar obra para a 25ª revelação');marcar25.addEventListener('change',()=>{for(const obra of config.imagensColecao)if(obra)obra.revelacaoFixaVigesimaQuinta=false;if(marcar25.checked){o.revelacaoFixaVigesimaQuinta=true;o.revelacaoFixaVigesima=false}renderCollection(g,tamanhoColecao)});regra25.append(marcar25);grid.append(regra25);item.append(grid);const del=$('button',{type:'button',text:'REMOVER OBRA'});del.addEventListener('click',()=>{const removerImagemFixa=i===indiceImagemFixa;config.imagensColecao.splice(i,1);if(removerImagemFixa)config.imagem=config.imagensColecao.find(obra=>obra?.imagem)?.imagem||null;render()});item.append(del);d.append(item)}
   content.append(d)
  }
+ if(!obrasDaColecao.length)content.append($('p',{class:'muted',text:'Nenhuma obra nesta coleção ainda.'}));
+ filtrar();
 }
 function renderReveal(openLevel=null){
  content.replaceChildren($('h2',{class:'section-title',text:'Revelação'}),$('p',{class:'muted',text:'A chance de cada obra é calculada automaticamente em proporção inversa à raiz quadrada do peso (1 ÷ √peso): pesos menores aparecem mais, mas a diferença é suavizada. Para cada quantidade de pixels por clique, escolha o peso máximo que pode ser sorteado.'}));
@@ -309,16 +340,93 @@ function renderReveal(openLevel=null){
  const levels=[...new Set([1,2,3,Number(config.pixelsPorClique)||1,...Object.keys(config.pesoMaximoPorClique).map(Number)])].sort((a,b)=>a-b);
  for(const level of levels){const key=String(level),d=$('details',{class:'card'});d.dataset.level=key;d.open=level===openLevel;d.append($('summary',{text:`${level} pixel${level===1?'':'s'} por clique`}));const label=$('label');label.append($('span',{text:'Peso máximo permitido (1–100)'}));const input=$('input',{type:'number',min:1,max:100,step:1});input.value=String(Math.max(1,Math.min(100,Math.floor(Number(config.pesoMaximoPorClique[key])||100))));input.addEventListener('change',()=>{config.pesoMaximoPorClique[key]=Math.max(1,Math.min(100,Math.floor(Number(input.value)||1)));input.value=String(config.pesoMaximoPorClique[key]);say(`Peso máximo atualizado para ${level} pixel(s) por clique.`)});label.append(input);d.append(label);content.append(d)}
 }
-function render(){ensureArrays();if(active==='dialogs')renderDialogs();if(active==='market')renderMarket();if(active==='collection')renderCollection();if(active==='reveal')renderReveal();if(active==='translations')renderTranslations()}
+function dadosFamiliaEditor(nome){return {familia:familiaIconeItem(nome),nivel:nivelRomanoItem(nome),temNumeral:/\s+(?:XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i.test(String(nome||'').trim())}}
+function requisitosEditor(item){
+ const anterior=requisitoAutomaticoFamiliaItem(item);
+ return [...new Set([anterior?.id,item.desbloqueiaApos,item.desbloqueiaApos2].filter(Boolean))];
+}
+function renderArvore(){
+ const itens=config.itensCompraMercado.filter(i=>i?.id);
+ const layout=calcularLayoutMercado(itens,dadosFamiliaEditor,requisitosEditor,config.posicoesArvoreMercado||{});
+ const {posicoesGrade,pais,cursor}=layout;
+ content.replaceChildren($('h2',{class:'section-title',text:'Árvore de habilidades'}),$('p',{class:'muted',text:'Arraste os itens para a grade. O Cursor permanece no centro. As linhas mostram as conexões do ramo.'}));
+ const acoes=$('div',{class:'actions'}),restaurar=$('button',{type:'button',text:'RESTAURAR AUTOMÁTICO'}),mais=$('button',{type:'button',text:'+'}),menos=$('button',{type:'button',text:'−'});
+ acoes.append(restaurar,menos,mais);content.append(acoes);
+ const saidaLabel=$('label');saidaLabel.append($('span',{text:'Lado de saída do item selecionado'}));
+ const seletorItem=$('select',{'aria-label':'Item para configurar saída'}),seletorLado=$('select',{'aria-label':'Lado de saída'});
+ seletorItem.append($('option',{value:'',text:'Selecione um item'}));
+ for(const item of itens)seletorItem.append($('option',{value:item.id,text:item.nome||item.id}));
+ for(const [value,text] of [['','Automático'],['cima','Cima'],['direita','Direita'],['baixo','Baixo'],['esquerda','Esquerda']])seletorLado.append($('option',{value,text}));
+ saidaLabel.append(seletorItem,seletorLado);content.append(saidaLabel);
+ function atualizarLado(){seletorLado.disabled=!seletorItem.value;seletorLado.value=config.saidasArvoreMercado?.[seletorItem.value]||'';desenhar()}
+ seletorItem.addEventListener('change',atualizarLado);
+ seletorLado.addEventListener('change',()=>{config.saidasArvoreMercado||={};if(seletorLado.value)config.saidasArvoreMercado[seletorItem.value]=seletorLado.value;else delete config.saidasArvoreMercado[seletorItem.value];scheduleDraftSave();desenhar()});
+ const viewport=$('div',{class:'canvas-layout',tabindex:'0','aria-label':'Editor visual da árvore'}),board=$('div',{class:'layout-board'}),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ viewport.append(board);board.append(svg);content.append(viewport);
+ const coords=new Map([...posicoesGrade].map(([id,p])=>[id,{...p}]));
+ const passo=64, margem=240;
+ let zoom=1, origemX=0,origemY=0,arrasto=null,limitesFixos=null;
+ const nos=new Map();
+ function desenhar(){
+  const pontos=[...coords.values()];
+  origemX=limitesFixos?.x??margem-Math.min(0,...pontos.map(p=>p.x))*passo;
+  origemY=limitesFixos?.y??margem-Math.min(0,...pontos.map(p=>p.y))*passo;
+  const w=limitesFixos?.w??origemX+Math.max(0,...pontos.map(p=>p.x))*passo+margem+48,h=limitesFixos?.h??origemY+Math.max(0,...pontos.map(p=>p.y))*passo+margem+48;
+  board.style.width=w+'px';board.style.height=h+'px';
+  svg.setAttribute('width',w);svg.setAttribute('height',h);svg.replaceChildren();
+  for(const [id,p] of coords){const no=nos.get(id);if(no){no.style.left=origemX+p.x*passo+'px';no.style.top=origemY+p.y*passo+'px'}}
+  for(const [id,pai] of pais){const a=coords.get(pai),b=coords.get(id);if(!a||!b)continue;
+   const x1=origemX+a.x*passo+24,y1=origemY+a.y*passo+24,x2=origemX+b.x*passo+24,y2=origemY+b.y*passo+24;
+   const linha=document.createElementNS('http://www.w3.org/2000/svg','path');
+   const pontos=rotaConexaoArvore(coords,pai,id,48,passo,origemX,origemY,config.saidasArvoreMercado?.[pai]);
+   if(!pontos.length)continue;
+   linha.setAttribute('d',pontos.map(([x,y],i)=>`${i?'L':'M'} ${x} ${y}`).join(' '));linha.setAttribute('stroke','white');linha.setAttribute('fill','none');linha.setAttribute('stroke-width','2');svg.append(linha);
+  }
+ }
+ function salvar(){config.posicoesArvoreMercado=Object.fromEntries([...coords].map(([id,p])=>[id,{...p}]));scheduleDraftSave()}
+ for(const item of itens){
+  const no=$('button',{type:'button',class:'layout-node',title:item.nome||item.id,'aria-label':item.nome||item.id});
+  if(item.icone)no.append($('img',{src:item.icone,alt:''}));else no.textContent=(item.nome||'?').slice(0,2);
+  nos.set(item.id,no);board.append(no);
+  no.addEventListener('click',()=>{seletorItem.value=item.id;atualizarLado()});
+  no.addEventListener('pointerdown',e=>{if(item.id===cursor?.id||e.button!==0)return;e.preventDefault();no.setPointerCapture(e.pointerId);limitesFixos={x:origemX,y:origemY,w:board.offsetWidth,h:board.offsetHeight};arrasto={id:item.id,x:e.clientX,y:e.clientY,inicio:{...coords.get(item.id)},ox:origemX,oy:origemY}});
+  no.addEventListener('pointermove',e=>{if(arrasto?.id!==item.id)return;const p={x:arrasto.inicio.x+Math.round((e.clientX-arrasto.x)/(passo*zoom)),y:arrasto.inicio.y+Math.round((e.clientY-arrasto.y)/(passo*zoom))};
+   if(p.x*passo+origemX<0||p.y*passo+origemY<0||p.x*passo+origemX+48>limitesFixos.w||p.y*passo+origemY+48>limitesFixos.h)return;
+   if([...coords].some(([id,q])=>id!==item.id&&q.x===p.x&&q.y===p.y))return;
+   coords.set(item.id,p);desenhar();
+  });
+  const fim=()=>{if(arrasto?.id===item.id){arrasto=null;limitesFixos=null;desenhar();salvar()}};
+  no.addEventListener('pointerup',fim);no.addEventListener('pointercancel',fim);
+ }
+ desenhar();
+ seletorLado.disabled=true;
+ function mudarZoom(z){zoom=Math.max(.35,Math.min(2,z));board.style.zoom=String(zoom)}
+ mais.onclick=()=>mudarZoom(zoom*1.2);menos.onclick=()=>mudarZoom(zoom/1.2);
+ viewport.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();mudarZoom(zoom*Math.exp(-e.deltaY*.0015))},{passive:false});
+ restaurar.onclick=()=>{config.posicoesArvoreMercado={};scheduleDraftSave();renderArvore()};
+ requestAnimationFrame(()=>{viewport.scrollLeft=(origemX+24)*zoom-viewport.clientWidth/2;viewport.scrollTop=(origemY+24)*zoom-viewport.clientHeight/2});
+}
+function renderFactory(){
+ const padroes={fabrica:{nome:'Fábrica',descricao:'Produz moedas para as esteiras.',preco:0},esteira:{nome:'Esteira',descricao:'Transporta moedas pelo tabuleiro.',preco:0},buraco:{nome:'Buraco',descricao:'Recolhe as moedas e adiciona ao saldo.',preco:0}};
+ config.blocosFabrica=config.blocosFabrica||{};
+ content.replaceChildren($('h2',{class:'section-title',text:'Blocos da Fábrica'}));
+ for(const tipo of Object.keys(padroes)){
+  const bloco=config.blocosFabrica[tipo]={...padroes[tipo],...config.blocosFabrica[tipo]};
+  const card=$('details',{class:'card'});card.append($('summary',{text:bloco.nome}));
+  card.append(textField('Nome',bloco.nome,v=>{bloco.nome=v;card.querySelector('summary').textContent=v}),textField('Descrição',bloco.descricao,v=>bloco.descricao=v,true),numField('Preço em moedas',bloco.preco,v=>bloco.preco=Math.max(0,Math.floor(v))));
+  content.append(card);
+ }
+}
+function render(){ensureArrays();if(active==='dialogs')renderDialogs();if(active==='market')renderMarket();if(active==='factory')renderFactory();if(active==='tree')renderArvore();if(active==='collection')renderCollection();if(active==='collection25')renderCollection(null,25);if(active==='reveal')renderReveal();if(active==='translations')renderTranslations()}
 async function openConfig(){try{if(!window.showOpenFilePicker)throw new Error('');[fileHandle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Arquivo de configuração',accept:{'application/json':['.json']}}]});config=JSON.parse(await (await fileHandle.getFile()).text());configLoaded=true;ensureArrays();render();say('Configuração carregada do arquivo selecionado.')}catch(e){if(e.name!=='AbortError')say('Não foi possível escolher o arquivo. O editor tentará carregar config.json automaticamente.')}}
 async function saveConfig(){try{ensureArrays();const json=JSON.stringify(config,null,2);localStorage.setItem(LOCAL_KEY,json);if(fileHandle){const w=await fileHandle.createWritable();await w.write(json);await w.close();say('Configuração salva no arquivo e no navegador. O jogo no Live Server usa as alterações salvas.');return}const blob=new Blob([json],{type:'application/json'});const url=URL.createObjectURL(blob);const a=$('a',{href:url,download:'config.json'});document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);say('Configuração salva neste navegador para o Live Server e os atalhos. Baixei config.json para substituir o arquivo se quiser atualizar o projeto.')}catch(e){say('Falha ao salvar: '+e.message)}}
 document.querySelector('#open-config').addEventListener('click',openConfig);document.querySelector('#save-config').addEventListener('click',saveConfig);
 const testPixelsInput=document.querySelector('#test-pixels-per-click'),testMoneyInput=document.querySelector('#test-starting-money');
-try{const saved=JSON.parse(localStorage.getItem(SHORTCUT_SETTINGS_KEY)||'{}');testPixelsInput.value=Math.min(100,Math.max(1,Math.floor(Number(saved.pixelsPorClique)||1)));testMoneyInput.value=Math.max(0,Math.floor(Number(saved.dinheiroInicial)||0))}catch{}
-function saveShortcutSettings(){const pixels=Math.min(100,Math.max(1,Math.floor(Number(testPixelsInput.value)||1))),money=Math.max(0,Math.floor(Number(testMoneyInput.value)||0));testPixelsInput.value=pixels;testMoneyInput.value=money;localStorage.setItem(SHORTCUT_SETTINGS_KEY,JSON.stringify({pixelsPorClique:pixels,dinheiroInicial:money}))}
+try{const saved=JSON.parse(localStorage.getItem(SHORTCUT_SETTINGS_KEY)||'{}');testPixelsInput.value=Math.min(100,Math.max(1,Math.floor(Number(saved.pixelsPorClique)||2)));testMoneyInput.value=Math.max(0,Math.floor(Number(saved.dinheiroInicial)||0))}catch{}
+function saveShortcutSettings(){const pixels=Math.min(100,Math.max(1,Math.floor(Number(testPixelsInput.value)||2))),money=Math.max(0,Math.floor(Number(testMoneyInput.value)||0));testPixelsInput.value=pixels;testMoneyInput.value=money;localStorage.setItem(SHORTCUT_SETTINGS_KEY,JSON.stringify({pixelsPorClique:pixels,dinheiroInicial:money}))}
 testPixelsInput.addEventListener('change',saveShortcutSettings);testMoneyInput.addEventListener('change',saveShortcutSettings);
-document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{saveShortcutSettings();const lang=document.querySelector('#test-language').value;const params=new URLSearchParams({teste:b.dataset.test,configLocal:'1',pixelsPorClique:testPixelsInput.value,dinheiroInicial:testMoneyInput.value});if(lang!=='system')params.set('idioma',lang);window.open('./index.html?'+params.toString(),'_blank','noopener')}));
-buildTabs();fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(c=>{let draft=null;try{draft=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null')}catch{}config=draft?mesclarRascunhoComArquivo(c,draft):c;configLoaded=true;ensureArrays();render();if(draft)saveDraft();say(draft?'Rascunho local carregado e mesclado com config.json.':'Configuração carregada. Edite e salve para testar.')}).catch(()=>{say('Não foi possível carregar config.json. Use “Abrir config.json” para selecionar o arquivo.')});
+document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{saveDraft();saveShortcutSettings();const lang=document.querySelector('#test-language').value;const params=new URLSearchParams({teste:b.dataset.test,configLocal:'1',pixelsPorClique:testPixelsInput.value,dinheiroInicial:testMoneyInput.value});if(lang!=='system')params.set('idioma',lang);window.open('./index.html?'+params.toString(),'_blank','noopener')}));
+buildTabs();fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(c=>{let draft=null;assinaturaArquivoBase=assinaturaConfiguracao(c);try{const base=localStorage.getItem(LOCAL_KEY+'_base');if(!base||base===assinaturaArquivoBase)draft=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null');else{const antigo=localStorage.getItem(LOCAL_KEY);if(antigo)localStorage.setItem(LOCAL_KEY+'_anterior',antigo)}}catch{}config=draft?mesclarRascunhoComArquivo(c,draft):c;configLoaded=true;ensureArrays();render();saveDraft();say(draft?'Rascunho local carregado.':'Configuração do arquivo carregada. Edite e salve para testar.')}).catch(()=>{say('Não foi possível carregar config.json. Use “Abrir config.json” para selecionar o arquivo.')});
 </script>
 </body>
 </html>
