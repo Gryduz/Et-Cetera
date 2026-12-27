@@ -151,4 +151,3 @@ function calcularLayoutMercado(itensDoMapa, dadosFamiliaItem, requisitosDesbloqu
     return {posicoesGrade, direcaoItem, ocupadas: new Set([...posicoesGrade.values()].map(p => p.x+","+p.y)), pais, cursor};
 }
 
-
