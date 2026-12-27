@@ -11,12 +11,20 @@
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAANBJREFUSIntVDsOQzEIM1Hvf2U6tCiEf9Slw/MUBRMDAYAH/wZSZ27sFpafcsXAAMC8/YjIctzjwlfcUIwigUIo5Sq+E1niREQ2IvvYRCDEsoSKbMsp3KK0AIBXVfPmbiQgIiMMmyLEmooEGAlEIkdZqv+5gcsk6J6flbTIbRZpM1jIxx8z0H2szNVAkPDNxA2ZOrPYk8x44L8nPos4y8g+KkHIvRYiBAvvyHfvo3bHZTa36puhqzhOKGse/vCYdb0vOKEtktJOWR9XnIn/gxxvz6CH/Rzq6rMAAAAASUVORK5CYII=">
 
 <style>
+.glifo-moeda {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background: #fff;
+    vertical-align: -0.08em;
+    flex: none;
+}
 @font-face {
     font-family: "Et Cetera Moeda";
-    src: url("./et-cetera-moeda.ttf") format("truetype");
+    src: url("data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMisZLCUAAACsAAAATmNtYXAADCXTAAAA/AAAACxnbHlmBLgIuwAAASgAAAAiaGVhZGL+RJsAAAFMAAAANmhoZWEGdAMjAAABhAAAACRobXR4B9AAZAAAAagAAAAIbG9jYQARAAAAAAGwAAAABm1heHAABAAEAAABuAAAACBuYW1lC34bMgAAAdgAAACqcG9zdAADAAAAAAKEAAAAIAAAA+gBkAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAloCWgAyD/OAAAAyAAyAAAAAAAAQADAAEAAAAMAAQAIAAAAAQABAABAAAloP//AAAloP//2mEAAQAAAAAAAQBkAEsDhANrAAMAAAEBAQEAZAMgAAD84ABLAAADIAAAAAAAAQAAAAEAAEwtIBtfDzz1AAMD6AAAAAAAAAAAAAAAAAAAAAAAZABLA4QDawAAAAgAAgAAAAAAAAABAAADIP84AAAD6AAAAAADUgABAAAAAAAAAAAAAAAAAAAAAgPoAAAD6ABkAAAAAAARAAAAAQAAAAIABAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQANgADAAEECQABAB4AAAADAAEECQACAA4AHgADAAEECQAEAC4ALAADAAEECQAGABoAWgBFAHQAIABDAGUAdABlAHIAYQAgAE0AbwBlAGQAYQBSAGUAZwB1AGwAYQByAEUAdAAgAEMAZQB0AGUAcgBhACAATQBvAGUAZABhACAAUgBlAGcAdQBsAGEAcgBFAHQAQwBlAHQAZQByAGEATQBvAGUAZABhAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==") format("truetype");
     font-weight: normal;
     font-style: normal;
-    font-display: swap;
+    font-display: block;
     unicode-range: U+25A0;
 }
 #tooltip-fabrica {
@@ -1563,7 +1571,7 @@ button, input, textarea, select, option {
 <section id="tela-fabrica" aria-label="Fábrica" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:20;text-align:center;font-family:'Press Start 2P',cursive">
     <button id="voltar-fabrica" class="botao-base" type="button">VOLTAR</button>
     <h1 id="cabecalho-fabrica">FÁBRICA</h1>
-    <p id="saldo-fabrica" aria-label="Moedas disponíveis" aria-live="polite"><span aria-hidden="true">■</span><span>: <span id="saldo-moedas-fabrica">0</span></span></p>
+<p id="saldo-fabrica" aria-label="Moedas disponíveis" aria-live="polite"><span class="glifo-moeda" aria-hidden="true"></span><span>: <span id="saldo-moedas-fabrica">0</span></span></p>
     <p id="estatistica-moedas-fabrica" hidden aria-live="polite"></p>
     <div id="area-tabuleiro-fabrica">
     <svg id="tabuleiro-fabrica" viewBox="135 -1 410 162" role="img" aria-label="Tabuleiro isométrico de 5 por 5 com uma casa a oeste">
@@ -1608,7 +1616,7 @@ button, input, textarea, select, option {
 <div id="tela-mercado" aria-label="Mercado">
     <button id="botao-voltar-mercado" class="botao-base" type="button">VOLTAR</button>
     <h1 id="cabecalho-mercado">MERCADO</h1>
-    <p id="saldo-mercado" aria-label="Moedas disponíveis" aria-live="polite"><span aria-hidden="true">■</span><span>: <span id="saldo-moedas-mercado">0</span></span></p>
+<p id="saldo-mercado" aria-label="Moedas disponíveis" aria-live="polite"><span class="glifo-moeda" aria-hidden="true"></span><span>: <span id="saldo-moedas-mercado">0</span></span></p>
     <p id="estatistica-pixels-mercado" hidden aria-live="polite"></p>
     <div id="acoes-mercado">
         <button id="botao-vender" class="botao-base botao-acao-mercado" type="button" aria-pressed="false">VENDER</button>
@@ -1627,7 +1635,7 @@ button, input, textarea, select, option {
 <div id="tela-canvas" aria-label="Tela">
     <button id="botao-voltar-canvas" class="botao-base" type="button">VOLTAR</button>
     <h1 id="cabecalho-canvas">TELA</h1>
-    <p id="saldo-tela" aria-label="Moedas disponíveis" aria-live="polite"><span aria-hidden="true">■</span><span>: <span id="saldo-moedas-tela">0</span></span></p>
+<p id="saldo-tela" aria-label="Moedas disponíveis" aria-live="polite"><span class="glifo-moeda" aria-hidden="true"></span><span>: <span id="saldo-moedas-tela">0</span></span></p>
     <div id="dialogo-primeira-tela" class="dialogo-padrao" aria-live="polite">
         <img id="personagem-dialogo-tela" alt="">
         <p id="texto-dialogo-tela"></p>
@@ -1657,7 +1665,7 @@ button, input, textarea, select, option {
     <section id="publicacao-canvas" class="canvas-publicacao" aria-label="Publicação da arte">
         <button id="botao-voltar-publicacao-canvas" class="botao-base canvas-publicacao-voltar" type="button">VOLTAR</button>
         <h2 id="titulo-publicacao-canvas">PUBLICAR ARTE</h2>
-        <p id="saldo-canvas" aria-label="Moedas disponíveis" aria-live="polite"><span aria-hidden="true">■</span><span>: <span id="saldo-moedas-canvas">0</span></span></p>
+<p id="saldo-canvas" aria-label="Moedas disponíveis" aria-live="polite"><span class="glifo-moeda" aria-hidden="true"></span><span>: <span id="saldo-moedas-canvas">0</span></span></p>
         <div class="canvas-publicacao-conteudo">
             <div>
                 <canvas id="miniatura-publicacao-canvas" width="20" height="20" aria-label="Miniatura da arte"></canvas>
@@ -5338,7 +5346,13 @@ function atualizarEstatisticaPixelsMercado() {
     const agora = Date.now();
     while (entradasMoedasRecentes.length && entradasMoedasRecentes[0].instante <= agora - 5000) entradasMoedasRecentes.shift();
     const taxa = entradasMoedasRecentes.reduce((soma, entrada) => soma + entrada.valor, 0) / 5;
-    campos.forEach(campo => { campo.textContent = `■/s: ${taxa.toLocaleString(localidadeJogo, { maximumFractionDigits: 2 })}`; });
+    campos.forEach(campo => {
+        const glifo = document.createElement("span");
+        glifo.className = "glifo-moeda";
+        glifo.setAttribute("aria-hidden", "true");
+        campo.setAttribute("aria-label", "Moedas por segundo");
+        campo.replaceChildren(glifo, document.createTextNode(`/s: ${taxa.toLocaleString(localidadeJogo, { maximumFractionDigits: 2 })}`));
+    });
 }
 
 window.setInterval(atualizarEstatisticaPixelsMercado, 1000);
