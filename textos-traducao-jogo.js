@@ -415,8 +415,8 @@ const CATALOGO_TRADUCAO_JOGO = {
     "traducao": "Powerful Click",
     "categoria": "interface"
   },
-  "Revela 1 pixel extra a cada clique.": {
-    "traducao": "Reveals 1 extra pixel per click.",
+  "Revela <x> pixel extra a cada clique.": {
+    "traducao": "Reveals <x> extra pixel per click.",
     "categoria": "interface"
   },
   "Segurar o quadrado gera 1 clique por segundo.": {
@@ -484,4 +484,3 @@ const CATALOGO_TRADUCAO_JOGO = {
     "categoria": "interface"
   }
 };
-
