@@ -24,7 +24,9 @@
       "pixelsValidos": 126,
       "peso": 31,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "346-ef32ff6c",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFNJREFUOI1jYBjsgBFd4P/////hkoyMGPLEqsFQSCwgRw91ACGbcckzUdMwFAMpCQuUSIJx8MYWiYZSJaYwzPgPBeQYhOJlgjYRAJQG1SgYBbQAAPE5S8y+UoghAAAAAElFTkSuQmCC",
@@ -34,7 +36,9 @@
       "pixelsValidos": 42,
       "peso": 4,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "226-9f1113fe",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGpJREFUOI1jYBjsgBGf5P////+jKGZkxKseL0A3DJcYOmAix2CKDCQVsBByDanhhuFCRigg04GYsYzsSnSDKYp1YiKDpAgjVjHVDSU1WeHVgDVVUGIoRVkR2WB8rqZtTsEF8BUUFHt76AMAV1BP5DZDahEAAAAASUVORK5CYII=",
@@ -44,7 +48,9 @@
       "pixelsValidos": 51,
       "peso": 7,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "258-e28f8748",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHNJREFUOI21lEkOACEIBGX+/+f2MgdDFEqInDRAU+AyBjRJorG1hI4oKXaMWR36za8rBREtHpMP1GLXYhlF67Sz9VY8IvCJVy37OVE6JEyFkHjWFiaLRNvXJkto0+327edGqT5KbmZGAVLnk78yslJBmjQB3hEq6o4on8oAAAAASUVORK5CYII=",
@@ -54,7 +60,9 @@
       "pixelsValidos": 77,
       "peso": 15,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "270-c9c83fa4",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI2tVEEOwCAIo2b//3J3mYvBiuDGySCUUlCzhJFkJs7MDBUwANv4lqr6AFWYbtn18w50yZAkMy0esfO+cuurBCXBMVgW9MoCKz0BINR61KibuouKT1OOFrmziWRpPngVqAqOhbv/fQEjWMQg0o0k5WLjMeX3jGQLJ2/U50wYarIV0DAvC65WSS52NKBfPwwT7D//kQp89N2sieN9N4lUcQAAAABJRU5ErkJggg==",
@@ -64,7 +72,9 @@
       "pixelsValidos": 96,
       "peso": 22,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "326-1407734f",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIBJREFUOI3N1M0OgCAMA+CW+P6vXE8mBMoYPwd3xPFZpoEISpLcOkmO9tgHDoqQEDzBOrDFVqAOvIEBQHHYSRW3uJsOAMrNdJJkE57Uf8FvdBZcnWvdf/3IjBJlfp96L0k+mWYHD0PMGrL1vTS8HFaxDtxB23GkL9gMNgRncPT1X8NZUAhNyNXVAAAAAElFTkSuQmCC",
@@ -74,7 +84,9 @@
       "pixelsValidos": 156,
       "peso": 41,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "286-d8471211",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJZJREFUOI2llFEOwCAMQmHx/ldmPzMxtVWcfJr6SqWRGCRJAECS8SyeV2rxUtbAhQHAU8H+qq2cdVcnTekUu+MCwOMUnTicgNHNibsJeAtDFUomd4WsUCJEkiqoFcrocGegBGYOMpg+bYF9rAy8arYMJfssdrpa7Cx5e21WDcYJ7JQrxeeYHMaCbFyS9f5qUOXi6nO41Qth9nQUryAUswAAAABJRU5ErkJggg==",
@@ -84,7 +96,9 @@
       "pixelsValidos": 191,
       "peso": 53,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "318-1dbe6240",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI1jYBjM4P////8H1gCqAmJdw0R7p6CB/1CAzqaKwZTIU66BVIDLAiZcEvhchBymWCXJ8Q5OPZSGDdn66ZbN0C0iK6egRwpGJFHincFV4jBgcRHNXQgApVJ3j2tWvMMAAAAASUVORK5CYII=",
@@ -94,7 +108,9 @@
       "pixelsValidos": 33,
       "peso": 1,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "238-6a38e3cb",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFtJREFUOI3NlEEKACAIBLX//3m7RERYlsbS3IxlLItEfke9AAD0sKqbP5ZZdUp2Ki3hjizhlsgMubdsST14O0RjlI5r17KbOt1gB/cdyjS/Z7JVbcE7cvS3eU4FdD9jtF5x+c4AAAAASUVORK5CYII=",
@@ -104,7 +120,9 @@
       "pixelsValidos": 38,
       "peso": 3,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "238-e3ddda3",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGhJREFUOI3tk7EKACEMQxO5///l3uKBeGnN4OBgNjF5hZQCV8eJ1WdEBACQ5PiWoO55XNgcnH2lomuL7zgYRxNERwr2gwwZWfAKquBfpqlJ1uaSwS0zudAlMIOqRcg+q2nupbidX3l6ARbVb9cggkohAAAAAElFTkSuQmCC",
@@ -114,7 +132,9 @@
       "pixelsValidos": 61,
       "peso": 10,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "254-2d6ce3d3",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAD5JREFUOI1j/P///38GKgIWYhUyMjIyElLz/////0wUOwkNjBo4aiAZgIWBhERLjIGD38ujBo4EAxmpXQUAANEgECM4qBTBAAAAAElFTkSuQmCC",
@@ -124,7 +144,9 @@
       "pixelsValidos": 238,
       "peso": 68,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "198-3d1b6dbd",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJFJREFUOI3tk7sWgDAMQsX//2dcTI1IYhePDmZs4ebVLsvXA90lSVoTUPrsRYAqX+RxYIiwBc2AcQdKptBfxpDBIMkOpIlIRkUWvOqBtlEko+oj1jDoxV455DyS6OxHJ6heB4DRXhZEu5XnNEMVKbSCZf/Ycgd17VlYnoVuu/gkNlHa/EMP2wj78o4q5zL/8W5sprqOAEccSjQAAAAASUVORK5CYII=",
@@ -134,7 +156,9 @@
       "pixelsValidos": 104,
       "peso": 24,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "310-f8b223ef",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJNJREFUOI2dkzkOwDAIBAHl/1/eNImEEcthqsTgYXyJDAMAJnW6BalqOYcmK6MKahtYZ5caZrAIAgAGt1h4Y5UabmHMMt3DG7MDuL0aLZDB8AWbnOWMTfDj01ciImLeaLrUqpl5kE/eNKLdJ0v0dYcIK/b/naG/kw8riqc9Aa8CLlieGrJn1R3e2rAy/7/pHk4jWr9n15fqctfXEwAAAABJRU5ErkJggg==",
@@ -144,7 +168,9 @@
       "pixelsValidos": 113,
       "peso": 27,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "314-fd80da8d",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAI9JREFUOI2tlVEOgDAIQ+3i/a9cf2aCCJRN+XM82pItEUdRJBmdA0A2EzYyoY7w66Arlok+PkjyBpSw5azoiMRWE1rz0MWaVOk8CwAjGvhSUKv6lIptJcSsVsTqNqOe4k8FrYaQK9vhjjFW00lB5ewvQ7H/v8PKOXsqFTv8wVaqapazlEiXa8FVv1xz5xdwAY4/j+NbYUgkAAAAAElFTkSuQmCC",
@@ -154,7 +180,9 @@
       "pixelsValidos": 192,
       "peso": 53,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "306-a9bbfbc0",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGFJREFUOI3tlMEKwCAMQ1PZ//9ydlERdTQVBx7MscRnKhhgswwASLIOzCwC6M8+XwYP3IKGhJ7JU3v5kCIKlZ+IWeq8KEXSKLrACzwBuP3r/VMOM9BKfU37UG2P4lvdStYLAr88EbndiQAAAAAASUVORK5CYII=",
@@ -164,7 +192,9 @@
       "pixelsValidos": 124,
       "peso": 31,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "246-88042dbd",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHVJREFUOI3tlMEOgCAMQzfj//9yvUhiyFrGxtHepHmlyXBuRADAPCVXYe4e+lsFhrHTkDLfg2wgZeaATCBlIngVyBgvTzMYGADQJuoixVyVdkp/YF+3MiuTPvqoQ7P1y80f7YVgavUkAkMGr7JhK+bocjAzewDn679fyYL/kQAAAABJRU5ErkJggg==",
@@ -174,7 +204,9 @@
       "pixelsValidos": 122,
       "peso": 30,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "274-d6e9897d",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIdJREFUOI2tlFESgCAIRIXp/lemn2gYEliM/SpZnoHkWoVERJA1FVfAUcmjKLZbpwz2mojIv6tHn1tAC7ExDwuVNb3tQ2GR//JBXwbSSyt2iVhPEpVz+DnF6YOo8ngNlhvu8jvvBBjlsJZ7+JH7nbqw0etrN/wfYGO0So+ODWRGBJdsf+GshzczIYnCMAc8MAAAAABJRU5ErkJggg==",
@@ -184,7 +216,9 @@
       "pixelsValidos": 66,
       "peso": 12,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "298-26a53bfd",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSgCAMQxvvf+e40ZkKNf1otsDr60AxXrGfgggGAGOgmRlJ3pC1QBe+AX0m8IeVOuDhah/8gYpB2Xpy03QJDWXFovHIMjKTG6frLcsq7OgWyaAhMBtHBd2A8tEWoGnL64PPoK9A1ZaCprPbne/SLXdM5ZhNPoxPhnd80RMpT6fDDGOEFQAAAABJRU5ErkJggg==",
@@ -194,7 +228,9 @@
       "pixelsValidos": 92,
       "peso": 20,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "294-2fcf97c8",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIhJREFUOI21VEkSwCAIE/7/5/aiM1CBRNrmxLAT0DEIXBOMrzDJXIBIGaPdTjJ/tcasK9S5lSVSdrCocHx0k1peN4LREpDdLaWqXOmcParKBGYx+nYZzyLlyB0oGu0EEiVzR5oUq3zKkSN+Eef/HfZXTy8dWSZY/YJax0hGHW0yCjz9YCmcfLw3ODNwDFye1JMAAAAASUVORK5CYII=",
@@ -204,7 +240,9 @@
       "pixelsValidos": 184,
       "peso": 50,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "298-f0a9baa9",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJlJREFUOI3NlFEOhDAIRJmN978y/mwbxBlQUxNJjIW2zykFzRYbouPubA0LgsQMgG3FxwYob/b/Q6G/m7ARg1BOgRUsg09QpbCDSWgGuhhny3PTZwqR3koZG8sjP7ZVwJnL5QqrwrbmYozlOQORuuBq+cw9XadE34XiQ4wdGaRfWT8bm1M5HIuqHNJ0dJcSN8k/TLTPFvZ7wB1OnB4zqGvIAQAAAABJRU5ErkJggg==",
@@ -214,7 +252,9 @@
       "pixelsValidos": 66,
       "peso": 12,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "322-4af58a39",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI3NlEESgiEIhR+cKE+Wmy6Rm27WkWjFPw0BP9I009upzw8UFPh3EQDcrxcAwO3xFGtYc1C0+d2vPvYWo03ZvI7ZM58pC7INjGCqElAhZzBUirKjNQexnfgG9pGhaidTmwQBgIiIXaxAvROFRakc3wvKmaEDbTV2BnWL4kWu6Gib6F12xNjsvzUHZf72HVpo2tho/I0/0ws6j1wFizKrTwAAAABJRU5ErkJggg==",
@@ -224,7 +264,9 @@
       "pixelsValidos": 209,
       "peso": 59,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "326-db89aeb7",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJlJREFUOI2tlEsOgDAIRKHx/lfGVRucDp/GzkYr8IBAFbksFRExs3m2+c3JvC/RilFVGSxBEhgWNYXACJIl+iTLgAxmwfvyGcQYwbBKWvUgxs4QQmHLFUzBrwRmsJbdA9NWiKg/DqWqbipsfRCnrii0Wuwu9Bpw01/gdnNuTFn9E29KFxpuBZtyBrVqxR44KwSh2M/3dN3O9AIAmyMlDramDQAAAABJRU5ErkJggg==",
@@ -234,7 +276,9 @@
       "pixelsValidos": 70,
       "peso": 13,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "322-af84910c",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIpJREFUOI2tVFsOgDAIW4n3vzL+ODMZj2LWH6O0pRNxDBKqqus1AiqDUAi4WvdhZZaZCiPsoDS0KaKjvvWo8PcdUtAHDPfThRVtJjZtJ4GHTb/eeMZRM08njDAbgNVIVGAapXV2VyvNZUkAcHz1vO1gN0YqQjfp8Z9Dis43ObElZKadcdwjM1OOODd0M4vLkVT0xQAAAABJRU5ErkJggg==",
@@ -244,7 +288,9 @@
       "pixelsValidos": 138,
       "peso": 35,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "302-664973e4",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHpJREFUOI3tkUsOgCAMRBlPJCeTjR5CNnoyvVFd1TSmfCobTHwrApPXSXGue4iIvil/PWCdxiqxzJHgmR2W/Sy2isHD1DgX5HYyo901DTG1TcGNUvCOIScCgCaztFEFOSF/kGTejvvdLCwx1AY1uG0MHnxuEmr8wg6FF4M7fS3NCIkOAAAAAElFTkSuQmCC",
@@ -254,7 +300,9 @@
       "pixelsValidos": 111,
       "peso": 26,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "278-3e8be9",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAALpJREFUOI2tksERwyAMBDnGBYXKwscpInycypyOyCcwQpYAMb6nR1qfuHNuUfkv/t2vAil4CHw/H+rCSBdggdGTRlA6Cwm2H+cFAAAUoMHrkAYroNnTN8fezOKGz1Zg0X6cGQBm3XCYoyfnnE0wDdikbK2IpOViS+4qsOcsxSAuOtI/GurQodZJzYSn9BQDeo4k8flNH22XuNMCen2+rXtrsloYRaaURzATcLb0vvfXFAMAIMVgfprb9AOEAH2EeLsgGQAAAABJRU5ErkJggg==",
@@ -264,7 +312,9 @@
       "pixelsValidos": 193,
       "peso": 53,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "366-535dd0d0",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAH5JREFUOI29VEEOwCAIk2X//zK7zIWRAtWw9SZILRWVUUBV1a5FRLL9adKTMaRhwpJNAhTzODKFvrBqlyJsQ+RflUsVosKMrCRsh96I1ggnS8yKKMdg9aV87yHyiY0N1PKKXwNY0N5yeMv25KkaxbbAzN8jhCF7Ffw9Nu0/9gWs9mvirI6EuAAAAABJRU5ErkJggg==",
@@ -274,7 +324,9 @@
       "pixelsValidos": 104,
       "peso": 24,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "286-433d6809",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHhJREFUOI3NklEOwCAIQ+nuf+ftZyTIlFbjsvUPA69FNftC5y2l99gBkYCrRtNApneBq/c2BO7Q/4GIxcz9AUCc8VpK6M1ZvQAU6LAR9NFfOQJAPMt1NpUSVoY04SglA8YeCsyDlaGxldWHaGZYwmrlnqH0v5RVXRdGyVwHb59ENAAAAABJRU5ErkJggg==",
@@ -284,7 +336,9 @@
       "pixelsValidos": 165,
       "peso": 44,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "278-f8c2b6c2",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAHBJREFUOI3Fk0ESwCAIA03//+f00kMHERKnU3NEWIIoRiGSzOIAsKpJD1YgBTwFIuxdlDWK0MtxkDmKTUqg4iiqBO5oAnYOOtnF3TV8PrLlUFmSDFQ3LgGd59MCq59jA13YOLLlHZf/i4+U3DMjOw5v12RIEKUwdQYAAAAASUVORK5CYII=",
@@ -294,7 +348,9 @@
       "pixelsValidos": 105,
       "peso": 25,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "266-ece9f51a",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGRJREFUOI3lk8EOwCAIQ6n//8/dyUSXimTIYbFHbeEh0eyXIskTnjplCFsJkersUUY8pgwqEPHUEXoUUbLtUkgSAKJEU8Ee6AU8GreJGil9n/lKy+yO5LM/8wRQh2NQhl5Lu1wP4TencNfpdQ8AAAAASUVORK5CYII=",
@@ -304,7 +360,9 @@
       "pixelsValidos": 55,
       "peso": 8,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "250-30ad86c2",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIRJREFUOI2tlEsSwCAIQ0nvf+d0paMUKh+zZPTJJwgREZIUJQDQsYhAkgBgQSvgedgDVqBTXKTjUcZzNSMP2NEHqLMb5WbK3rRe1P1sQa3hRKC/zR8e9WDW8I7TzBo/ZI9jmQs07Lco9JoPx4OpjYjYJr1iLdtUoOVPwLVRFehBW0AL+gJ/knvKi987+AAAAABJRU5ErkJggg==",
@@ -314,7 +372,9 @@
       "pixelsValidos": 117,
       "peso": 28,
       "revelacaoFixaVigesima": true,
-      "revelacaoFixaVigesimaQuinta": false
+      "revelacaoFixaVigesimaQuinta": false,
+      "id": "294-3153cf06",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAEpJREFUOI1jYBhxgBHG+P///38MSUZGRgwdBNQyUduFI9BAqgOssYgM0GMUV8wTNBBb0iDG4MEfKVQ3kIWQAvSwIhS2gz8djkAAAMY2FBiza902AAAAAElFTkSuQmCC",
@@ -324,7 +384,9 @@
       "pixelsValidos": 94,
       "peso": 21,
       "revelacaoFixaVigesimaQuinta": false,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "214-91a88777",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAINJREFUOI2t1NsSwBAMBNCs6f//cvrSMcrKjbyWY0kRSZSqqjem3cRERFCBAGznmaCXisEUjG6PwQuYxWb0SsIRbQzAVyXUG8AWs3bQIp2c01rpwz92FA2DXrIfWO3qFrxZHcym3N1xsI/WWVkLA8BjTRrh9PN12hh6l08fhgXMwuysX6pbVB/uAzDPAAAAAElFTkSuQmCC",
@@ -334,7 +396,9 @@
       "pixelsValidos": 190,
       "peso": 52,
       "revelacaoFixaVigesimaQuinta": false,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "290-ff34e658",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG9JREFUOI3l00EOwCAIBMDdpv//Mp5sGgJSwPQiRw0jggJ/hohINufaiQHAvQuawSpGkuZ6tyoNs3tFDbcr1Gi5h59AC80eak7qnehN04Pdh+1B0f4yaRVehWmw3MMM8mDZhkcY5k8hWf4x0fAOiAH+FEgBnnav/wAAAABJRU5ErkJggg==",
@@ -344,7 +408,9 @@
       "pixelsValidos": 163,
       "peso": 43,
       "revelacaoFixaVigesimaQuinta": false,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "266-8e221ef4",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG1JREFUOI3VkkEOgDAIBF3j/788XiTB2ipENDon0jQDbCuAqZJKIcBcJTO+L1ysuJulJO2E/jCLH+ZHGRrZLNuYDsLepRG95s+vfNbdM9oiNKE2IncvhSYCiEjDGZZNmOV9oX/tyKcPP0pbj1gBwkMsNLJecfkAAAAASUVORK5CYII=",
@@ -354,7 +420,9 @@
       "pixelsValidos": 175,
       "peso": 47,
       "revelacaoFixaVigesimaQuinta": false,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "262-9efbb3d9",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAIZJREFUOI3NVFsKwDAIM2P3v3L2Jbjio0oH809ro9WkkMJI0osDQHX3BaLWLTRP3CncAYvu3tZpzaVCPmEkeZ0CU/s/oMihOSrGNx2K02XUtRe3MYQHAEjSclP9FdTmuES2RO9+DqEyskVlikql5oFW8iy1u861yk9pM+Fni4c7BUZLkeT5D1l7f8hnKsIiAAAAAElFTkSuQmCC",
@@ -365,7 +433,9 @@
       "tamanho": 20,
       "peso": 18,
       "revelacaoFixaVigesimaQuinta": true,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "294-1d517880",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAKRJREFUSInNlkESgCAIRaXp/lemTTgOgX7QrL9TgScSaSkbRKghM/PDmQjyHxpZwaMwdxEJjsLMyQygBzqywUJgPTGTRQ2qstmfyYosauAmm7O3GIH2/Mzj4lt0Cw3uya1J6+x+/0QkmwlDLCc9J+NUJrPFt/zdmqwClEgzyvl7Y22bgkQ0hMyC/vODFL1+n2RAvX759vpFQUjHw68VDUNfKtt0AaKbZDNVqpktAAAAAElFTkSuQmCC",
@@ -375,7 +445,9 @@
       "pixelsValidos": 270,
       "tamanho": 25,
       "peso": 78,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "334-efb950c7",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAGlJREFUOI3FlEESwCAIA43T/3+ZXuRU2mii05x1DRBEREQjAgB2JnXtAn0CFVCqqxeXgDN9pUAMudCHQ6d/1Ink0umXrCOP/lbJcrCZUykiCa1ya61e5VYO8Vvp1lZU0O2/jTUUGzgT7htoF0P14uTsRAAAAABJRU5ErkJggg==",
@@ -385,7 +457,9 @@
       "pixelsValidos": 90,
       "tamanho": 20,
       "peso": 20,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "258-6f3ed063",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAJ9JREFUSIntVUEOwCAIE7P/f5ld1DgFLJN4WNaTCrQrRpbSV0BIEjOzSkC05DATLHKPmBjwkCNi08GOgCb02EQISEI5itQUrItIF428uDnnpHcxXhri0KohIspjMhdoBJLAquZIuy7py7TkPuZx22D1XouhNVkLSGfcAa1JnhcvtQTNn+5Ew9bQjCRrpNaAjBCCRv1bMfdPyyMGv5EfKG596X/31McGHQAAAABJRU5ErkJggg==",
@@ -395,7 +469,9 @@
       "pixelsValidos": 281,
       "tamanho": 25,
       "peso": 82,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "330-96291978",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAJVJREFUSIntlsEKwDAIQ+vo//9ydhIcqBixY4d56VZiXu2KnSwiAECfRUSY3JK5BURzY+YdzVhiOWdiC0KPsf2NPKfNPZicOpaPxduXE98EALYVaCUqYirLcraXwMAqGhdSgTHVppAIVjXXuKpCa8yeQgrSjR/yPchaZDthdO2WP3ZTZsJsfuwafuWHwo5Vc6o9dHvXDc0b/2BADdqNAAAAAElFTkSuQmCC",
@@ -405,7 +481,9 @@
       "pixelsValidos": 106,
       "tamanho": 25,
       "peso": 25,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "314-75e66619",
+      "desbloqueiaFabrica": true
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAJRJREFUSIntVcEWgCAIa/3/P9Mle8oDGkZeakc32VSobVsAeISIyCUCHunMxX5jVIDV7V7CKNmsboBOaCXO6MKTVOE3qTXxHpPlKZMKhCZWizZEOg164lmkJ74KHzLBiSxHmwBAawJdLOJSJncF2E88PSc6tcW5YSxhfxUZ6H0t0JJhHBaiK2GLW81APVxkNvV/fwMH4bB4Fn5pj9cAAAAASUVORK5CYII=",
@@ -415,7 +493,9 @@
       "pixelsValidos": 220,
       "tamanho": 25,
       "peso": 62,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "314-2fbccd33",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAJBJREFUSInNVVsOgCAMo8b7X3l+kSwTWDceoX+obdeKWEoQIiJRTsogavRsmygDO/3y2nqCrNEddXnTTtfGCqSNosSwUXYymjfbsctftfetztktvPoL1nrnkuw6vqvukST3mWR/Wj+B0X1tkj44e2SbYJSopfHqBQC0yPW6BQCwz9KYfiesQW89ghuNEfMq+gCW6Ldw0vvZfgAAAABJRU5ErkJggg==",
@@ -425,7 +505,9 @@
       "pixelsValidos": 76,
       "tamanho": 25,
       "peso": 15,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "310-fb3dd865",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAI1JREFUSIntVcsOgCAMs8b//+V5IiFzj+IWD2pvwNYy9gAbCRERvQcArH9KbglkZ0sCHXZ76RZVrD5DZP9IJL9IH7pK+NKxs8NKR9N+5e7NeLoEXL5uAc37nhL+qMhI5O1CyRznX5D5EcNesQ51BFFEFscxL8Y40EbemAAA1pZGOSesgLeOkIbGkGVPdALEOKeUT7zOCgAAAABJRU5ErkJggg==",
@@ -435,7 +517,9 @@
       "pixelsValidos": 86,
       "tamanho": 25,
       "peso": 18,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "306-6e2afd91",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAANBJREFUSIntVDsOQzEIM1Hvf2U6tCiEf9Slw/MUBRMDAYAH/wZSZ27sFpafcsXAAMC8/YjIctzjwlfcUIwigUIo5Sq+E1niREQ2IvvYRCDEsoSKbMsp3KK0AIBXVfPmbiQgIiMMmyLEmooEGAlEIkdZqv+5gcsk6J6flbTIbRZpM1jIxx8z0H2szNVAkPDNxA2ZOrPYk8x44L8nPos4y8g+KkHIvRYiBAvvyHfvo3bHZTa36puhqzhOKGse/vCYdb0vOKEtktJOWR9XnIn/gxxvz6CH/Rzq6rMAAAAASUVORK5CYII=",
@@ -445,7 +529,9 @@
       "pixelsValidos": 124,
       "tamanho": 25,
       "peso": 31,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "394-c2dbcdaa",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAFBJREFUOI1jYBgFQw/8////PzY2LsBErGHEGorVQGJcQowauEJiDcSmjoVUlzAyMjLiU49XEpdL8RmKU4KQt3EZijeWyQFUN5DqYTgKBiEAAAR1N+gjIyJBAAAAAElFTkSuQmCC",
@@ -455,7 +541,9 @@
       "pixelsValidos": 60,
       "tamanho": 20,
       "peso": 10,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "222-7b7b967f",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAANNJREFUSInFltEOhTAIQ2Xx/3+Z+zQD3LUri4l7MkJ7mLBMu4Tl7o5iZmY7PU1g5h3YMlDNmYGS+/ciiqLA3d3MjMURaCiAWumyWgBMEAUw81CvEGiwRLTQbpB+RGpNQBWz3USflMNEnTGGheyqegN0I7P46ebo7vqF9HLj6xlBObDxqJoT0CqeIGw0r3DqGWQVhz05ASB9giATBcD0j8npmCqe9z49C+ezsjNKViAdr9YIK8XQEWb3QVzqLQlPvAJS3tdCvrnjlapXq/230oEpo/wDUpL/6FWp8DoAAAAASUVORK5CYII=",
@@ -465,7 +553,9 @@
       "pixelsValidos": 199,
       "tamanho": 25,
       "peso": 55,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "398-e947bff9",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAOdJREFUSInNlkEWwyAIRJ283P/KdBP7xhEQTRdlaZEPMtCgJWZm5p0DQHZv8l8BNF7n7oCuNIMnjplx8GrsGqQDADQALXi995Bf2H9D7LGK730CEEEYnbuq2IawyjgmAxW2DeEq+EyrY9DdksneBUZSv/XCqfXgBP5WMzyXZnAK1mqmnmgzo9+8BLSabqXdVck8swHiNe1trwYIK8QTW/UshHQVZKCoBwr1/C66MICqGVf8J+yj7ymzCBT5ThPvZcLTq3sqMy+ZScLZs2WBZYbWCxIAeJ9VgZHfcgvvzon3n5JCTj8c1D7ybadUtdmW7wAAAABJRU5ErkJggg==",
@@ -475,7 +565,9 @@
       "pixelsValidos": 172,
       "tamanho": 25,
       "peso": 46,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "426-4f0be265",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAALBJREFUSIm9lsESwyAIRMXJ//8yPZGxVmTXdcopBuFBRIg1QNzdM52ZWWW/3bBzzsCWCsZ5AMJmBft5wQJGUNjPoK/FKaACvQ8IYDRc7Z/1se5K5Kj0LCpVxmJ4GMPjoriVRXZP3N2vnEl162UI0lYkCAJozMGjDlcCZaIAIIgKaNFWsjJWAdFaji8jE0BnDZiA/togt/PkNMN0ntwClZNRAVEzPoPtumwVCPQp1P+uD9jcdDyyFSNlAAAAAElFTkSuQmCC",
@@ -485,7 +577,9 @@
       "pixelsValidos": 292,
       "tamanho": 25,
       "peso": 86,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "350-cad7fd33",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAGlJREFUSIntksEOgCAMQ5n//8/1ooYMWwt6Mdm7jZaNZrRWFL8m8gEAXGLEoDvIHr14V88OOOtgIkuhfABA0+OA1Y5Ppl5p6NwfTKxGQvnsIW6j2Q+y9aa8RPagJx9N83bxik+/cFEU6+zt6tdS/21YugAAAABJRU5ErkJggg==",
@@ -495,7 +589,9 @@
       "pixelsValidos": 74,
       "tamanho": 25,
       "peso": 14,
-      "revelacaoFixaVigesima": false
+      "revelacaoFixaVigesima": false,
+      "id": "258-4fd19b19",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAKBJREFUSIm9VEEOgDAIE+P/v4wXlxAERtlYj1hCS5l0KTAz6xoKIqKQsDok3e8R+QPad+c1JtbgCIGGZFYxhEjudicIz1QdZaLr7U40tmeyPKTqJIS1Zy+rqNbipP2dDI4UtM2JXCWcnVRvZZJxd+S6wibkXUQCICdVhEH+yELt7LtE2okegOQDrwsdUBpSuTCzwbuqWSaeiAdRdORXX8ULDSqb31dxxZsAAAAASUVORK5CYII=",
@@ -505,18 +601,9 @@
       "pixelsValidos": 185,
       "tamanho": 25,
       "peso": 51,
-      "revelacaoFixaVigesima": false
-    },
-    {
-      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI2lkkEShDAIBGE/HvLy8bQUQRwTpMqDAk1HoiICIQGsaVVl5fI7gT192wKyRpYrgW8WrOYGNLNXGKvVvJQduwWQlrQYntg99SyGp3YOCZZu+J805/xk6YYAHDbGaFvSi92JEtg5dgnsHJUCY3QtHfhlIXF4eQ9jwc6A8h52Latfg/iYGWLk95zL/TdgBT2A1UAGJiCICC6bMckYNSV4yAAAAABJRU5ErkJggg==",
-      "titulo": "Ovo",
-      "corpo": "Se plantar, nasce uma galinha.",
-      "credito": "- Grydüz",
-      "pixelsValidos": 248,
-      "tamanho": 20,
-      "peso": 71,
       "revelacaoFixaVigesima": false,
-      "revelacaoFixaVigesimaQuinta": false
+      "id": "330-34b1d930",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAH9JREFUOI3tksESgCAIRKEfhz+3Q40ZEbRGt/akA/vAHYl+IeKgpqrBFWC5zhjnswLPVhob+hlmBf1szKqKgrqRJ7a4E1eBiGipAhWzyvLas7/iROSYxvm8058waq0Z1hM5fXOgJHsI5LDGpVAleUGrRXmhb3RAb575DaiAUqUVjpI/B2FL3dwAAAAASUVORK5CYII=",
@@ -525,7 +612,9 @@
       "credito": "- Grydüz",
       "pixelsValidos": 229,
       "tamanho": 25,
-      "peso": 65
+      "peso": 65,
+      "id": "286-b3e4687f",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAFVJREFUOI3tkkEOADAEBG3//2e9iYpKtW41V2uIIGoyIKgx8xJFFI5cRnSi82uuSOt0QAakXcEAmGYAWZE02oVfuNzCZVSJil1l94K8Ruqhdpmm+ZEJ3IYkCCihxG0AAAAASUVORK5CYII=",
@@ -534,7 +623,9 @@
       "credito": "- Grydüz",
       "pixelsValidos": 203,
       "tamanho": 25,
-      "peso": 57
+      "peso": 57,
+      "id": "230-9d306c4d",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAEJJREFUOI3t0kEKACAIRFGPPjf/7UIiMoVaOXsfM6ABgCQrBJcKIamJP8SltydSlRai8iSTiFYdiWhVKk28JNL3nhikMyggWZszBAAAAABJRU5ErkJggg==",
@@ -543,7 +634,9 @@
       "credito": "- Grydüz",
       "pixelsValidos": 118,
       "tamanho": 20,
-      "peso": 29
+      "peso": 29,
+      "id": "206-9f4ecd10",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAEhJREFUOI3t0LEVwDAIQ0ETezBtBkzGaKRKej1cStXRUPzd3WYGAEBVTXwyMyLWt4mfdW83fx13/4+h1YuzenFWL87qxVm9OL9G8JddqppYugAAAABJRU5ErkJggg==",
@@ -552,7 +645,9 @@
       "credito": "- Grydüz",
       "pixelsValidos": 301,
       "tamanho": 25,
-      "peso": 89
+      "peso": 89,
+      "id": "214-41bea69e",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAKRJREFUOI3VlcESgCAIRIXp/3+ZDk66FWwMemlPFc9VxFDaJTNrIBFpgSJS3DCxI6REYdeOk4LhMbL2Ud0lkM0ipAZ8RTu9jvFkZvnUcNQE3OpgTR71ITPp505n1B0UX1aM5rl/C3NMmh4JJuseehWyvp0JwpEfc4Q0Y8Q1xuqiEdr5fYLPj9h3n+hQF1/RH/rE9MJ0eGoRubXfE6hyD7lQ4X48AdV/dSuMB5CwAAAAAElFTkSuQmCC",
@@ -561,7 +656,9 @@
       "credito": "- Grydüz",
       "pixelsValidos": 336,
       "tamanho": 25,
-      "peso": 100
+      "peso": 100,
+      "id": "334-338bf78c",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAKhJREFUOI2tlEEWAyEIQ4eePDe3i/Y5dCARrCxFPgGU6yIGYPwaAHZZWQRt4iZoRnp0D5fGeFyPlSbfkcYyL6W96nqXZkya2dPl5UQv1WVmj75sPi6m9N9HO0V51jHQyZ90ANFg6XhR4CewDRK6vueita1+jTHWP7Y4x5ulJ13ZXzdLgCKOeasssb9mGlWjWK1xfQNItrsXIirNB5LiKts1FxFv0LZxewN4NCHZ7tZtUwAAAABJRU5ErkJggg==",
@@ -570,7 +667,9 @@
       "credito": "- Grydüz",
       "pixelsValidos": 221,
       "tamanho": 25,
-      "peso": 62
+      "peso": 62,
+      "id": "342-8eea6130",
+      "desbloqueiaFabrica": false
     },
     {
       "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAGRJREFUOI3lkcEOwCAIQ4Xs/3+ZHZYZqLR6t6f5RmOLY9wny4eIKP/MVj5hUZ6IX5lnSJ1iFIjTPl28D06/qyY7PSx8uy0MAs7VI0J56zwsQhd2or1ZdHY2x77LOsQN8KrAL9ULQ+hW4QiLZMkAAAAASUVORK5CYII=",
@@ -579,7 +678,174 @@
       "credito": "- Grydüz",
       "pixelsValidos": 84,
       "tamanho": 20,
-      "peso": 18
+      "peso": 18,
+      "id": "250-cd4e6c4c",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAG5JREFUOI3tlEEKwDAIBGPpw/Xl20OhBOumIjk0pXPIIcGJqNjaMqhq8nQIcyW/fHAByLhEfOyWCXOYWXhfcTF+1yTXveXs8mJnD+eU9cEAxqNHXb0xyXK1/5Ar7iPbBGNm7q8gr1pStF6FZf9iDthvLTTTVD93AAAAAElFTkSuQmCC",
+      "titulo": "Pacotinho",
+      "corpo": "O verdadeiro produto é a expectativa.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 255,
+      "tamanho": 25,
+      "peso": 74,
+      "id": "262-221520c8",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAIlJREFUOI2lU0EOwCAIWxf//2V32EKwFNCMkyvUdiXiymvO+R4AyAGNGo2n11sEOWNG/l3MtaZYeekBhvizfabKMiQCF3IbL1k4/udUOZZ5kStAnCt8Ev7LNiv7qLRVNzCoQXsmPiG8qmJJcQDRobXb5zFir34Yvo7TZtv7UpSIsL1D+8BWtsj/AYbZSybo+T2kAAAAAElFTkSuQmCC",
+      "titulo": "Jump Scare",
+      "corpo": "Bu!",
+      "credito": "- Grydüz",
+      "pixelsValidos": 214,
+      "tamanho": 20,
+      "peso": 60,
+      "id": "298-402a7e1a",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAGhJREFUOI3dksEKwCAMQ5Ph//9yd1BHJ66aDnZYbkKfCW0IwMygiyRycEWOhOclGZ7EXCa3Lj9cMlZdi9hxokfnnROMsHS2W2z14PQkyZivA61bX5fkBzD9I174sOq3zpN6+r81WCrZCcJsPwXO61hpAAAAAElFTkSuQmCC",
+      "titulo": "Suco de Muu",
+      "corpo": "Extraído de Muus fêmeas. Os Muus machos costumam ser mais agressivos.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 188,
+      "tamanho": 20,
+      "peso": 52,
+      "id": "254-5e442bf5",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAGNJREFUOI3FUEEKwDAMasL+/2V3GT0Y4wql1FOIGoxj3ELMCcC3ipDSKggiOr8UpDxJ0k6QdKzLLAXpDT+HKkEhTZFZvDqIXArzOh7DUecizoqza3Qr9pbZAYB/+17sYz+fxQtaWCom0myi6gAAAABJRU5ErkJggg==",
+      "titulo": "Áries",
+      "corpo": "Curiosamente, nenhum carneiro consultado sabia seu próprio signo.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 82,
+      "tamanho": 20,
+      "peso": 17,
+      "id": "250-8cf59c83",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAJ5JREFUOI3NVMsOwCAMGs3+/5fZwaRx2uLrsHFUpIWRXdffQfLwlZ3INfw7vAawpFIAwQgVBcd6thiuQ2gnO7sMDLdoOKnWzApZmuleM1B7bVSslsO2Sq9ojZDPARDm4uf1bVGwuHVZunmHSdrL8KjuQjp2MZld/1b1fhWxqazZ2fl4LwC1X5I60IFHlxsKKWRfYLPVp/8c/Xjf5pd4ADY4YxW2h7BhAAAAAElFTkSuQmCC",
+      "titulo": "Muu",
+      "corpo": "Melhor amigo dos alienígenas.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 209,
+      "tamanho": 25,
+      "peso": 59,
+      "id": "326-1707a169",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAHhJREFUOI3FktsOgDAIQ4fx/38ZXxYv0ANLNJGnBVoKdGO8CDtf7j5TZhKaARYKxJcABN35NNQW14CZZSmSs1oYuCFLcZncqWutOTuuMOkQIkuCucWnVklQ4d9DtjhSrqLPK/EfOQatLfNaOeDQ+ZZ5QdtPIluQzwd9cEsIq0ngewAAAABJRU5ErkJggg==",
+      "titulo": "Touro",
+      "corpo": "Não há registros de touros que tenham nascido adultos.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 102,
+      "tamanho": 20,
+      "peso": 24,
+      "id": "278-893d95ad",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAG5JREFUOI3NUkESACEIyqb/f9m97RSgWZddbgmYGa19BZNVd0edCSWW2Ja0WA6zc9ZF9bFt/1Z4qF4cWMo6cHIxEYXmI/zHnKxNJEfSvBtJZQnj74Wmo/7D3MjC9wTxlCPcQIe25EzG3jov7lvwAPPPORcr/zR1AAAAAElFTkSuQmCC",
+      "titulo": "Libra",
+      "corpo": "Estudos indicam que o lado mais pesado tende a pesar mais.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 132,
+      "tamanho": 20,
+      "peso": 33,
+      "id": "262-258a7b74",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAF1JREFUOI3tkzsOwDAIQzHK/a/sbi5VKSTNGg8RnzxgALMdkST55aYRyfVDb208YABKA5CbRvrJ54f3qmqnAx+41VgF4pK6mb1XvziGmCovJmsI4Lb/DRxLLPCRuQCgH03xq7rwfwAAAABJRU5ErkJggg==",
+      "titulo": "Escorpião",
+      "corpo": "Escorpiões que não nascem entre 23/10 e 21/11 continuam sendo escorpiões.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 121,
+      "tamanho": 20,
+      "peso": 30,
+      "id": "242-470380d6",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAGlJREFUOI3lk8EOgDAIQ1v//5/rgYSQCRP0ZOQ0mr1BOgBehiRJVZoqFowquaZGLkpe3O/5+arcd95UjvyxXvwLNueewP6LY1iSj8oYjkP2LbfNMJIlnC9QIAEwqhXQWswNGXdzQG5aOAGf8WjQYk4aIQAAAABJRU5ErkJggg==",
+      "titulo": "Virgem",
+      "corpo": "A astrologia, diferentemente da indústria de azeites, não distingue virgens de extravirgens.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 129,
+      "tamanho": 20,
+      "peso": 32,
+      "id": "258-b12bad32",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAG1JREFUOI2t00sSwCAIA1Dx/ndOF3UsDiXBWpbqm4if1g7KsgkAQpp1Mvc9WW6HJXN5VxVP6dsp4VdZwpnUmEiBuRwYQDxJKZdk77mcgxZXVzIXHN/A9vOsZ/6Q3LNM+SVHMpE8/7kqv67Y81FdypBCG37ReQ4AAAAASUVORK5CYII=",
+      "titulo": "Sagitário",
+      "corpo": "Até onde sabemos, nenhum centauro precisou aprender a andar a cavalo.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 104,
+      "tamanho": 20,
+      "peso": 24,
+      "id": "262-ce88f462",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAIJJREFUOI3FUlsOgDAIo4v3vzJ+zCiwwoiJsX905VUm8hewUqrKpYhiF2dpWQnQtLVJ0EwBLDupGdJ8W+USqGrovDIpqK6TfLTKs4VFZNA+NARgTXHPNxUWbjmiBsUUlnx2Lm6TYXRE2Sxje9VgkrOdULu/6b5npigGcZ07JV44+hlOjZF9yEi1sS4AAAAASUVORK5CYII=",
+      "titulo": "Câncer",
+      "corpo": "Apesar da apropriação de sua imagem, os caranguejos são sub-representados no cenário de composição musical do Manguebeat.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 112,
+      "tamanho": 20,
+      "peso": 27,
+      "id": "290-9219a37f",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAIBJREFUOI2lk0sSwCAIQ0mn979yurDjqKQaLStGfAQ/QUREBMmSAAg70JID367LphdJALlWyFoaBESQLJtqkkudsnW4jxBwHfgE/mp3CO8pm6/dwZKZPNLG2Ln17WySUwDYUM5/zroYaRsLlrZ5p/A1c5cZvDT52m4TAeF7k/wbDxqKURCUNm1eAAAAAElFTkSuQmCC",
+      "titulo": "Capricórnio",
+      "corpo": "A presença de escamas é relativamente incomum entre os caprinos.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 125,
+      "tamanho": 20,
+      "peso": 31,
+      "id": "286-9292e80e",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAH9JREFUOI21U0EOwCAIG8b/f5ndCNJSo8s4KdBSINgjzd3jbWYlWv8UtgASBQcHMqeicwjNRSfKJuBOMCa0lbEOOpXsrf0Dpp0X59wChJE1LmG555kD4RUSMt1AJN0TpTub9s2euy5G8OUMbGRzkoUe56wOQw/sk7k76esIX6S9Np1IIsUbLVQAAAAASUVORK5CYII=",
+      "titulo": "Leão",
+      "corpo": "Apesar da elevada similaridade genética entre gatos domésticos e leões, 0% dos gatos domésticos são leões.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 116,
+      "tamanho": 20,
+      "peso": 28,
+      "id": "286-984fa2e3",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAADNJREFUOI1jYBgFFIH///8TL8KIXZSRkRgRJrgQRBRZEUERFrhhcCEiRagNRgNsFFAXAABimFnrLwkRoAAAAABJRU5ErkJggg==",
+      "titulo": "Aquário",
+      "corpo": "Um aquário vazio continua sendo um aquário, embora apresente certas limitações do ponto de vista dos peixes.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 66,
+      "tamanho": 20,
+      "peso": 12,
+      "id": "186-a7653c8d",
+      "desbloqueiaFabrica": false
+    },
+    {
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAG5JREFUOI3VlMEOwCAIQ8v+/5+7wxJUVpTNXcax8NJqRAAAQJIkCqUnK3yYOe7tCRmUBpvZOvQ4Fp0zcykKuF4xqjv08aS467wdu/g8IulneMpf4I8vzCuLl7W+ji03RIoNrn8GqfNkMdPWu2/oBAyJTfrmee6WAAAAAElFTkSuQmCC",
+      "titulo": "Peixes",
+      "corpo": "Peixes não são solúveis em água.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 130,
+      "tamanho": 20,
+      "peso": 33,
+      "id": "262-2c5a5784",
+      "desbloqueiaFabrica": false
     }
   ],
   "dialogosSegundaImagem": [
@@ -1034,7 +1300,7 @@
       "desbloqueiaApos": "expansao-obras-25",
       "desbloqueiaApos2": "",
       "nome": "Misturador",
-      "descricao": "Permite misturar ■ e ■.",
+      "descricao": "Desbloqueia novo bloco para fábrica que permite misturar ■ com ■.",
       "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAYAAADE6YVjAAAAAXNSR0IArs4c6QAAAKBJREFUSIm9VEEOgDAIE+P/v4wXlxAERtlYj1hCS5l0KTAz6xoKIqKQsDok3e8R+QPad+c1JtbgCIGGZFYxhEjudicIz1QdZaLr7U40tmeyPKTqJIS1Zy+rqNbipP2dDI4UtM2JXCWcnVRvZZJxd+S6wibkXUQCICdVhEH+yELt7LtE2okegOQDrwsdUBpSuTCzwbuqWSaeiAdRdORXX8ULDSqb31dxxZsAAAAASUVORK5CYII=",
       "preco": 1500,
       "efeito": "misturarCores",
@@ -1211,11 +1477,9 @@
     "Espadas": "Spades",
     "Quem deu esse nome claramente nunca viu uma espada.": "A heart with a tail.",
     "Fábrica": "Factory",
-    "Produz 1 ■ a cada 5 segundos.": "Produces 1 ■ every 5 seconds.",
     "Esteira": "Conveyor",
     "Transporta ■.": "Transports ■.",
     "Buraco": "Hole",
-    "Recolhe ■.": "\nCollects ■.",
     "OBRAS": "ARTWORKS",
     "MINHAS OBRAS": "MY ARTWORKS",
     "PUBLICAR": "PUBLISH",
@@ -1236,9 +1500,6 @@
     "CANCELAR": "CANCEL",
     "Obras próprias reveladas": "Own artworks revealed",
     "FÁBRICA": "FACTORY",
-    "Produz moedas para as esteiras.": "Produces coins.",
-    "Transporta moedas pelo tabuleiro.": "Transports coins across the board.",
-    "Recolhe as moedas e adiciona ao saldo.": "Collects coins and adds them to the balance.",
     "EDITAR FÁBRICA": "EDIT FACTORY",
     "CONCLUIR EDIÇÃO": "FINISH EDITING",
     "ÁRVORE DE HABILIDADES": "SKILL TREE",
@@ -1266,11 +1527,7 @@
     "Óculos": "Glasses",
     "Misturador": "Mixer",
     "Não se engane, apesar de parecer um liquidificador, ele não liquidifica nada. Só mistura mesmo.": "Don't be fooled, despite looking like a blender, it doesn't blend anything. It just mixes.",
-    "Ovo": "Egg",
-    "Se plantar, nasce uma galinha.": "If you plant it, a chicken will grow.",
     "Revela <x> pixel extra a cada clique.": "Reveals <x> extra pixels per click.",
-    "Permite misturar ■ e ■.": "Enables mixing ■ and ■.",
-    "Mixtura ■ com ■.": "Mixes ■ and ■.",
     "Você deixou elas com raiva.": "You've made them angry.",
     "Relâmpago": "Lightning",
     "Só não as deixe bravas.": "Just don't make them angry.",
@@ -1285,7 +1542,41 @@
     "Falta entrar o bíscele e o monóscele.": "The biskelion and monoskelion have yet to make an appearance.",
     "Tríscele": "Triskelion",
     "O primeiro casamento entre letras já registrado. Foram feitas uma para a outra.": "The first recorded marriage between letters. They were made for each other.",
-    "æ": "æ"
+    "æ": "æ",
+    "O verdadeiro produto é a expectativa.": "The real product is anticipation.",
+    "Pacotinho": "Booster Pack",
+    "Jump Scare": "Jump Scare",
+    "Bu!": "Boo!",
+    "Suco de Muu": "Moo Juice",
+    "Extraído de Muus fêmeas. Os Muus machos costumam ser mais agressivos.": "Extracted from female Moos. Male Moos tend to be more aggressive.",
+    "Áries": "Aries",
+    "Curiosamente, nenhum carneiro consultado sabia seu próprio signo.": "Curiously, none of the rams surveyed knew their own zodiac sign.",
+    "Mistura ■ com ■.\n(Necessita de uma esteira na saída para funcionar.)\n(Os ■ podem ser inseridos por qualquer lado, exceto pela saída.)": "Mixes ■ with ■.\n(Requires a conveyor belt at the output to operate.)\n(■ can be fed in from any side except the output.)",
+    "Recolhe ■.\n(Os ■ podem ser inseridos por qualquer lado)": "Collects ■.\n(■ can be fed in from any side)",
+    "Desbloqueia novo bloco para fábrica que permite misturar ■ com ■.": "Unlocks a new factory block that mixes ■ with ■.",
+    "Produz 1 ■ a cada 5 segundos.\n(Necessita de uma esteira na saída para funcionar.)": "Produces 1 ■ every 5 seconds.\n(Requires a conveyor belt at the output to operate.)",
+    "Muu": "Moo",
+    "Melhor amigo dos alienígenas.": "Alien's best friend.",
+    "Touro": "Taurus",
+    "Não há registros de touros que tenham nascido adultos.": "There are no records of bulls being born as adults.",
+    "Libra": "Libra",
+    "Estudos indicam que o lado mais pesado tende a pesar mais.": "Studies suggest that the heavier side tends to weigh more.",
+    "Escorpiões que não nascem entre 23/10 e 21/11 continuam sendo escorpiões.": "Scorpions not born between October 23 and November 21 are still scorpions.",
+    "Escorpião": "Scorpio",
+    "Virgem": "Virgo",
+    "A astrologia, diferentemente da indústria de azeites, não distingue virgens de extravirgens.": "Unlike the olive oil industry, astrology makes no distinction between virgin and extra virgin.",
+    "Sagitário": "Sagittarius",
+    "Até onde sabemos, nenhum centauro precisou aprender a andar a cavalo.": "As far as we know, no centaur has ever had to learn how to ride a horse.",
+    "Apesar da apropriação de sua imagem, os caranguejos são sub-representados no cenário de composição musical do Manguebeat.": "There is no fishing activity in the constellation of Cancer.",
+    "Câncer": "Cancer",
+    "A presença de escamas é relativamente incomum entre os caprinos.": "The presence of scales is relatively uncommon among goats.",
+    "Capricórnio": "Capricorn",
+    "Leão": "Leo",
+    "Apesar da elevada similaridade genética entre gatos domésticos e leões, 0% dos gatos domésticos são leões.": "Despite their high genetic similarity to lions, 0% of domestic cats are lions.",
+    "Um aquário vazio continua sendo um aquário, embora apresente certas limitações do ponto de vista dos peixes.": "An empty aquarium is still an aquarium, although it presents certain limitations from a fish's perspective.",
+    "Aquário": "Aquarius",
+    "Peixes não são solúveis em água.": "fish are not soluble in water.",
+    "Peixes": "Pisces"
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {
@@ -1460,7 +1751,7 @@
   "blocosFabrica": {
     "fabrica": {
       "nome": "Fábrica",
-      "descricao": "Produz 1 ■ a cada 5 segundos.",
+      "descricao": "Produz 1 ■ a cada 5 segundos.\n(Necessita de uma esteira na saída para funcionar.)\n",
       "preco": 1000
     },
     "esteira": {
@@ -1470,13 +1761,13 @@
     },
     "buraco": {
       "nome": "Buraco",
-      "descricao": "Recolhe ■.",
+      "descricao": "Recolhe ■.\n(Os ■ podem ser inseridos por qualquer lado)",
       "preco": 2000
     },
     "misturador": {
       "nome": "Misturador",
-      "descricao": "Mixtura ■ com ■.",
-      "preco": 0
+      "descricao": "Mistura ■ com ■.\n(Necessita de uma esteira na saída para funcionar.)\n(Os ■ podem ser inseridos por qualquer lado, exceto pela saída.)",
+      "preco": 1000
     }
   }
 }

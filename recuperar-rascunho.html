@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Et Cetera — Recuperar rascunho</title>
+<style>
+body { background:#000;color:#fff;font:16px/1.5 monospace;max-width:720px;margin:32px auto;padding:16px }
+button { background:#000;color:#fff;border:2px solid #fff;padding:10px;margin:4px;cursor:pointer;font:inherit }
+article { border:2px solid #fff;padding:12px;margin:12px 0;overflow-wrap:anywhere }
+</style>
+<h1>Recuperar rascunho</h1>
+<p>Abra esta página na mesma origem do editor. Ela consulta os rascunhos sem modificá-los.</p>
+<main id="lista"></main>
+<p id="status" role="status"></p>
+<script>
+const lista=document.getElementById('lista'),status=document.getElementById('status');
+const chaves=['et_cetera_config_editor_local_anterior','et_cetera_config_editor_local','pixelmania_config_editor_local_anterior','pixelmania_config_editor_local'];
+function baixar(chave,texto){
+ const url=URL.createObjectURL(new Blob([texto],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=chave+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function restaurar(texto){
+ await new Promise((resolve,reject)=>{
+  const pedido=indexedDB.open('etCeteraRecuperacao',1);
+  pedido.onupgradeneeded=()=>pedido.result.createObjectStore('rascunhos');
+  pedido.onerror=()=>reject(pedido.error);
+  pedido.onsuccess=()=>{
+   const db=pedido.result,tx=db.transaction('rascunhos','readwrite');
+   tx.objectStore('rascunhos').put(texto,'recuperado');
+   tx.oncomplete=()=>{db.close();resolve()};
+   tx.onerror=()=>{db.close();reject(tx.error)};
+  };
+ });
+ location.href='./editor.html?recuperar=1';
+}
+for(const chave of chaves){
+ try{
+  const texto=localStorage.getItem(chave);if(!texto)continue;
+  const dados=JSON.parse(texto);if(!dados||!Array.isArray(dados.imagensColecao))continue;
+  const artigo=document.createElement('article'),p=document.createElement('p');
+  p.textContent=chave+' — '+dados.imagensColecao.length+' obras, '+(dados.itensCompraMercado||[]).length+' itens';
+  const nomes=document.createElement('p');nomes.textContent=dados.imagensColecao.map(o=>o?.titulo||'(sem título)').join(', ');
+  const botao=document.createElement('button');botao.textContent='Baixar cópia JSON';botao.onclick=()=>baixar(chave,texto);
+  const recuperar=document.createElement('button');recuperar.textContent='Restaurar no editor';
+  recuperar.onclick=async()=>{recuperar.disabled=true;try{await restaurar(texto)}catch(e){status.textContent='Falha ao restaurar: '+e.message}finally{recuperar.disabled=false}};
+  artigo.append(p,nomes,botao,recuperar);lista.append(artigo);
+ }catch(e){status.textContent='Não foi possível ler uma das chaves: '+e.message}
+}
+if(!lista.children.length)status.textContent='Nenhum rascunho encontrado nesta origem e neste navegador.';
+</script>
+</html>

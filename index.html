@@ -40,6 +40,7 @@
     overflow-wrap: anywhere;
 }
 #tooltip-fabrica span { display: block; }
+#tooltip-fabrica .descricao-bloco { white-space: pre-wrap; overflow-wrap: anywhere; }
 #tooltip-fabrica .moeda-preta-misturador { display: inline-block; margin: 0; }
 .moeda-preta-misturador {
     display: inline-block;
@@ -51,6 +52,22 @@
     transform: translateY(-0.12em);
 }
 #tooltip-fabrica[hidden] { display: none; }
+#instrucao-arrastar-fabrica {
+    position: fixed;
+    z-index: 70;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 12px;
+    border: 2px solid #fff;
+    background: #000;
+    color: #fff;
+    font: 10px/1.7 "Et Cetera Moeda", "Press Start 2P", cursive;
+    text-align: center;
+    pointer-events: none;
+}
 #tooltip-fabrica span + span { margin-top: 6px; }
 #tooltip-fabrica.com-compra { pointer-events: auto; }
 #tooltip-fabrica .botao-comprar-bloco {
@@ -429,6 +446,11 @@ button, input, textarea, select, option {
 #canvas-pixelart .canvas-pixel.pixel-branco,
 #canvas-pixelart .canvas-pixel.pixel-branco:hover,
 #canvas-pixelart .canvas-pixel.pixel-branco:active { background: #fff !important; border: 0 !important; color: #000 !important; transform: none !important; box-shadow: none !important; }
+#canvas-pixelart .canvas-pixel.pixel-cinza,
+#canvas-pixelart .canvas-pixel.pixel-cinza:hover,
+#canvas-pixelart .canvas-pixel.pixel-cinza:active { background: #808080 !important; border: 0 !important; transform: none !important; box-shadow: none !important; }
+#cor-canvas-cinza { background-color: #808080 !important; }
+#cor-canvas-cinza[hidden] { display: none !important; }
 
 .canvas-paleta { display: flex; justify-content: center; gap: 12px; }
 #seletor-tamanho-tela { display: flex; align-items: center; gap: 10px; color: #fff; font: 10px "Et Cetera Moeda", "Press Start 2P", cursive; }
@@ -524,6 +546,13 @@ button, input, textarea, select, option {
 .canvas-publicacao-acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; width: min(900px, 100%); margin: 24px auto 0; }
 .canvas-publicacao-voltar { position: absolute; top: 20px; left: 24px; }
 @media (max-width: 640px) {
+    #saldo-mercado, #saldo-fabrica, #saldo-tela, #saldo-canvas {
+        justify-content: flex-end;
+        text-align: right;
+        margin-left: auto;
+        margin-right: max(12px, env(safe-area-inset-right));
+        width: fit-content;
+    }
     .canvas-publicacao { padding: 70px 14px max(90px, calc(env(safe-area-inset-bottom) + 78px)); }
     .canvas-publicacao h2 { font-size: 13px; margin-bottom: 16px; }
     .canvas-publicacao-conteudo { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
@@ -1556,7 +1585,51 @@ button, input, textarea, select, option {
     .botao-avanco-dialogo { --botao-layout-transform: translateX(-50%); }
     .confirmacao-limpeza-conteudo p { font-size: clamp(12px, 3.8vw, 18px); }
 }
+@media (max-width: 640px) {
+    #saldo-mercado, #saldo-fabrica, #saldo-tela, #saldo-canvas {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        margin: 8px max(12px, env(safe-area-inset-right)) 0 auto;
+        width: max-content;
+        justify-content: flex-end;
+        text-align: right;
+        z-index: 2;
+    }
+    #estatistica-pixels-mercado, #estatistica-moedas-fabrica {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        margin: 6px max(12px, env(safe-area-inset-right)) 0 auto;
+        text-align: right;
+        z-index: 2;
+    }
+    #cabecalho-mercado, #cabecalho-fabrica, #cabecalho-tela, #cabecalho-canvas {
+        text-align: right;
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-left: 120px;
+    }
+}
+@media (max-width: 640px) {
+    #lista-obras-repetidas, #lista-ofertas-compra-mercado {
+        top: var(--inicio-lista-mercado, 170px);
+    }
+    #cabecalho-galeria {
+        text-align: right;
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-left: 120px;
+    }
+    #contagem-galeria {
+        text-align: right;
+        margin-top: 8px;
+    }
+    #abas-galeria { top: 82px; }
+    #grade-galeria { top: 132px; }
+}
 </style>
+<script src="./pixels-obras.js"></script>
 <script src="./textos-traducao-jogo.js"></script>
 </head>
 
@@ -1656,6 +1729,7 @@ button, input, textarea, select, option {
         <div class="canvas-paleta" role="group" aria-label="Cores disponíveis">
             <button id="cor-canvas-preto" class="botao-base" type="button" aria-label="Preto" title="Preto" aria-pressed="false"></button>
             <button id="cor-canvas-branco" class="botao-base" type="button" aria-label="Branco" title="Branco" aria-pressed="true"></button>
+            <button id="cor-canvas-cinza" class="botao-base" type="button" aria-label="Cinza" title="Cinza" aria-pressed="false" hidden></button>
         </div>
         <div class="canvas-acoes">
             <button id="botao-desfazer-canvas" class="botao-base canvas-desfazer" type="button" aria-label="Desfazer (Ctrl+Z)" title="Desfazer (Ctrl+Z)" disabled><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAG9JREFUOI3l00EOwCAIBMDdpv//Mp5sGgJSwPQiRw0jggJ/hohINufaiQHAvQuawSpGkuZ6tyoNs3tFDbcr1Gi5h59AC80eak7qnehN04Pdh+1B0f4yaRVehWmw3MMM8mDZhkcY5k8hWf4x0fAOiAH+FEgBnnav/wAAAABJRU5ErkJggg==" alt=""></button>
@@ -1695,6 +1769,7 @@ button, input, textarea, select, option {
     </div>
 </div>
 <div id="tooltip-fabrica" role="tooltip" hidden></div>
+<div id="instrucao-arrastar-fabrica" role="status" aria-live="polite" hidden></div>
 <div id="preview-reembolso-fabrica" role="status" aria-live="off" hidden></div>
 <div id="tooltip-item-comprado" role="tooltip"><span class="tooltip-nome"></span><span class="tooltip-descricao"></span></div>
 
@@ -1810,50 +1885,6 @@ function chaveTextoTraduzivel(texto) {
     }
     return valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("en-US").replace(/\s+/g, " ").trim();
 }
-const conteudoPadraoIngles = new Map([
-    ["Ei... Aqui embaixo...", "Hey... Down here..."],
-    ["Eu quero te mostrar uma coisa.", "I want to show you something."],
-    ["Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...", "They wanted to throw this masterpiece away, but I secretly took it and kept it here..."],
-    ["Vou manter outras obras que você encontrar, mas não conte para ninguém, nem para você mesmo!", "I'll keep the other artworks you find, too. Don't tell anyone—not even yourself!"],
-    ["Vou também te dar um prêmio para cada obra nova que você encontrar.", "I'll also give you a reward for every new artwork you find."],
-    ["Tente clicar nas obras para coletar ■ como recompensa.", "Click the artworks to collect ■ as a reward."],
-    ["Descobri que tem maluco que compra suas obras repetidas, então vou guardar elas também....", "I found out that some crazy people buy your duplicate artworks, so I'll keep them too..."],
-    ["Você pode vender as obras por ■ clicando nelas aqui e usar ■ para comprar cositas depois.", "You can sell artworks here by clicking them, then use ■ to buy things."],
-    ["Vou te dar o primeiro item de graça, mas depois você que se vire!", "I'll give you the first item for free, but after that, you're on your own!"],
-    ["Nunca mais você vai poder dizer que nunca te dei nada.", "Now you can never say I didn't give you anything."],
-    ["Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.", "Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin."],
-    ["Aqui você pode publicar a obra que criou na Tela.", "Here you can publish the artwork you created on the Canvas."],
-    ["O Sr. Sorrisa está feliz em te ver.", "Mr. Smiles is happy to see you."],
-    ["Nunca vi imbu ser tão gostoso.", "I've never seen an imbu taste so good."],
-    ["Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.", "He brightens your days whether you like it or not. There's no point hiding; give in."],
-    ["A casa dos Illuminatis, eles estão de olho em nós.", "The Illuminati's home. They're watching us."],
-    ["Ela sempre fala a verdade.", "She always tells the truth."],
-    ["Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.", "In 2024, it was discovered that stars are actually tiny holes in the celestial veil. They are little windows to the afterlife."],
-    ["Famoso pela sua atuação em diversas animações em Flash", "Famous for appearing in many Flash animations."],
-    ["Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.", "For years, mathematicians debated whether any number is smaller than three. As incredible as it may seem, the answer is: yes."],
-    ["É um tabuleiro de xadrez para principiantes.", "It's a chessboard for beginners."],
-    ["É a janela da alma.", "It's the window to the soul."],
-    ["Juntando 8 fatias, você ganha o direito de fazer um pedido!", "Put 8 slices together and you earn the right to make a wish!"],
-    ["O consumo de alimentos com esse símbolo deve ser evitado.", "Avoid eating food marked with this symbol."],
-    ["Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.", "In every case of twins, both were carried by the same person. A fascinating coincidence."],
-    ["Não sei dizer qual face do cubo está na frente... Eu estou com medo.", "I can't tell which face of the cube is in front... I'm scared."],
-    ["Come folhas secas e observa os humanos.", "It eats dry leaves and watches humans."],
-    ["É o Gato Primordial, é primordial pois vem primeiro.", "This is the Primordial Cat. It is primordial because it came first."],
-    ["Gato Primordial", "Primordial Cat"], ["Sr. Sorrisa", "Mr. Smiles"], ["Astro-rei", "Star King"],
-    ["Pirâmide", "Pyramid"], ["Lua", "Moon"], ["Cachorro", "Dog"], ["Estrelas", "Stars"],
-    ["Boneco palito", "Stick Figure"], ["Tabuleiro", "Chessboard"], ["Olho", "Eye"],
-    ["Fatia de pizza", "Pizza Slice"], ["Radioatividade", "Radioactivity"], ["Gêmeos", "Twins"],
-    ["Cubo", "Cube"], ["Carlos Antônio Garibaldi", "Carlos Antônio Garibaldi"], ["Imbu", "Imbu"], ["<3", "<3"],
-    ["Clique poderoso", "Powerful Click"],
-    ["Revela <x> pixel extra a cada clique.", "Reveals <x> extra pixel per click."],
-    ["Segurar o quadrado gera 1 clique por segundo.", "Holding the square generates 1 click per second."],
-    ["Revela +1 pixel automaticamente a cada 5 segundos.", "Automatically reveals +1 pixel every 5 seconds."],
-    ["Pixels por Engrenagem", "Pixels per Gear"],
-    ["Aumenta o valor das obras em 5% por unidade comprada.", "Increases artwork value by 5% per unit purchased."],
-    ["Valor das obras", "Artwork value"],
-    ["\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"", "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\""],
-    ["O primeiro item chama Clique poderoso", "The first item is called Powerful Click"]
-].map(([portugues, ingles]) => [chaveTextoTraduzivel(portugues), ingles]));
 function nivelRomanoItem(nome) {
     const sufixo = String(nome ?? "").trim().match(/\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)$/i)?.[1]?.toUpperCase();
     const valores = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20 };
@@ -1921,7 +1952,7 @@ function traduzirNomeNumeradoItem(texto) {
     )?.[1];
     const traducaoBase = typeof traducaoBaseConfigurada === "string" && traducaoBaseConfigurada.trim()
         ? traducaoBaseConfigurada.trim()
-        : conteudoPadraoIngles.get(chaveBase);
+        : CATALOGO_TRADUCAO_JOGO[nomeBase]?.traducao || "";
     return traducaoBase ? `${traducaoBase} ${partes[2].toUpperCase()}` : "";
 }
 function traduzirConteudo(texto) {
@@ -1939,7 +1970,6 @@ function traduzirConteudo(texto) {
     const chave = chaveTextoTraduzivel(texto);
     const traducaoConfigurada = Object.entries(traducoesConfiguradas).find(([original]) => chaveTextoTraduzivel(original) === chave)?.[1];
     if (typeof traducaoConfigurada === "string" && traducaoConfigurada.trim()) return traducaoConfigurada;
-    if (conteudoPadraoIngles.has(chave)) return conteudoPadraoIngles.get(chave);
     const entradaCatalogo = Object.entries(CATALOGO_TRADUCAO_JOGO).find(([original]) => chaveTextoTraduzivel(original) === chave);
     if (entradaCatalogo?.[1].traducao) return entradaCatalogo[1].traducao;
     if (chave.startsWith("tente clicar nas obras para coletar")) return "Click the artworks to collect ■ as a reward.";
@@ -2076,8 +2106,8 @@ let configuracao = { ...configuracaoPadrao };
 let obrasPublicadasPessoais = [];
 let conteudoImagemAtual = null;
 let sorteiosRealizados = 0;
-let indicesJaSorteados = [];
-let ultimoIndiceSorteado = -1;
+let idsJaSorteados = [];
+let ultimoIdSorteado = null;
 let imagemSegundaNaSessao = null;
 let idSegundaNaSessao = null;
 let imagensJaApresentadas = new Set();
@@ -2170,8 +2200,9 @@ const botaoFabrica = document.getElementById("botao-fabrica");
         const bloco = { ...padroes[tipo], ...configuracao.blocosFabrica?.[tipo] };
         const preco = precoObjetoFabrica(tipo);
         dicaBloco.classList.toggle("com-compra", compraMobile);
-        dicaBloco.replaceChildren(...[traduzirConteudo(bloco.nome), traduzirConteudo(bloco.descricao), preco.toLocaleString(localidadeJogo) + " ■"].map(texto => {
+        dicaBloco.replaceChildren(...[traduzirConteudo(bloco.nome), traduzirConteudo(bloco.descricao), preco.toLocaleString(localidadeJogo) + " ■"].map((texto, indiceLinha) => {
             const linha = document.createElement("span");
+            if (indiceLinha === 1) linha.className = "descricao-bloco";
             if (tipo === "misturador" && texto === traduzirConteudo(bloco.descricao) && texto.includes("■")) {
                 const partes = texto.split("■");
                 linha.append(document.createTextNode(partes[0] + "■" + partes[1]));
@@ -2413,6 +2444,7 @@ const botaoFabrica = document.getElementById("botao-fabrica");
         }
         if (cor === "#808080" && !pixelCinzaJaFabricado) {
             pixelCinzaJaFabricado = true;
+            atualizarPaletaCinza();
             salvarProgressoJogo();
         }
         return true;
@@ -2887,6 +2919,20 @@ const botaoFabrica = document.getElementById("botao-fabrica");
         prepararObjeto(objeto);
         atualizarCurvasAutomaticas();
         ordenarObjetos();
+        if (!instrucaoArrastarFabricaExibida) {
+            instrucaoArrastarFabricaExibida = true;
+            const aviso = document.getElementById("instrucao-arrastar-fabrica");
+            aviso.textContent = idiomaJogo === "en"
+                ? "Drag the block onto the board to place it."
+                : "Arraste o bloco até o tabuleiro para posicioná-lo.";
+            aviso.hidden = false;
+            const dispensar = () => {
+                aviso.hidden = true;
+                objeto.removeEventListener("pointerdown", dispensar);
+            };
+            objeto.addEventListener("pointerdown", dispensar);
+            window.setTimeout(dispensar, 8000);
+        }
         salvarProgressoJogo();
     };
     window.obterLayoutFabrica = () => ({
@@ -3108,6 +3154,7 @@ const saldoMoedasFabrica = document.getElementById("saldo-moedas-fabrica");
 const gradeCanvasPixelArt = document.getElementById("canvas-pixelart");
 const botaoCorCanvasPreto = document.getElementById("cor-canvas-preto");
 const botaoCorCanvasBranco = document.getElementById("cor-canvas-branco");
+const botaoCorCanvasCinza = document.getElementById("cor-canvas-cinza");
 const botaoLimparCanvas = document.getElementById("botao-limpar-canvas");
 const botaoDesfazerCanvas = document.getElementById("botao-desfazer-canvas");
 const confirmacaoLimpezaCanvas = document.getElementById("confirmacao-limpeza-canvas");
@@ -3177,6 +3224,7 @@ let mercadoJaAberto = false;
 let canvasDesbloqueado = false;
 let fabricaJaPressionada = false;
 let pixelCinzaJaFabricado = false;
+let instrucaoArrastarFabricaExibida = false;
 let canvasJaPressionado = false;
 let canvasPrimeiraVisitaConcluida = false;
 let publicarPrimeiraVisitaConcluida = false;
@@ -3215,6 +3263,7 @@ let telaMercadoAtual = "vender";
 let abaGaleriaAtual = "jogo";
 let abaComprarVisitada = false;
 let arvoreMercadoVisitada = false;
+let arvoreMercadoDesbloqueada = false;
 let dialogoArvoreConcluido = false;
 let tipoDialogoMercado = "mercado";
 let indiceDialogoMercado = 0;
@@ -3355,9 +3404,11 @@ function atualizarPixelVisualCanvas(indice) {
     const pixel = gradeCanvasPixelArt.children[indice];
     if (!pixel) return;
     const branco = pixelArtTela[indice] === 1;
+    const cinza = pixelArtTela[indice] === 2;
     pixel.classList.toggle("pixel-branco", branco);
-    pixel.classList.toggle("pixel-preto", !branco);
-    pixel.setAttribute("aria-pressed", String(branco));
+    pixel.classList.toggle("pixel-cinza", cinza);
+    pixel.classList.toggle("pixel-preto", !branco && !cinza);
+    pixel.setAttribute("aria-pressed", String(branco || cinza));
 }
 
 function renderizarPixelArtCanvas() {
@@ -3537,20 +3588,18 @@ function inicializarPixelArtCanvas() {
     renderizarPixelArtCanvas();
 }
 
+function valorPixelTela(cor) {
+    return cor === 2 ? 4 : cor === 1 ? 1 : 0;
+}
+
 function pintarPixelCanvas(indice) {
     if (!Number.isInteger(indice) || indice < 0 || indice >= pixelArtTela.length) return false;
     if (pixelArtTela[indice] === corSelecionadaPixelArt) return false;
-    let variacaoMoedas = 0;
-    if (pixelArtTela[indice] === 0 && corSelecionadaPixelArt === 1) {
-        if (moedasMercado < 1) return false;
-        moedasMercado -= 1;
-        moedasGastasNaAcaoPixelArt++;
-        variacaoMoedas = -1;
-    } else if (pixelArtTela[indice] === 1 && corSelecionadaPixelArt === 0) {
-        moedasMercado += 1;
-        moedasGastasNaAcaoPixelArt--;
-        variacaoMoedas = 1;
-    }
+    if (corSelecionadaPixelArt === 2 && !pixelCinzaJaFabricado) return false;
+    const variacaoMoedas = valorPixelTela(pixelArtTela[indice]) - valorPixelTela(corSelecionadaPixelArt);
+    if (moedasMercado + variacaoMoedas < 0) return false;
+    moedasMercado += variacaoMoedas;
+    moedasGastasNaAcaoPixelArt -= variacaoMoedas;
     if (variacaoMoedas !== 0) {
         atualizarSaldoMoedasExibido();
     }
@@ -3597,9 +3646,17 @@ function desfazerAcaoDesenhoTela() {
 }
 
 function selecionarCorCanvas(cor) {
+    if (cor === 2 && !pixelCinzaJaFabricado) return;
     corSelecionadaPixelArt = cor;
     botaoCorCanvasPreto.setAttribute("aria-pressed", String(cor === 0));
     botaoCorCanvasBranco.setAttribute("aria-pressed", String(cor === 1));
+    botaoCorCanvasCinza.setAttribute("aria-pressed", String(cor === 2));
+}
+function atualizarPaletaCinza() {
+    botaoCorCanvasCinza.hidden = !pixelCinzaJaFabricado;
+    if (!pixelCinzaJaFabricado && corSelecionadaPixelArt === 2) selecionarCorCanvas(1);
+    botaoCorCanvasCinza.title = idiomaJogo === "en" ? "Gray" : "Cinza";
+    botaoCorCanvasCinza.setAttribute("aria-label", botaoCorCanvasCinza.title);
 }
 
 gradeCanvasPixelArt.addEventListener("pointerdown", evento => {
@@ -3677,6 +3734,7 @@ window.addEventListener("pointerup", finalizarTracoPixelArt);
 window.addEventListener("pointercancel", finalizarTracoPixelArt);
 botaoCorCanvasPreto.addEventListener("click", evento => { evento.stopPropagation(); selecionarCorCanvas(0); });
 botaoCorCanvasBranco.addEventListener("click", evento => { evento.stopPropagation(); selecionarCorCanvas(1); });
+botaoCorCanvasCinza.addEventListener("click", evento => { evento.stopPropagation(); selecionarCorCanvas(2); });
 botaoDesfazerCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
     desfazerAcaoDesenhoTela();
@@ -3711,7 +3769,7 @@ document.addEventListener("keydown", evento => {
 botaoConfirmarLimpezaCanvas.addEventListener("click", evento => {
     evento.stopPropagation();
     const desenhoAnterior = pixelArtTela.slice();
-    const moedasDevolvidas = desenhoAnterior.reduce((total, pixel) => total + (pixel === 1 ? 1 : 0), 0);
+    const moedasDevolvidas = desenhoAnterior.reduce((total, pixel) => total + valorPixelTela(pixel), 0);
     pixelArtTela.fill(0);
     if (moedasDevolvidas > 0) {
         moedasMercado += moedasDevolvidas;
@@ -3743,8 +3801,8 @@ function gravarProgressoJogo() {
             versao: 1,
             numeroImagemNaSessao,
             sorteiosRealizados,
-            indicesJaSorteados,
-            ultimoIndiceSorteado,
+            idsJaSorteados,
+            ultimoIdSorteado,
             imagemSegundaId: idSegundaNaSessao || (imagemSegundaNaSessao ? idDaImagem(imagemSegundaNaSessao) : null),
             imagemAtualId: imagemAtualDataURL ? idDaImagemAtual() : null,
             pixelsRevelados: pixelsRevelados.map(({ x, y }) => [x, y]),
@@ -3775,6 +3833,7 @@ function gravarProgressoJogo() {
             telaMercadoAtual,
             abaComprarVisitada,
             arvoreMercadoVisitada,
+            arvoreMercadoDesbloqueada,
             dialogoArvoreConcluido,
             botaoGaleriaDisponivel: botaoGaleria.style.display === "block",
             botaoMercadoDisponivel: botaoMercado.style.display === "block",
@@ -3828,8 +3887,15 @@ function restaurarProgressoJogo() {
         quadradoJaMovidoUmaVez = Boolean(salvo.quadradoJaMovidoUmaVez ?? salvo.jaDeslizou);
         numeroImagemNaSessao = Math.max(1, Number(salvo.numeroImagemNaSessao) || 1);
         sorteiosRealizados = Math.max(0, Number(salvo.sorteiosRealizados) || 0);
-        indicesJaSorteados = Array.isArray(salvo.indicesJaSorteados) ? salvo.indicesJaSorteados.filter(i => Number.isInteger(i) && i >= 0 && i < obras.length) : [];
-        ultimoIndiceSorteado = Number.isInteger(salvo.ultimoIndiceSorteado) ? salvo.ultimoIndiceSorteado : -1;
+        const idDoIndiceAntigo = i => Number.isInteger(i) && obras[i] ? idDaObra(obras[i]) : null;
+        idsJaSorteados = Array.isArray(salvo.idsJaSorteados)
+            ? [...new Set(salvo.idsJaSorteados.map(migrarId).filter(id => obraPorId.has(id)))]
+            : [...new Set((Array.isArray(salvo.indicesJaSorteados) ? salvo.indicesJaSorteados : []).map(idDoIndiceAntigo).filter(Boolean))];
+        ultimoIdSorteado = salvo.ultimoIdSorteado !== undefined
+            ? migrarId(salvo.ultimoIdSorteado)
+            : idDoIndiceAntigo(salvo.ultimoIndiceSorteado);
+        if (!obraPorId.has(ultimoIdSorteado)) ultimoIdSorteado = null;
+        if (!Array.isArray(salvo.idsJaSorteados)) salvarProgressoJogo();
         imagemSegundaNaSessao = imagemDoId(migrarId(salvo.imagemSegundaId));
         idSegundaNaSessao = migrarId(salvo.imagemSegundaId);
         imagensJaApresentadas = new Set((Array.isArray(salvo.imagensJaApresentadas) ? salvo.imagensJaApresentadas : []).map(migrarId).filter(id => obraPorId.has(id)));
@@ -3854,6 +3920,7 @@ function restaurarProgressoJogo() {
         canvasDesbloqueado = obraEspecialDaTelaJaFoiRevelada();
         fabricaJaPressionada = Boolean(salvo.fabricaJaPressionada);
         pixelCinzaJaFabricado = Boolean(salvo.pixelCinzaJaFabricado);
+        atualizarPaletaCinza();
         if (salvo.layoutFabrica) window.restaurarLayoutFabrica?.(salvo.layoutFabrica);
         window.atualizarDesbloqueioMisturador?.();
         canvasJaPressionado = Boolean(salvo.canvasJaPressionado);
@@ -3864,10 +3931,10 @@ function restaurarProgressoJogo() {
         for (const tamanho of [20, 25]) {
             const desenho = salvo.desenhosPorTamanhoTela?.[tamanho];
             if (Array.isArray(desenho) && desenho.length === tamanho * tamanho)
-                desenhosPorTamanhoTela[tamanho] = desenho.map(pixel => Number(pixel) === 1 ? 1 : 0);
+        desenhosPorTamanhoTela[tamanho] = desenho.map(pixel => [1, 2].includes(Number(pixel)) ? Number(pixel) : 0);
         }
         pixelArtTela = Array.isArray(salvo.pixelArtTela) && salvo.pixelArtTela.length === tamanhoTela * tamanhoTela
-            ? salvo.pixelArtTela.map(pixel => Number(pixel) === 1 ? 1 : 0)
+        ? salvo.pixelArtTela.map(pixel => [1, 2].includes(Number(pixel)) ? Number(pixel) : 0)
             : Array(tamanhoTela * tamanhoTela).fill(0);
         inicializarPixelArtCanvas();
         rascunhoPublicacaoCanvas = salvo.rascunhoPublicacaoCanvas && typeof salvo.rascunhoPublicacaoCanvas === "object"
@@ -3896,6 +3963,8 @@ function restaurarProgressoJogo() {
         abaComprarVisitada = Boolean(salvo.abaComprarVisitada);
         arvoreMercadoVisitada = Boolean(salvo.arvoreMercadoVisitada);
         dialogoArvoreConcluido = Boolean(salvo.dialogoArvoreConcluido);
+        arvoreMercadoDesbloqueada = Boolean(salvo.arvoreMercadoDesbloqueada || arvoreMercadoVisitada || dialogoArvoreConcluido || obraAtualDesbloqueiaArvoreFoiDescoberta());
+        if (salvo.arvoreMercadoDesbloqueada === undefined && arvoreMercadoDesbloqueada) salvarProgressoJogo();
         atualizarSaldoMoedasExibido();
 
         if (salvo.botaoGaleriaDisponivel) {
@@ -3924,6 +3993,10 @@ function restaurarProgressoJogo() {
 function registrarObraDescoberta(imagem, id = idDaImagem(imagem)) {
     if (!imagem) return;
     obrasDescobertas.add(id);
+    if (!arvoreMercadoDesbloqueada && configuracao.imagensColecao?.some(obra => obra?.revelacaoFixaVigesimaQuinta && idDaObra(obra) === id)) {
+        arvoreMercadoDesbloqueada = true;
+        salvarProgressoJogo();
+    }
     atualizarEstatisticaPixelsMercado();
 }
 
@@ -3962,39 +4035,15 @@ function obterValorObraMercado(src) {
         return valoresObrasMercado.get(src).then(valorBase => valorBase * (1 + percentualValorizacaoObrasComprado() / 100));
     }
 
-    const calculo = new Promise(resolve => {
-        const imagem = new Image();
-        imagem.onload = function() {
-            try {
-                const canvasContagem = document.createElement("canvas");
-                canvasContagem.width = imagem.naturalWidth;
-                canvasContagem.height = imagem.naturalHeight;
-                const contexto = canvasContagem.getContext("2d", { willReadFrequently: true });
-                contexto.drawImage(imagem, 0, 0, canvasContagem.width, canvasContagem.height);
-                const dados = contexto.getImageData(0, 0, canvasContagem.width, canvasContagem.height).data;
-                let pixelsValidos = 0;
-
-                for (let indice = 0; indice < dados.length; indice += 4) {
-                    const brilho = (dados[indice] + dados[indice + 1] + dados[indice + 2]) / 3;
-                    if (dados[indice + 3] > 0 && brilho > 127) {
-                        const cinzaMisturado = dados[indice] === 128 && dados[indice + 1] === 128 && dados[indice + 2] === 128;
-                        pixelsValidos += cinzaMisturado ? 4 : 1;
-                    }
-                }
-
-                const mediaDimensoes = ((imagem.naturalWidth + imagem.naturalHeight) / 2) / 20;
-                const fatorPixelsValidos = pixelsValidos / 2;
-                const valorSorteio = Math.max(0, Number(configuracao.imagensColecao?.find(obra => obra?.imagem === src)?.peso) || 0);
-                resolve(mediaDimensoes * fatorPixelsValidos + valorSorteio);
-            } catch (erro) {
-                console.warn("Não foi possível calcular o valor da obra.", erro);
-                resolve(0);
-            }
-        };
-        imagem.onerror = () => resolve(0);
-        imagem.src = src;
+    const calculo = PixelsObras.analisarImagem(src).then(dados => {
+        const mediaDimensoes = ((dados.largura + dados.altura) / 2) / 20;
+        const valorSorteio = Math.max(0, Number(configuracao.imagensColecao?.find(obra => obra?.imagem === src)?.peso) || 0);
+        return mediaDimensoes * dados.valorPonderado / 2 + valorSorteio;
+    }).catch(erro => {
+        console.warn("Não foi possível calcular o valor da obra.", erro);
+        valoresObrasMercado.delete(src);
+        return 0;
     });
-
     valoresObrasMercado.set(src, calculo);
     return calculo.then(valorBase => valorBase * (1 + percentualValorizacaoObrasComprado() / 100));
 }
@@ -5577,7 +5626,8 @@ function escolherProximaImagem() {
     const indiceImagemVigesima = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && obra.revelacaoFixaVigesima === true);
     const imagemVigesimaJaFoiRevelada = indiceImagemVigesima >= 0 && imagemJaFoiRevelada(colecao[indiceImagemVigesima].imagem, idDaObra(colecao[indiceImagemVigesima]));
     const indiceImagemVigesimaQuinta = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && obra.revelacaoFixaVigesimaQuinta === true);
-    const indiceImagemFabrica = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && chaveTextoTraduzivel(obra?.titulo) === "perspectiva isometrica");
+    const obraFabrica = obraQueDesbloqueiaFabrica();
+    const indiceImagemFabrica = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && obra === obraFabrica);
     const revelacoesFixasFabrica = historicoItensCompradosMercado
         .filter(item => item?.efeito === "obras25")
         .map(item => Number(item.revelacaoFixaFabricaEm))
@@ -5589,7 +5639,7 @@ function escolherProximaImagem() {
         !(indice === indiceImagemVigesimaQuinta && numeroImagemNaSessao < 25) &&
         !(indice === indiceImagemFabrica && revelacaoFixaFabricaEm > 0 && !imagemFabricaJaFoiRevelada && numeroImagemNaSessao < revelacaoFixaFabricaEm)
     );
-    const semRepetirAnterior = indicesDisponiveis.filter(indice => indice !== ultimoIndiceSorteado);
+    const semRepetirAnterior = indicesDisponiveis.filter(indice => idDaObra(colecao[indice]) !== ultimoIdSorteado);
     const limiteIneditas = Math.min(4, colecao.length);
     let indiceEscolhido = -1;
 
@@ -5620,8 +5670,8 @@ function escolherProximaImagem() {
     if (indiceEscolhido < 0) {
         // Depois da quarta revelação, mantém o sorteio normal, evitando repetir a anterior.
         let candidatas = semRepetirAnterior;
-        if (indicesJaSorteados.length < limiteIneditas) {
-            const ineditas = candidatas.filter(indice => !indicesJaSorteados.includes(indice));
+        if (idsJaSorteados.length < limiteIneditas) {
+            const ineditas = candidatas.filter(indice => !idsJaSorteados.includes(idDaObra(colecao[indice])));
             if (ineditas.length > 0) candidatas = ineditas;
         }
         indiceEscolhido = candidatas.length > 0
@@ -5644,13 +5694,13 @@ function escolherProximaImagem() {
         idSegundaNaSessao = idDaObra(colecao[indiceEscolhido]);
     }
 
-    ultimoIndiceSorteado = indiceEscolhido;
+    ultimoIdSorteado = idDaObra(colecao[indiceEscolhido]);
 
     if (
-        indicesJaSorteados.length < limiteIneditas &&
-        !indicesJaSorteados.includes(indiceEscolhido)
+        idsJaSorteados.length < limiteIneditas &&
+        !idsJaSorteados.includes(ultimoIdSorteado)
     ) {
-        indicesJaSorteados.push(indiceEscolhido);
+        idsJaSorteados.push(ultimoIdSorteado);
     }
 
     sorteiosRealizados++;
@@ -5687,35 +5737,15 @@ function escolherIndicePorChance(candidatas, colecao) {
     return elegiveis[elegiveis.length - 1];
 }
 
-function contarPixelsValidosParaSorteio(src, obra = null) {
-    return new Promise(resolve => {
-        const imagem = new Image();
-        imagem.onload = () => {
-            try {
-                const canvas = document.createElement("canvas");
-                canvas.width = imagem.naturalWidth === 25 && imagem.naturalHeight === 25 ? 25 : 20;
-                canvas.height = canvas.width;
-                const contexto = canvas.getContext("2d", { willReadFrequently: true });
-                contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
-                const dados = contexto.getImageData(0, 0, canvas.width, canvas.height).data;
-                let validos = 0;
-                let possuiPixelCinza = false;
-                for (let indice = 0; indice < dados.length; indice += 4) {
-                    const brilho = (dados[indice] + dados[indice + 1] + dados[indice + 2]) / 3;
-                    if (dados[indice + 3] > 0 && dados[indice] === 128 && dados[indice + 1] === 128 && dados[indice + 2] === 128) possuiPixelCinza = true;
-                    if (dados[indice + 3] > 0 && (brilho > 127 ||
-                        (dados[indice] === 128 && dados[indice + 1] === 128 && dados[indice + 2] === 128))) validos++;
-                }
-                if (obra) obra.possuiPixelCinza = possuiPixelCinza;
-                resolve(validos);
-            } catch (erro) {
+async function contarPixelsValidosParaSorteio(src, obra = null) {
+    try {
+        const dados = await PixelsObras.analisarImagem(src, true);
+        if (obra) obra.possuiPixelCinza = dados.possuiCinza;
+        return dados.validos;
+    } catch (erro) {
         console.warn("Não foi possível contar os pixels válidos para o sorteio.", erro);
-                resolve(0);
-            }
-        };
-        imagem.onerror = () => resolve(0);
-        imagem.src = src;
-    });
+        return 0;
+    }
 }
 
 async function prepararCategoriasColecao() {
@@ -6022,11 +6052,8 @@ function excluirObraApresentadaDaGaleria() {
     const indiceColecao = colecao.findIndex(item => item?.publicadaPeloJogador && (item.id === obra.id || item.imagem === imagemRemovida));
     if (indiceColecao >= 0) {
         colecao.splice(indiceColecao, 1);
-        indicesJaSorteados = indicesJaSorteados
-            .filter(indice => indice !== indiceColecao)
-            .map(indice => indice > indiceColecao ? indice - 1 : indice);
-        if (ultimoIndiceSorteado === indiceColecao) ultimoIndiceSorteado = -1;
-        else if (ultimoIndiceSorteado > indiceColecao) ultimoIndiceSorteado--;
+        idsJaSorteados = idsJaSorteados.filter(id => id !== idRemovido);
+        if (ultimoIdSorteado === idRemovido) ultimoIdSorteado = null;
     }
     imagensJaApresentadas.delete(imagemRemovida);
     imagensJaApresentadas.delete(idRemovido);
@@ -6048,8 +6075,7 @@ function excluirObraApresentadaDaGaleria() {
         const restantes = colecao.filter(item => item?.imagem);
         const novaObraAtual = restantes[Math.floor(Math.random() * restantes.length)];
         if (novaObraAtual) {
-            const novoIndice = colecao.indexOf(novaObraAtual);
-            ultimoIndiceSorteado = novoIndice;
+            ultimoIdSorteado = idDaObra(novaObraAtual);
             conteudoImagemAtual = {
                 id: idDaObra(novaObraAtual),
                 titulo: novaObraAtual.titulo || "",
@@ -6223,7 +6249,11 @@ function fabricaDesbloqueada() {
 }
 
 function obraQueDesbloqueiaFabrica() {
-    return configuracao.imagensColecao?.find(item => chaveTextoTraduzivel(item?.titulo) === "perspectiva isometrica") || null;
+    const obras = configuracao.imagensColecao || [];
+    return obras.find(item => item?.desbloqueiaFabrica === true) ||
+        (obras.some(item => Object.prototype.hasOwnProperty.call(item || {}, "desbloqueiaFabrica"))
+            ? null
+            : obras.find(item => chaveTextoTraduzivel(item?.titulo) === "perspectiva isometrica")) || null;
 }
 
 function agendarObraFabricaPendente() {
@@ -6473,11 +6503,27 @@ botaoMercado.addEventListener("click", evento => {
     abrirMercado();
 });
 
+function ajustarInicioListasMercado() {
+    if (telaMercado.style.display === "none" || !telaMercado.getClientRects().length) return;
+    const acoes = document.getElementById("acoes-mercado");
+    const inicio = acoes.getBoundingClientRect().bottom - telaMercado.getBoundingClientRect().top + telaMercado.scrollTop + 18;
+    telaMercado.style.setProperty("--inicio-lista-mercado", `${Math.ceil(inicio)}px`);
+}
+if (typeof ResizeObserver !== "undefined") {
+    const observadorCabecalhoMercado = new ResizeObserver(ajustarInicioListasMercado);
+    ["acoes-mercado", "cabecalho-mercado", "saldo-mercado", "estatistica-pixels-mercado"].forEach(id => {
+        const elemento = document.getElementById(id);
+        if (elemento) observadorCabecalhoMercado.observe(elemento);
+    });
+}
+window.addEventListener("resize", ajustarInicioListasMercado);
+
 function abrirMercado() {
     const primeiraAbertura = !mercadoJaAberto;
     if (primeiraAbertura) primeiraAberturaMercadoAguardandoRetorno = true;
     ocultarElementosJogoParaGaleria();
     telaMercado.style.display = "block";
+    ajustarInicioListasMercado();
     const abrirArvore = mercadoEmArvoreDesbloqueado() && !arvoreMercadoVisitada;
     selecionarTelaMercado(abrirArvore ? "comprar" : mercadoJaAberto ? telaMercadoAtual : "vender");
     if (telaMercadoAtual === "comprar" && mercadoEmArvoreDesbloqueado() && !dialogoArvoreConcluido) {
@@ -6799,9 +6845,17 @@ function efeitoCompraValido(efeito) {
 }
 function obras25Desbloqueadas() { return historicoItensCompradosMercado.some(item => item?.efeito === "obras25") || configuracao.itensCompraMercado?.some(item => item.efeito === "obras25" && itensCompradosMercado.has(item.id)); }
 
-function mercadoEmArvoreDesbloqueado() {
+function obraAtualDesbloqueiaArvoreFoiDescoberta() {
     const obra = configuracao.imagensColecao?.find(item => item?.revelacaoFixaVigesimaQuinta);
     return Boolean(obra && (obrasDescobertas.has(idDaObra(obra)) || imagensJaApresentadas.has(idDaObra(obra))));
+}
+
+function mercadoEmArvoreDesbloqueado() {
+    if (!arvoreMercadoDesbloqueada && obraAtualDesbloqueiaArvoreFoiDescoberta()) {
+        arvoreMercadoDesbloqueada = true;
+        salvarProgressoJogo();
+    }
+    return arvoreMercadoDesbloqueada;
 }
 
 let itemSelecionadoArvoreMercado = null;
@@ -7552,8 +7606,8 @@ window.addEventListener("resize", () => {
 carregarConfiguracao().then(async function() {
     if (!Array.isArray(configuracao.imagensColecao)) configuracao.imagensColecao = [];
     sorteiosRealizados = 0;
-    indicesJaSorteados = [];
-    ultimoIndiceSorteado = -1;
+    idsJaSorteados = [];
+    ultimoIdSorteado = null;
     const parametrosAtalhoTeste = new URLSearchParams(location.search);
     const modoTeste = parametrosAtalhoTeste.get("teste");
     if (modoTeste) {
@@ -7590,6 +7644,7 @@ if (modoTeste === "inicio") {
     galeriaVisitadaAposMercado = false;
     mercadoJaAberto = false;
     arvoreMercadoVisitada = false;
+    arvoreMercadoDesbloqueada = false;
     canvasPrimeiraVisitaConcluida = false;
     publicarPrimeiraVisitaConcluida = false;
     primeiraAberturaMercadoAguardandoRetorno = false;
@@ -7615,6 +7670,7 @@ if (modoTeste === "inicio") {
     segundaImagemDialogoConcluido = true;
     dialogoArvoreConcluido = true;
     arvoreMercadoVisitada = true;
+    arvoreMercadoDesbloqueada = true;
     primeiraAberturaMercadoAguardandoRetorno = false;
     dialogoGaleriaAposMercadoPendente = false;
     const imagensUnicas = new Set();
@@ -7688,8 +7744,8 @@ if (progressoSalvo) {
     conteudoImagemAtual = primeira;
 
     // Registra a primeira imagem como já sorteada.
-    indicesJaSorteados = [0];
-    ultimoIndiceSorteado = 0;
+    idsJaSorteados = [idDaObra(primeira)];
+    ultimoIdSorteado = idDaObra(primeira);
 
     carregarImagem(primeira.imagem);
     } else {
