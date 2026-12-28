@@ -770,7 +770,7 @@ button, input, textarea, select, option {
     scrollbar-width: none;
     -ms-overflow-style: none;
     overscroll-behavior: contain;
-    touch-action: pan-x pan-y;
+    touch-action: none;
 }
 #lista-ofertas-compra-mercado.com-arvore::-webkit-scrollbar { display: none; }
 .estrutura-arvore-mercado { position: relative; margin: 0 auto; }
@@ -1629,8 +1629,535 @@ button, input, textarea, select, option {
     #grade-galeria { top: 132px; }
 }
 </style>
-<script src="./pixels-obras.js"></script>
-<script src="./textos-traducao-jogo.js"></script>
+<script>
+// pixels-obras.js
+(function (raiz) {
+    function classificar(dados, indice) {
+        if (!dados || dados[indice + 3] <= 0) return "vazio";
+        const r = dados[indice], g = dados[indice + 1], b = dados[indice + 2];
+        if (r === 128 && g === 128 && b === 128) return "cinza";
+        return (r + g + b) / 3 > 127 ? "claro" : "vazio";
+    }
+    function analisar(dados) {
+        let validos = 0, cinzas = 0;
+        for (let i = 0; i + 3 < dados.length; i += 4) {
+            const tipo = classificar(dados, i);
+            if (tipo !== "vazio") validos++;
+            if (tipo === "cinza") cinzas++;
+        }
+        return { validos, cinzas, possuiCinza: cinzas > 0, valorPonderado: validos + 3 * cinzas };
+    }
+    async function analisarImagem(src, normalizarTamanho = false) {
+        const imagem = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error("Não foi possível carregar a imagem."));
+            img.src = src;
+        });
+        const tamanho = imagem.naturalWidth === 25 && imagem.naturalHeight === 25 ? 25 : 20;
+        const canvas = document.createElement("canvas");
+        canvas.width = normalizarTamanho ? tamanho : imagem.naturalWidth;
+        canvas.height = normalizarTamanho ? tamanho : imagem.naturalHeight;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+        return { ...analisar(ctx.getImageData(0, 0, canvas.width, canvas.height).data),
+            largura: imagem.naturalWidth, altura: imagem.naturalHeight, tamanho };
+    }
+    raiz.PixelsObras = { classificar, analisar, analisarImagem };
+    if (typeof module !== "undefined" && module.exports) module.exports = raiz.PixelsObras;
+})(globalThis);
+
+</script>
+<script>
+// textos-traducao-jogo.js
+const CATALOGO_TRADUCAO_JOGO = {
+  "GALERIA": {
+    "traducao": "GALLERY",
+    "categoria": "buttons"
+  },
+  "MERCADO": {
+    "traducao": "MARKET",
+    "categoria": "buttons"
+  },
+  "TELA": {
+    "traducao": "CANVAS",
+    "categoria": "buttons"
+  },
+  "FÁBRICA": {
+    "traducao": "FACTORY",
+    "categoria": "interface"
+  },
+  "EDITAR FÁBRICA": {
+    "traducao": "EDIT FACTORY",
+    "categoria": "interface"
+  },
+  "ADICIONAR FÁBRICA": {
+    "traducao": "ADD FACTORY",
+    "categoria": "interface"
+  },
+  "ADICIONAR ESTEIRA": {
+    "traducao": "ADD CONVEYOR",
+    "categoria": "interface"
+  },
+  "ADICIONAR BURACO": {
+    "traducao": "ADD HOLE",
+    "categoria": "interface"
+  },
+  "GIRAR ESTEIRA": {
+    "traducao": "ROTATE CONVEYOR",
+    "categoria": "interface"
+  },
+  "R para girar a esteira": {
+    "traducao": "R to rotate the conveyor",
+    "categoria": "interface"
+  },
+  "OBRAS": {
+    "traducao": "ARTWORKS",
+    "categoria": "buttons"
+  },
+  "MINHAS OBRAS": {
+    "traducao": "MY ARTWORKS",
+    "categoria": "buttons"
+  },
+  "PUBLICAR": {
+    "traducao": "PUBLISH",
+    "categoria": "buttons"
+  },
+  "PUBLICAR ARTE": {
+    "traducao": "PUBLISH ARTWORK",
+    "categoria": "interface"
+  },
+  "EDITAR OBRA": {
+    "traducao": "EDIT ARTWORK",
+    "categoria": "buttons"
+  },
+  "EXCLUIR": {
+    "traducao": "DELETE",
+    "categoria": "buttons"
+  },
+  "SALVAR": {
+    "traducao": "SAVE",
+    "categoria": "interface"
+  },
+  "Tem certeza de que deseja excluir esta obra do jogo?": {
+    "traducao": "Are you sure you want to remove this artwork from the game?",
+    "categoria": "interface"
+  },
+  "Obra publicada!": {
+    "traducao": "Artwork published!",
+    "categoria": "interface"
+  },
+  "BAIXAR": {
+    "traducao": "DOWNLOAD",
+    "categoria": "buttons"
+  },
+  "Título": {
+    "traducao": "Title",
+    "categoria": "interface"
+  },
+  "Descrição": {
+    "traducao": "Description",
+    "categoria": "interface"
+  },
+  "Autor": {
+    "traducao": "Author",
+    "categoria": "interface"
+  },
+  "Pixels usados": {
+    "traducao": "Pixels used",
+    "categoria": "interface"
+  },
+  "PRETO": {
+    "traducao": "BLACK",
+    "categoria": "buttons"
+  },
+  "BRANCO": {
+    "traducao": "WHITE",
+    "categoria": "buttons"
+  },
+  "LIMPAR": {
+    "traducao": "CLEAR",
+    "categoria": "buttons"
+  },
+  "DESFAZER": {
+    "traducao": "UNDO",
+    "categoria": "buttons"
+  },
+  "Tem certeza de que deseja limpar a tela?": {
+    "traducao": "Are you sure you want to clear the canvas?",
+    "categoria": "interface"
+  },
+  "CANCELAR": {
+    "traducao": "CANCEL",
+    "categoria": "buttons"
+  },
+  "VOLTAR": {
+    "traducao": "BACK",
+    "categoria": "buttons"
+  },
+  "VENDER": {
+    "traducao": "SELL",
+    "categoria": "buttons"
+  },
+  "COMPRAR": {
+    "traducao": "BUY",
+    "categoria": "buttons"
+  },
+  "Obras reveladas": {
+    "traducao": "Artworks revealed",
+    "categoria": "interface"
+  },
+  "Obras próprias reveladas": {
+    "traducao": "Own artworks revealed",
+    "categoria": "interface"
+  },
+  "Moedas disponíveis": {
+    "traducao": "Available coins",
+    "categoria": "interface"
+  },
+  "Ofertas para comprar": {
+    "traducao": "Offers to buy",
+    "categoria": "interface"
+  },
+  "Ícones dos itens comprados": {
+    "traducao": "Purchased item icons",
+    "categoria": "interface"
+  },
+  "Nenhuma obra repetida disponível para venda.": {
+    "traducao": "No duplicate artworks available to sell.",
+    "categoria": "interface"
+  },
+  "Ainda não há ofertas para comprar.": {
+    "traducao": "There are no offers to buy yet.",
+    "categoria": "interface"
+  },
+  "RECOMPENSA": {
+    "traducao": "REWARD",
+    "categoria": "buttons"
+  },
+  "CONTINUAR": {
+    "traducao": "CONTINUE",
+    "categoria": "buttons"
+  },
+  "RECEBIDA": {
+    "traducao": "RECEIVED",
+    "categoria": "buttons"
+  },
+  "Obra selecionada": {
+    "traducao": "Selected artwork",
+    "categoria": "interface"
+  },
+  "Obras da galeria": {
+    "traducao": "Gallery artworks",
+    "categoria": "interface"
+  },
+  "Continuar diálogo": {
+    "traducao": "Continue dialogue",
+    "categoria": "interface"
+  },
+  "Continuar para a próxima mensagem": {
+    "traducao": "Continue to the next message",
+    "categoria": "interface"
+  },
+  "Pixel art descoberta": {
+    "traducao": "Discovered pixel art",
+    "categoria": "interface"
+  },
+  "Vender esta obra por {value} moedas": {
+    "traducao": "Sell this artwork for {value} coins",
+    "categoria": "interface"
+  },
+  "Comprar {name} por {price} moedas": {
+    "traducao": "Buy {name} for {price} coins",
+    "categoria": "interface"
+  },
+  "Pixel por clique": {
+    "traducao": "Pixels per click",
+    "categoria": "interface"
+  },
+  "Pixels automáticos": {
+    "traducao": "Automatic pixels",
+    "categoria": "interface"
+  },
+  "Vendas automáticas": {
+    "traducao": "Automatic sales",
+    "categoria": "interface"
+  },
+  "a cada 5 s": {
+    "traducao": "per 5 s",
+    "categoria": "interface"
+  },
+  "Pixels por Engrenagem": {
+    "traducao": "Pixels per Gear",
+    "categoria": "interface"
+  },
+  "Valor das obras": {
+    "traducao": "Artwork value",
+    "categoria": "interface"
+  },
+  "moedas": {
+    "traducao": "coins",
+    "categoria": "interface"
+  },
+  "Ícone de {name}": {
+    "traducao": "Icon of {name}",
+    "categoria": "interface"
+  },
+  "Ei... Aqui embaixo...": {
+    "traducao": "Hey... Down here...",
+    "categoria": "interface"
+  },
+  "Eu quero te mostrar uma coisa.": {
+    "traducao": "I want to show you something.",
+    "categoria": "interface"
+  },
+  "Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...": {
+    "traducao": "They wanted to throw this masterpiece away, but I secretly took it and kept it here...",
+    "categoria": "interface"
+  },
+  "Vou manter outras obras que você encontrar, mas não conte para ninguém, nem para você mesmo!": {
+    "traducao": "I'll keep the other artworks you find, too. Don't tell anyone—not even yourself!",
+    "categoria": "interface"
+  },
+  "Vou também te dar um prêmio para cada obra nova que você encontrar.": {
+    "traducao": "I'll also give you a reward for every new artwork you find.",
+    "categoria": "interface"
+  },
+  "Tente clicar nas obras para coletar ■ como recompensa.": {
+    "traducao": "Click the artworks to collect ■ as a reward.",
+    "categoria": "interface"
+  },
+  "Descobri que tem maluco que compra suas obras repetidas, então vou guardar elas também....": {
+    "traducao": "I found out that some crazy people buy your duplicate artworks, so I'll keep them too...",
+    "categoria": "interface"
+  },
+  "Você pode vender as obras por ■ clicando nelas aqui e usar ■ para comprar cositas depois.": {
+    "traducao": "You can sell artworks here by clicking them, then use ■ to buy things.",
+    "categoria": "interface"
+  },
+  "Vou te dar o primeiro item de graça, mas depois você que se vire!": {
+    "traducao": "I'll give you the first item for free, but after that, you're on your own!",
+    "categoria": "interface"
+  },
+  "Nunca mais você vai poder dizer que nunca te dei nada.": {
+    "traducao": "Now you can never say I didn't give you anything.",
+    "categoria": "interface"
+  },
+  "Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.": {
+    "traducao": "Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin.",
+    "categoria": "interface"
+  },
+  "Aqui você pode publicar a obra que criou na Tela.": {
+    "traducao": "Here you can publish the artwork you created on the Canvas.",
+    "categoria": "interface"
+  },
+  "O Sr. Sorrisa está feliz em te ver.": {
+    "traducao": "Mr. Smiles is happy to see you.",
+    "categoria": "interface"
+  },
+  "Nunca vi imbu ser tão gostoso.": {
+    "traducao": "I've never seen an imbu taste so good.",
+    "categoria": "interface"
+  },
+  "Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.": {
+    "traducao": "He brightens your days whether you like it or not. There's no point hiding; give in.",
+    "categoria": "interface"
+  },
+  "A casa dos Illuminatis, eles estão de olho em nós.": {
+    "traducao": "The Illuminati's home. They're watching us.",
+    "categoria": "interface"
+  },
+  "Ela sempre fala a verdade.": {
+    "traducao": "She always tells the truth.",
+    "categoria": "interface"
+  },
+  "Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.": {
+    "traducao": "In 2024, it was discovered that stars are actually tiny holes in the celestial veil. They are little windows to the afterlife.",
+    "categoria": "interface"
+  },
+  "Famoso pela sua atuação em diversas animações em Flash": {
+    "traducao": "Famous for appearing in many Flash animations.",
+    "categoria": "interface"
+  },
+  "Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.": {
+    "traducao": "For years, mathematicians debated whether any number is smaller than three. As incredible as it may seem, the answer is: yes.",
+    "categoria": "interface"
+  },
+  "É um tabuleiro de xadrez para principiantes.": {
+    "traducao": "It's a chessboard for beginners.",
+    "categoria": "interface"
+  },
+  "É a janela da alma.": {
+    "traducao": "It's the window to the soul.",
+    "categoria": "interface"
+  },
+  "Juntando 8 fatias, você ganha o direito de fazer um pedido!": {
+    "traducao": "Put 8 slices together and you earn the right to make a wish!",
+    "categoria": "interface"
+  },
+  "O consumo de alimentos com esse símbolo deve ser evitado.": {
+    "traducao": "Avoid eating food marked with this symbol.",
+    "categoria": "interface"
+  },
+  "Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.": {
+    "traducao": "In every case of twins, both were carried by the same person. A fascinating coincidence.",
+    "categoria": "interface"
+  },
+  "Não sei dizer qual face do cubo está na frente... Eu estou com medo.": {
+    "traducao": "I can't tell which face of the cube is in front... I'm scared.",
+    "categoria": "interface"
+  },
+  "Come folhas secas e observa os humanos.": {
+    "traducao": "It eats dry leaves and watches humans.",
+    "categoria": "interface"
+  },
+  "É o Gato Primordial, é primordial pois vem primeiro.": {
+    "traducao": "This is the Primordial Cat. It is primordial because it came first.",
+    "categoria": "interface"
+  },
+  "Gato Primordial": {
+    "traducao": "Primordial Cat",
+    "categoria": "interface"
+  },
+  "Sr. Sorrisa": {
+    "traducao": "Mr. Smiles",
+    "categoria": "interface"
+  },
+  "Astro-rei": {
+    "traducao": "Star King",
+    "categoria": "interface"
+  },
+  "Pirâmide": {
+    "traducao": "Pyramid",
+    "categoria": "interface"
+  },
+  "Lua": {
+    "traducao": "Moon",
+    "categoria": "interface"
+  },
+  "Cachorro": {
+    "traducao": "Dog",
+    "categoria": "interface"
+  },
+  "Estrelas": {
+    "traducao": "Stars",
+    "categoria": "interface"
+  },
+  "Boneco palito": {
+    "traducao": "Stick Figure",
+    "categoria": "interface"
+  },
+  "Tabuleiro": {
+    "traducao": "Chessboard",
+    "categoria": "interface"
+  },
+  "Olho": {
+    "traducao": "Eye",
+    "categoria": "interface"
+  },
+  "Fatia de pizza": {
+    "traducao": "Pizza Slice",
+    "categoria": "interface"
+  },
+  "Radioatividade": {
+    "traducao": "Radioactivity",
+    "categoria": "interface"
+  },
+  "Gêmeos": {
+    "traducao": "Twins",
+    "categoria": "interface"
+  },
+  "Cubo": {
+    "traducao": "Cube",
+    "categoria": "interface"
+  },
+  "Carlos Antônio Garibaldi": {
+    "traducao": "Carlos Antônio Garibaldi",
+    "categoria": "interface"
+  },
+  "Imbu": {
+    "traducao": "Imbu",
+    "categoria": "interface"
+  },
+  "<3": {
+    "traducao": "<3",
+    "categoria": "interface"
+  },
+  "Clique poderoso": {
+    "traducao": "Powerful Click",
+    "categoria": "interface"
+  },
+  "Revela <x> pixel extra a cada clique.": {
+    "traducao": "Reveals <x> extra pixel per click.",
+    "categoria": "interface"
+  },
+  "Segurar o quadrado gera 1 clique por segundo.": {
+    "traducao": "Holding the square generates 1 click per second.",
+    "categoria": "interface"
+  },
+  "Revela +1 pixel automaticamente a cada 5 segundos.": {
+    "traducao": "Automatically reveals +1 pixel every 5 seconds.",
+    "categoria": "interface"
+  },
+  "Aumenta o valor das obras em 5% por unidade comprada.": {
+    "traducao": "Increases artwork value by 5% per unit purchased.",
+    "categoria": "interface"
+  },
+  "\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"": {
+    "traducao": "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\"",
+    "categoria": "interface"
+  },
+  "O primeiro item chama Clique poderoso": {
+    "traducao": "The first item is called Powerful Click",
+    "categoria": "interface"
+  },
+  "Fábrica": {
+    "traducao": "Factory",
+    "categoria": "items"
+  },
+  "Esteira": {
+    "traducao": "Conveyor",
+    "categoria": "items"
+  },
+  "Buraco": {
+    "traducao": "Hole",
+    "categoria": "items"
+  },
+  "Produz moedas para as esteiras.": {
+    "traducao": "Produces coins for conveyors.",
+    "categoria": "items"
+  },
+  "Transporta moedas pelo tabuleiro.": {
+    "traducao": "Transports coins across the board.",
+    "categoria": "items"
+  },
+  "Recolhe as moedas e adiciona ao saldo.": {
+    "traducao": "Collects coins and adds them to the balance.",
+    "categoria": "items"
+  },
+  "CONCLUIR EDIÇÃO": {
+    "traducao": "FINISH EDITING",
+    "categoria": "buttons"
+  },
+  "ÁRVORE DE HABILIDADES": {
+    "traducao": "SKILL TREE",
+    "categoria": "buttons"
+  },
+  "Pixels per click": {
+    "traducao": "Pixels per click",
+    "categoria": "interface"
+  },
+  "Click interval": {
+    "traducao": "Click interval",
+    "categoria": "interface"
+  },
+  "Intervalo por clique": {
+    "traducao": "Click interval",
+    "categoria": "interface"
+  }
+};
+
+</script>
 </head>
 
 <body>
@@ -1827,8 +2354,167 @@ button, input, textarea, select, option {
 </div>
 <button id="botao-continuar-segunda" class="botao-base botao-avanco-dialogo botao-quadrado" type="button" aria-label="Continuar para a próxima mensagem">&gt;</button>
 
-<script src="./layout-mercado.js"></script>
-<script src="./quadros-misturador.js?v=3"></script>
+<script>
+// layout-mercado.js
+// Layout compartilhado entre o editor e o jogo.
+// Traça a partir das bordas dos nós, evitando outros itens na grade.
+function rotaConexaoArvore(posicoes, origemId, destinoId, tamanho, passo, deslocamentoX, deslocamentoY, lado) {
+    const origem=posicoes.get(origemId), destino=posicoes.get(destinoId);
+    if (!origem || !destino) return [];
+    const lados={cima:[0,-1],direita:[1,0],baixo:[0,1],esquerda:[-1,0]};
+    const direcoes=[[1,0],[0,1],[-1,0],[0,-1]];
+    const dx=destino.x-origem.x, dy=destino.y-origem.y;
+    const preferida=lados[lado] || (Math.abs(dx)>=Math.abs(dy) ? [Math.sign(dx),0] : [0,Math.sign(dy)]);
+    const chave=(x,y)=>x+','+y;
+    const ocupadas=new Set([...posicoes].filter(([id])=>id!==origemId&&id!==destinoId).map(([,p])=>chave(p.x,p.y)));
+    const pontos=[...posicoes.values()];
+    const minX=Math.min(...pontos.map(p=>p.x))-2,maxX=Math.max(...pontos.map(p=>p.x))+2;
+    const minY=Math.min(...pontos.map(p=>p.y))-2,maxY=Math.max(...pontos.map(p=>p.y))+2;
+    const primeiro=[origem.x+preferida[0],origem.y+preferida[1]];
+    const fila=[primeiro], anterior=new Map([[chave(...primeiro),null]]);
+    let encontrado=false;
+    for(let i=0;i<fila.length;i++){
+        const [x,y]=fila[i], k=chave(x,y);
+        if(ocupadas.has(k)) continue;
+        if(x===destino.x&&y===destino.y){encontrado=true;break;}
+        for(const [vx,vy] of direcoes){
+            const nx=x+vx,ny=y+vy,nk=chave(nx,ny);
+            if(nx<minX||nx>maxX||ny<minY||ny>maxY||ocupadas.has(nk)||nk===chave(origem.x,origem.y)||anterior.has(nk))continue;
+            anterior.set(nk,k);fila.push([nx,ny]);
+        }
+    }
+    if(!encontrado)return [];
+    const caminho=[];
+    for(let k=chave(destino.x,destino.y);k!==null;k=anterior.get(k))caminho.unshift(k.split(',').map(Number));
+    caminho.unshift([origem.x,origem.y]);
+    const centro=([x,y])=>[deslocamentoX+x*passo+tamanho/2,deslocamentoY+y*passo+tamanho/2];
+    const rota=caminho.map(centro);
+    for(const [i,j] of [[0,1],[rota.length-1,rota.length-2]]){
+        const p=rota[i],q=rota[j];
+        p[0]+=Math.sign(q[0]-p[0])*tamanho/2;p[1]+=Math.sign(q[1]-p[1])*tamanho/2;
+    }
+    return rota;
+}
+function caminhoConexaoMercado(a,b,tamanho,lado) {
+    const meio=tamanho/2, ax=a.x+meio, ay=a.y+meio, bx=b.x+meio, by=b.y+meio;
+    const vetores={cima:[0,-1],direita:[1,0],baixo:[0,1],esquerda:[-1,0]};
+    const [dx,dy]=vetores[lado]|| (Math.abs(bx-ax)>Math.abs(by-ay) ? [Math.sign(bx-ax),0] : [0,Math.sign(by-ay)||-1]);
+    const inicio=[ax+dx*meio,ay+dy*meio];
+    const horizontal=Math.abs(bx-ax)>=Math.abs(by-ay);
+    const fim=horizontal ? [bx-Math.sign(bx-ax)*meio,by] : [bx,by-(Math.sign(by-ay)||1)*meio];
+    if(dx) {
+        const trilho=ax+dx*(meio+24);
+        return [inicio,[trilho,ay],[trilho,fim[1]],fim];
+    }
+    const trilho=ay+dy*(meio+24);
+    return [inicio,[ax,trilho],[fim[0],trilho],fim];
+}
+function calcularLayoutMercado(itensDoMapa, dadosFamiliaItem, requisitosDesbloqueioItem, posicoesManuais = {}) {
+    const direcoes = {
+        cursor: [0, -1], engrenagem: [1, 0], "túnel da carpa": [0, -1], vendedor: [-1, 0]
+    };
+    const posicoesGrade = new Map();
+    const ocupadas = new Set();
+    const direcaoItem = new Map();
+    const reservar = (item, x, y) => {
+        ocupadas.add(x + "," + y); posicoesGrade.set(item.id, {x, y});
+    };
+    const familia = item => dadosFamiliaItem(item.nome).familia;
+    const nivel = item => dadosFamiliaItem(item.nome).nivel;
+    const ordenar = (a,b) => nivel(a)-nivel(b) || (Number(a.preco)||0)-(Number(b.preco)||0);
+    const cursor = itensDoMapa.filter(item => familia(item) === "cursor")
+        .sort((a,b) => Number(Boolean(b.itemInicial))-Number(Boolean(a.itemInicial)) ||
+            Number(dadosFamiliaItem(a.nome).temNumeral)-Number(dadosFamiliaItem(b.nome).temNumeral) ||
+            ordenar(a,b) || a.id.localeCompare(b.id))[0];
+    if (cursor) reservar(cursor, 0, 0);
+    // Os quatro ramos principais partem sempre do centro.
+    const bases = new Map();
+    for (const [nome, [dx,dy]] of Object.entries(direcoes)) {
+        if (nome === "túnel da carpa") continue;
+        const base = itensDoMapa.filter(item => familia(item) === nome && item !== cursor)
+            .sort((a,b) => (nome === "cursor" ? nivel(a)-nivel(b) : ordenar(a,b)) || a.id.localeCompare(b.id))[0];
+        if (!base) continue;
+        reservar(base, dx, dy);
+        direcaoItem.set(base.id, [dx,dy]);
+        bases.set(nome, base);
+    }
+    const cursorII = bases.get("cursor");
+    const tunelBase = itensDoMapa.filter(item => familia(item) === "túnel da carpa")
+        .sort((a,b) => ordenar(a,b) || a.id.localeCompare(b.id))[0];
+    if (cursorII && tunelBase) {
+        const origem = posicoesGrade.get(cursorII.id);
+        reservar(tunelBase, origem.x + 1, origem.y - 1);
+        direcaoItem.set(tunelBase.id, [0,-1]);
+    }
+    if (cursor) direcaoItem.set(cursor.id, [0,-1]);
+    const todosPorId = new Map(itensDoMapa.map(item => [item.id,item]));
+    const pais = new Map();
+    for (const base of bases.values()) if (cursor) pais.set(base.id, cursor.id);
+    if (cursorII && tunelBase) pais.set(tunelBase.id, cursorII.id);
+    for (const item of itensDoMapa) {
+        if (posicoesGrade.has(item.id)) continue;
+        const requisitos = requisitosDesbloqueioItem(item).filter(id => todosPorId.has(id) && id !== item.id);
+        const anteriorFamilia = requisitos.find(id => familia(todosPorId.get(id)) === familia(item));
+        const requisitoDeRamo = requisitos.find(id => id !== cursor?.id && direcoes[familia(todosPorId.get(id))]);
+        const outroRequisito = requisitos.find(id => id !== cursor?.id);
+        pais.set(item.id, anteriorFamilia || requisitoDeRamo || outroRequisito || requisitos[0] || cursor?.id);
+    }
+    const filhos = new Map();
+    for (const [id,pai] of pais) {
+        // Os quatro primeiros itens já têm posição fixa ao redor do Cursor.
+        if (posicoesGrade.has(id)) continue;
+        if (!filhos.has(pai)) filhos.set(pai, []);
+        filhos.get(pai).push(id);
+    }
+    for (const grupo of filhos.values()) grupo.sort((a,b) => ordenar(todosPorId.get(a),todosPorId.get(b)) || a.localeCompare(b));
+    const posicionarFilhos = pai => {
+        const origem = posicoesGrade.get(pai);
+        const direcao = direcaoItem.get(pai);
+        if (!origem || !direcao) return;
+        const [dx,dy] = direcao, px = -dy, py = dx;
+        const grupo = filhos.get(pai) || [];
+        const desvios = grupo.length === 1 ? [0] : grupo.length % 2 ? [0,-1,1] : [-1,1];
+        for (let n=2;desvios.length<grupo.length;n++) desvios.push(-n,n);
+        grupo.forEach((id,i) => {
+            const desvio = desvios[i];
+            let distancia = 1;
+            let x = origem.x + dx*distancia + px*desvio, y = origem.y + dy*distancia + py*desvio;
+            while (ocupadas.has(x + "," + y)) {
+                distancia++;
+                x = origem.x + dx*distancia + px*desvio; y = origem.y + dy*distancia + py*desvio;
+            }
+            reservar(todosPorId.get(id),x,y);
+            direcaoItem.set(id,[dx,dy]);
+        });
+        grupo.forEach(posicionarFilhos);
+    };
+    for (const id of [...posicoesGrade.keys()]) posicionarFilhos(id);
+    // Itens sem caminho válido continuam acessíveis em uma ramificação adicional.
+    for (const item of itensDoMapa) if (!posicoesGrade.has(item.id)) {
+        let x=1, y=1;
+        while (ocupadas.has(x + "," + y)) x++;
+        reservar(item,x,y); direcaoItem.set(item.id,[1,0]);
+    }
+
+    for (const item of itensDoMapa) {
+        const p = posicoesManuais?.[item.id];
+        if (item === cursor || !p || !Number.isInteger(p.x) || !Number.isInteger(p.y)) continue;
+        posicoesGrade.set(item.id, {x:p.x,y:p.y});
+        const pai = posicoesGrade.get(pais.get(item.id));
+        if (pai) {
+            const dx=p.x-pai.x, dy=p.y-pai.y;
+            if (dx || dy) direcaoItem.set(item.id, Math.abs(dx)>=Math.abs(dy) ? [Math.sign(dx),0] : [0,Math.sign(dy)]);
+        }
+    }
+    return {posicoesGrade, direcaoItem, ocupadas: new Set([...posicoesGrade.values()].map(p => p.x+","+p.y)), pais, cursor};
+}
+
+
+</script>
+<script>
+// quadros-misturador.js
+window.quadrosMisturador = ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANASURBVHhe7ZKBjuMwCET30/fP79QTrMjzgHGSbdNenjRyjAEPbr++bm5ubm4+jz8LsPYj4JAPHuGuFLzjLcAApwv9rwuMPk249xq84iEyXeJxrvIY1Ese5sx/h4I5exR6/T5nm/7+/h4UBjqsX3+YM43yIZTOvI+zLPHzM4lGZ5rkAyideR9naREeYtPMG/LsiCJ8CH8Mh7V7Zb16dC7v5Kwo9prB2r2yXj38YmUixnh2VNl92dlRWb8evDyi4rzsqBTMOSrr2UeZyGIq/g769UdRZ1dW8NxHDVnENq/DnCsJPtdQwxWxTb7Ku4IIZ56iBitiQ364+OXK4MxTrGhonsTKmmDiaZqxnbaJFQ4XJbG0JtZFmHOGVthO28QK5aWMVTUhZ4gR5lTKqM4i22mbWOFgJImlNZO6IbZC7LPKdtomVjiYTmJlnarlfkVe21kV0e8SVizNiFhZp2q5z+R51epwnxH9LmHF0qCIlXWqlvuOvKazVkS/S1ixNCViy7XcU36+snag1yWsgTQqYkdql+V1nZXQ6xLWQJoRsSO1pTynWh3uFfS6hDUYDDKeXcS8OEi2n8nzO6uCHpexJtKUiA0Uuelena2sM+hxGWsijYrYQJGb7rvyus4aocdlvLEyI2IS5s/2Sp5TrQ73EXrbhTWSBkVMwvzZfibP76yE3nZhjaQpEZMU+cM35WfV6nCvoLddWCNpVMRSWBP3POvK6zqrfZ+DN1ZmRCyFNbM95efVOoOedmPNBoOMzy5N8tN9Jc9VMBc156AuKmIprJntGc9WfjOH0NcurJG8VMRKWBf3POsoDJoqg96WsAbDRUmshHVxzzPKz+M6q2E9ob82ViybM85aktQM3x2t5Cu/iK/hzWLjIjbF82MfftN4tc7UybOcPv8q0Fjtu41jbfY9Uzc3wjPm0WeL2Dyuqw2jwfit9pk6efQVvEoxfwlvfqRJNJd9U34W7k6VefspFvVZzVNxY9GgMqs0y+sMyMfp1DyFxJgacLOqvNlwVTz0vA4wNlWVx+HQO2V2/jLiAGaSw8ozkTf0esD73hIOFeFjxEfJYP+PIww6PApz/zv4OPejBPxx7kcR3I9yc3Nz8wH8Bb/UVsPk3q59AAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANSSURBVHhe7ZKBjuMwCET30/vnt8oJevh5sHGSbbO9PGnkGAMe3H593dzc3Nx8Hn8WYO1HwCE3tnBVCt7xK8AApwv9rwuMvky49xq84yEyXeJxrvIY1Fse5sx/h4I5exR6/Txnm348Hp3CQIf14w9zplE+hNKZ93GWJZ4/k2h0pkk+gNKZ93GWEuEhmmbekGdHFOFD+GM4rN0r61WjcnklZ0Wx1wzW7pX1quEXKxMxxrOjyu7Lzo7K+tXg5REV52VHpWDOUVnPOspEFlPx36AffxR1dmUFz3XUkINY8zrMuZLgcw013CDW5Ku8K4hw5ilqsEGsyw8Xv10ZnHmKFXXNk9iwJph4mWa00xaxwu6iJJbWxLoIc87QCu20RaxQXsrYqCbkdDHCnJEyRmeRdtoiVtgZSWJpzaSui60Q+6zSTlvECjvTSWxYp2q5X5HXVlZF9LuEFUszIjasU7XcZ/K80epwnxH9LmHF0qCIDetULfcVeU1lHRH9LmHF0pSILddyT/n5ylqBXpewBtKoiB2pXZbXVVZCr0tYA2lGxI7UDuU5o9XhXkGvS1iDziDj2UXMi4Nk+5k8v7Iq6HEZayJNiVjHIDfdq7OVdQY9LmNNpFER6xjkpvuqvK6yRuhxGW+szIiYhPmzvZLnjFaH+wi97cIaNebCBTQtSXLT/UyeX1kJve3CGsWmzYqYxHPUYPym0F+uDvcKettFaNYZjfvZhapGfa/I6yqrfZ/Ds+O/xs2KsxSv4UDZnvLz0TqDnnbDxhtJeHipnXdDZvuRPFfBXNScAy/dSMLDS+2cJtM949nKb+YQ+toFm24k4emFltOZ53dV4d5UGfS2BJttJOHpRZbTGFbfSn4e11kN6wn9lWGjjSQ8vcRyGqPqu6KV/OAvi6/xrAwk4VJzy3v2UN80PlpnquRZTp2/FSAJlxpbXmc4fs9UzY3wjHn0WYIXYF/G64OZdJ+pkkdfwasU85fw5keaRHPZN+Vn4e5UmbdnsajPal6KG4sGlVmlWV5lQD5OpeYlJMbUgM2q8mbDjeKh53WAsalGeRwOvVNm528jDmAmOaw8E3ldrw3e9yvhUBE+RnyUDPb/OMKg3aMw97+Dj3M/SsAf534Uwf0oNzc3Nx/ANzRV+x4DbqayAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANgSURBVHhe7ZILjtswDAX36Ll5CxVkQI/4JMp2Em/qAR5kUfwnPz83Nzc3N9/HnwUY+xVwyEYzV5XBGr8CDHC6kP+6oNG3CXWvwScWoXSJ5VxlGdRHFnPmvyODPnsUcr2es5t+PB6dwkCH9fLFnNkoF5HpzHqcZYnnz5QkOrNJLiDTmfU4S4mwiE0yT8i3I4pwEb4Mh7F7ZblqVIpXfFYUc81g7F5ZrhpeOGsi2vh2VKqeejsqy1eDxSOZncWOKoM+R2U562RNKFtm/w16+VKytysr9FwnG3Jg22yHPlcS+lwjG25g2/hnflcQ4cxTssEGts4/FP64FJx5igV1yYVtGBOaeJtmbKctYoFdIWGTMTEuQp8ztMJ22iIWmBalbRQTfDoboc9IitFbZDttEQvsGhE2GTOJ62wrxDyrbKctYoFd08I2jMtieV+Rx1bOjNjvEhacNpPYhnFZLO9K7jc6Hd4Vsd8lLHjTXEjKpmUc/OS9Io+pnCNiv0tYcEy0OWFLY7OB1J1C/tJZgb0uEZJ0jcZ7Voh+WayyVeRxlZOw1yWSZJsTb12sGmRmo9xndDq8Z7DXJZisIcxpIbOnA6r7TO5fOTPY4zJM2BDmtJjZ06HUPXtbOWewx2WYsCHMaTGzp4Oqe1UeVzkj7HEZJmwIsyxmb90w6p7JfUanw3uEve2CSRvCLAvaWzegus/k/pWTsLddMGlDmGVBe0sH4zflb6PT4T2Dve2CSRvCPCxo792w/F6Rx1VO+z6HZ8aAMA+L2ns3kLpT/j46Z7Cn3TBxIzYKuyTGxWHUfST3zaAvYs6BRRvCPCxq72xS3mlXJ7/pQ9jXLpi0IczTgubTNc/vqkJdKQV7W4LJGsI8LWQ+m4az70z+Hs9ZDOMJ+yvDRA1hnhYxn02j2XdFK/6hP2Vf4xkZEOZScvN75si+2fjonKniZz51/kUAYS4lNr+u4fg9U9U3wjf6sc8SLIB7GY8Pzci7UsWPfYVeU9F/CU9+JElsTn1T/hZqS6nensFJvIp5K95YbDBrNtPMrzIgl1OJeQuisWzAzZn5zYYb2UPO64DGphr5cTjklszeP0YcwJrksOlb4tflarDer4RDRbiMuBQF838dYdBuKfT97+By7qUEfDn3UhLupdzc3Nx8AX8BmuWci+nyOUMAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANjSURBVHhe7ZpbjuMwDATn6Ln5LrQgA7rElijbSTxZF9CQRfE9+Zyfn5ubm5ub7+PPAoz9Cjhko5mrymCNXwEGOF3If13Q6NuEutfgE4tQusRyrrIM6iOLOfPXkUGfPQq5Xs/ZTT8ej05hoMN6+WLObJSLyHRmPc6yxPPPlCQ6s0kuINOZ9ThLibCITTJPyLcjinARvgyHsXtluWpUild8VhRzzWDsXlmuGl44ayLa+HZUqp56OyrLV4PFI5mdxY4qgz5HZTnrZE0oW2b/DXr5UrK3Kyv0XCcbcmDbbIc+VxL6XCMbbmDb+Gd+VxDhzFOywQa2zj8U/rgUnHmKBXXJhW0YE5p4m2Zspy1igV0hYZMxMS5CnzO0wnbaIhaYFqVtFBN8Ohuhz0iK0VtkO20RC+waETYZM4nrbCvEPKtspy1igV3TwjaMy2J5X5HHVs6M2O8SFpw2k9iGcVks70ruNzod3hWx3yUsOG0wsQ3jsljeK/KYyjki9ruEBW8aCknZ6DA2NqzulL+vnBXY6xKWICbbnLClsdmQM1tFqD08CXtdIiTpmon3rBD9slhlo9xndDq8Z7DXJZJkmxNvHe6bDajuM7l/5cxgj8swYUOY02JmT4dS9+xt5ZzBHpdhwoYwp8XMng6q7lV5XOWMsMdlmLAhzLKYvXXDqHsm9xmdDu8R9rYLJm0Isyxob92A6j6T+1dOwt52waQNYZYF7S0djN+Uv41Oh/cM9rYLJm0I87CgvXfD8ntFHlc57fscnhkDwjwsau/dQOpO+fvonMGedsPEjdgo7JIYF4dR95HcN4O+iDkHFm0I87CovbNJeaddnfymD2Ffu2DShjBPC5pP1zy/qwp1pRTsbQkmawjztJD5bBrOvjP5ezxnMYwn7K8MEzWEeVrEfDaNZt8VrfiH/pR9jWdkQJhLyc3vmSP7ZuOjc6aKn/nU+RcBhLmU2Py6huP3TFXfCN/oxz5LsADuZTw+NCPvShU/9hV6TUX/JTz5kSSxOfVN+VuoLaV6ewYn8SrmrXhjjdV/7Jv5VQbkcioxb8EbGy3FbfHM/GbDjewh53VAY1ON/Dgccktm7x8jDmBNctj0LfHrcjVY71fCoSJcRlyKgvm/jjBotxT6/ndwOfdSAr6ceykJ91Jubm5uvoC/ikSNoGEgDmMAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANkSURBVHhe7ZrtjuMwCEXn0fvmu/IKKnLMtXGStplujoQcYz4uTH/Oz8/Nzc3NzffxZwHmfgUcstHcVctgj18BBjjdUP+6QOjbDH2vwScWoewSy7nKMmgfWcyZv44MxuyxUOv1nC368Xh0FgY6bC9fzJlCuYjMzuzHWZZ4/pmSQmeK5AIyO7MfZykRFrEp5gX5dsQiXIQvw2HuXrNaNSrNKzErFmvNYO5es1o1vHEmIvr4dtRUP/V21KxeDTaPZH42O2oZjDlqVrNOJkL5Mv9vsJcvJXu7sgXNdbIhB77NdhhzJYPONbLhBr5NfBZ3BSOceUo22MDXxYfGHzcFZ55iSV1x4RvmBBFvsxnbaYtYYtdI+GROzIsw5gxbYTttEUtMm9I3ygkxnY8wZmSK0VtkO20RS+yECJ/MmeR1vhVinVW20xaxxE608A3zslzeV8xzK2dG1LuEJadiEt8wL8vlXZnHjU6Hd0XUu4QlpwIT3zAvy+W9Yp5TOUdEvUtYcioq8S3n8k7z95WzArUuYQU2IkNhih/mRvEzX8U8r3ISal3CCsRimxO+NDcbZOajoU96OrxnUOsSoUgnMN5VI8aqfMaMzOMrZwY1LpMU3Jx46/DYbCh1z95WzhnUuAwLNoQ7bWb+dFB1r5rnVc4INS7Dgg3hls3srRtG3TPzmNHp8B6htl2waEO4ZUN76wZU95l5fOUk1LYLFm0It2xob+lg/Kb52+h0eM+gtl2waEO4hw3tvRuW3yvmeZXTvs/hWTEg3MOm9t4NpO40fx+dM6hpNyzciELhl8S8OIy6j8xjMxiLnHNg04ZwD5vaO0XKO/3q5DdjCHXtgkUbwj1taDGdeH5XLfSVpqC2JVisIdzTRhazEZx9Z+bv8ZzlMJ9QXxkWagj3tInFbIRm3xVbiQ/6lH+NZ2ZAuEvFLe5ZI/um8NE5s0qcxdT5lwGEu1TY4jrB8Xtm1dgI3xhHnSXYAPcynh/EyLuyShx1Ba2pMX4JL36kSBTXqPwPm7+F3tKUtmdykq9y3ooLa1SWkgwgrTIgl1PJeQsubLQU98Uzi5sNN/KHmtcBwqY2iuNwqC2ZvX+MOICJ5LDpWxLX1Wqw36+EQ0W4jLgUBet/HWHQbimM/e/gcu6lBHw591IS7qXc3NzcfAF/AV8Je7UduGcEAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANiSURBVHhe7ZrrjuMwCEbn0fvmu/IKKnIMGJK0zXRzJOQYc/lg5md/fm5ubm5uvo8/DZj7FXDIwXBXzYM9fgUY4HRD/esCoW8z9L0Gn1hEZJdYzlWWQfvIYs787/BgzB4ztV7P2aIfj8dkZqDD9vLFnCmUi/DszH6cpcXzz+QUOlMkF+DZmf04SwmziE0xLci3I2bhInQZCnP3mtSqUWleiemYrbWCuXtNatXQxp4I6+PbUYv6RW9HTerVYHOL52ezo+bBmKMmNet4IiKf5/8N9vKleG9XNqO5jjdk4ttshzFXMujs4Q2X+DbxXtwVjHDmJd5giW+KN40/bhGceYkkTcUDX5pjRLzNVmynLSKJU6PAF+bYPAtjzrAO22mLSKLblL4sx8RMPsKYzCKyN8t22iKSOAkJfGHOIm/ydbB1umynLSKJk+jAl+Z5ubx3THMrp4fV20KSXTGOL83zcnmPTOOyU+E9wuptIcmuQMeX5nm5vFdMcypnhtXbQpJdUY6vncs7Td87ZwVqbSEFXKGO70hu2zSvchJqbSEFNkJMYQpMc63QlY+mMdmp8O5BrS2kgC22OeGb0HdvwOi+MvRMTw9qbGMKTaLsPWrG2CifMXzrnCuosY1TcHPibUJjvUGje9U0r3JaqLENCw4Cd9hM3qZhortnGpOdCu8WatsFiw4Cd9hQ3qYBo/vKNL5yEmrbBYsOAnfYUN7cwfhN07fsVHj3oLZdsOggcKcN5X0alt8d07zKKd/n8KxoCNxpU3mfBoruNH3PzhXUtBsWHlih8IfYPDtMdM9MYz0Yi5xzYNNB4E6byjtFhnf6o5PfjCHUtQsWHQTuZUOJmcTzu2qmb2gR1NaCxQaBe9lIYjaCvW/P9N2eqxzmE+orw0KDwL1sIjEbod53xTrxRl/k7/HMNATuUnGJe9bwvik8O1dWiZOYOv8yQOAuFZa4Z409v0qqxlr4xjjqLMEGuJfRfK3BXyhRsGeVOOoyWl1jfAstfqSIFTeoLEXfTO/QIm3PZCc/ynkrKmxQWYozQGiVAbmcSs5bUGHZUtRnTy9uNVzmNzWvA4QtLYvjcKgdsnr/GHYAEclh3Tcnbqo1YL9fCYeycBl2KRGs/3WYQaelMPa/g8u5l2LQ5dxLcbiXcnNzc/MF/AWDPG5KpeqDqgAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANgSURBVHhe7ZrtjuMwCEXn0fvmu/IKKnJ8sXGStplujoQcYz4uzPzsz8/Nzc3NzffxZwHmfgUcstHcVVOwx68AA5xuqH9dIPRthr7X4BOLyOwSy7nKMmgfWcyZ/x0KxuyxUOv1nC368Xh0FgY6bC9fzJlCuQhlZ/bjLEs8/0yi0JkiuQBlZ/bjLCXCIjbFvCDfjliEi/BlOMzda1arRqV5JWbFYq0ZzN1rVquGN1Yioo9vRy3rl70dNatXg80jys9mR03BmKNmNesoEZlP+X+DvXwp6u3KFjTXUUMOfJvtMOZKBp1rqOEGvk28iruCEc48RQ028HXxofHHLYMzT7GkrnjiG+YEEW+zGdtpi1hi1yjxpTkxL8KYM2yF7bRFLFE2pW+UE2I6H2HMyDJGb5HttEUssROS+NKcSV7nWyHWWWU7bRFL7EQnvmGeyuV9xTy3ciqi3iUsWYoRvmGeyuU9M48bnQ7vGVHvEpYsBQrfME/l8l4xz6mcI6LeJSxZihK+5Vzeaf6+clag1iWsgBQqfEdyl83zKieh1iWsgBQjfEdyh+Yxo9PhXUGtS1iBjbhQmKI7GBcHye4z8/jKqaDGZaxILLg54evwdzVUdldvK+cMalwmFOqExnvWjLFZPmMq5nmVM0KNy4iCmxNvEo/nMNldmceMTof3CLXtgkUbiTttaG/dgNl9Zh5fOQm17YJFG4k7bWhvcjB+0/xtdDq8K6htFyzaSNzDhvbeDcvvFfO8ymnf5/CsGEjcw6b23g2U3Wn+PjpnUNNuWLgRhcKfEvPiMNl9ZB6rYCxyzoFNG4l72NTeKTK905+d/GYMoa5dsGgjcU8bWkwnnt9VC31Ty6C2JViskbinjSxmI1h9K/P3eM5ymE+orwwLNRL3tInFbITu/a3JSnzQl/nXeGYGEnepuMU9a8yW4v7snFklzmLq/MsAibtU2OKeNWZLUVaNjfCNcdRZgg1wL+P5XoO/UKJgZZU46gpapTF+CS9+pEgU16gsxd9C79Qybc9kkZ/lvBUX1qgsRQyQWmVALqeS8xZc2Ggp7ounipsNN/KHmtcBwqY2iuNwqJ0ye/8YcQATyWHlm4jrajXY71fCoSJcRlxKBut/HWHQbimM/e/gcu6lBHw591IE91Jubm5uvoC/7UxfX8JoQ1AAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANfSURBVHhe7ZrrjuMwCEbn0fvmu8oKKnwMGJK0zXRzJOQYc/lg5md/fm5ubm5uvo8/DZj7FXDIjc1dNQ/2+BVggNMN9a8LhL7N0PcafGIRkV1iOVdZBu0jiznzv8ODMXvM1Ho9Z4t+PB6TmYEO28sXc6ZQLsKzM/txlhbPP5NT6EyRXIBnZ/bjLCXMIoZiWpBvR8zCRegyFObuNalVo9K8EtMxW2sFc/ea1KqhjT0R1se3oxb1i96OmtSrweYWz89mR82DMUdNatbxREQ+z/8b7OVL8d6ubEZzHW/IxDdshzFXMujs4Q2X+IZ4L+4KRjjzEm+wxDfFm8YftwjOvESSpuKBL80xIt5mK8Zpi0ji1CjwhTk2z8KYM6zDOG0RSXSb0pflmJjJRxiTWUT2ZhmnLSKJk5DAF+Ys8iZfB1unyzhtEUmcRAe+NM/L5b1jmls5PazeFpLsinF8aZ6Xy3tkGpedCu8RVm8LSXYFOr40z8vlvWKaUzkzrN4WkuyKcnztXN5p+t45K1BrCyngCnV8R3LbpnmVk1BrCynginF8R3JT05jsVHj3oNYWUmASSH/UiHF2kOi+Mo2vnB7U2EaKDIJMcQqdYJwVHd29t865ghrbSBFbcDjhm9B3b9DoXjX0Tk8LNbYxhSYx9p418+Kzu2cak50K7xZq24VTdDjx5qLxHDC6r0zjKyehtl2w6EbgDhvKmzsYv2n6lp0K7x7UtgsW3QjcaUN5n4bld8c0r3LK9zk8KxoCd9pU3qeBojtN37NzBTXthoU3rFD4Q2yeHSa6Z6axHoxFzjmw6UbgTpvKO0WGd/qjk9+MIdS1CxbdCNzLhhIziD/yCwLTN7QIamvBYhuBe9lIYgbB1aXouz1XOcwn1FeGhTYC97KJxAxCq0uhdeKNvsjf45lpCNyl4hL3rLFaivqjc2WVOImp8y8DBO5SYYl71lgtxbNqrIVvjKPOEmyAexnN1xr8hRIFe1aJoy6j1TXGt9DiR4pYcRuVpeib6R1apO2Z7ORHOW9FhW1UluIMEFplQC6nkvMWVFi2FPXZ04tbDZf5Tc3rAGFLy+I4HGqHrN4/hh1ARHJY982Jm2ptsN+vhENZuAy7lAjW/zrMoNNSGPvfweXcSzHocu6lONxLubm5ufkC/gLsSFNxfW8aGQAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANgSURBVHhe7ZnbbuMwDAX76fnzXXhBBtToUKJsJ3GzHoCQRfFyyBboQ39+bm5ubm6+jz8LMPcr4JAbm7tqCvb4FWCA0w31rwuEvs3Q9xp8YhGZXWI5V1kG7SOLOfO3Q8GYPRZqvZ6zRT8ej87CQIft5Ys5UygXoezMfpxlieePSRQ6UyQXoOzMfpylRFhEU8wL8u2IRbgIX4bD3L1mtWpUmldiVizWmsHcvWa1anhjJSL6+HbUsn7Z21GzejXYPKL8bHbUFIw5alazjhKR+ZT/N9jLl6LermxBcx015MDXbIcxVzLoXEMNN/A18SruCkY48xQ12MDXxYfGH7cMzjzFkrriiW+YE0S8zWa00xaxxK5R4ktzYl6EMWfYCu20RSxRNqVvlBNiOh9hzMgyRm+RdtoiltgJSXxpziSv860Q66zSTlvEEjvRiW+Yp3J5XzHPrZyKqHcJS5ZihG+Yp3J5z8zjRqfDe0bUu4QlS4HCN8xTubxXzHMq54iodwlLlqKEbzmXd5q/r5wVqHUJKyCFCt+R3GXzvMpJqHUJKyDFCN+R3KF5zOh0eFdQ6xJWoBNIf9aIcXGQ7D4zj6+cCmpcxopIUcLXMYhN7+pt5ZxBjctYkUZkKE7xHYyLA2T3qnle5YxQ4zIsrJoFn8RjOEx2V4Y+8nR4j1DbLkKxTmC8jxqq+NF9Zh5fOQm17UIUbU68STxeDcZvmr+NTod3BbXtgkU3Evewob13w/J7xTyvctr3OTwrBhL3sKm9dwNld5q/j84Z1LQbFt6IQuFPiXmey3+FchGZeayCscg5BzbdSNzDpvbeiKwsxf3ZyW/GEOraBYtuJO5pQ4tpxM+WMrLQN7UMaluCxTYS97SRxTSCq0vx93jOcphPqK8MC20k7mkTi2mEVpdCW4kP+jL/Gs/MQOIuFbe4Z43ZUtyfnTOrxFlMnX8ZIHGXClvcs8ZsKcqqsRG+MY46S7AB7mU832tU/gLRKnHUFbRKY/wSXvxIkShuo7IUfwu9U8u0PZNFfpbzVlzYRmUpYoDUKgNyOZWct+DCRktxXzxV3Gy4kT/UvA4QNrVRHIdD7ZTZ+8eIA5hIDivfRFxXa4P9fiUcKsJlxKVksP7XEQbtlsLY/w4u515KwJdzL0VwL+Xm5ubmC/gLitZHhsG0OK8AAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANeSURBVHhe7ZnrjuMwCEbn0fvmu8oKKnwMGJK0zXRzJOQac/lgKs2P/vzc3Nzc3Hwffxow9yvgkBubu2oe7PErwACnG+pfFwh9m6HvNfjEIiK7xHKusgzaRxZz5rfDgzF7zNR6PWeLfjwek5mBDtvLF3OmUC7CszP7cZYWzz+TU+hMkVyAZ2f24ywlzCKGYlqQb0fMwkXoMhTm7jWpVaPSvBLTMVtrBXP3mtSqoY09EdbHt6MW9YvejprUq8HmFs/PZkfNgzFHTWrW8UREPs//G+zlS/HermxGcx1vyMQ3bIcxVzLo7OENl/iGeC/uCkY48xJvsMQ3xZvGH7cIzrxEkqbigS/NMSLeZivGaYtI4tQo8IU5Ns/CmDOswzhtEUl0m9KX5ZiYyUcYk1lE9mYZpy0iiZOQwBfmLPImXwdbp8s4bRFJnEQHvjTPy+W9Y5pbOT2s3haS7IpxfGmel8t7ZBqXnQrvEVZvC0l2BTq+NM/L5b1imlM5M6zeFpLsinJ87VzeafreOStQawsp4Ap1fEdy26Z5lZNQawsp4IpxfEdyU9OY7FR496DWFlJgEkh/1IhxdpDovjKNr5we1NhGiriiHN9EEhvevbfOuYIa20gRV6jjm0hiw3vVNK9yWqixjRa2QkxxCnQJYsO7ZxqTnQrvFmrbhRSyRYcTPheN4YDRfWXomZ6E2nZhik2i7D1ryHjW8N75lp0K7x7Utgun6HDiLURz7LBHf+nTvMopn8/hWdEQuNOm8j4MxF/9ODTjV+cKatoNC29YofCH2DzN7SyFuV7/DcYi5xzYdCNwp03lfRBZWYr6o5OfGUOoaxcsuhG4lw0lZhC/Wkpmpm9oEdTWgsU2AveykcQMgqtL0Xd7rnKYT6ivDAttBO5lE4kZhFaXQuvEG32Rv8cz0xC4S8Ul7lljtRT1R+fKKnESU+dfBgjcpcIS96yxWopn1VgL3xhHnSXYAPcymq81Kv+BaJU46jJaXWN8Cy1+pIgVt1FZir6Z3qFF2p7JTn6U81ZU2EZlKc4AoVUG5HIqOW9BhWVLUZ89vbjVcJnf1LwOELa0LI7DoXbI6v1j2AFEJId135y4qdYG+/1KOJSFy7BLiWD9r8MMOi2Fsf8dXM69FIMu516Kw72Um5ubmy/gL0tJOhuM4IEiAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANeSURBVHhe7ZnbjtswDET30/PnXbggXWo0vNlO4qQ6wEBriqSG7AJ92J+fxWKxWHwffxpg7VeAQ25s4aoY+MZHAANcLuh/X8DoywTv3oN3LMLTLZZzl2Wg3rKYK387GJhzRKbX87na9OPxmGQGOq2nL+ZKo7gIpivfw1la7P9MpNGVJnEBTFe+h7OUMIsYmmlDvDsjCy5Cl6Fg7VFJrxqVxys5HdleGVh7VNKrhj7MTNgY3p2V9553d1bSrwY+bmFxfOysGJhzVtKzDjPhxVj8E/T0pbC7O8t4rsOGDGLDdjDnTgKfPdhwQWzIZ3l3EIIzp7DBgtiUbx5+uzxw5hQpmpo7sbDGmHiZMsZpi0jh9JATc2tsnQVzrlCHcdoiUkgfxVhUY3KmGII5kTyiO8s4bREpnIw4MbcmqZtiHWyfLuO0RaRwMu3EwjpWi98daW3lZFi/LaSYmiGxsI7V4rcnzYtOBb89rN8WUkwNklhYx2rxuyKtqZwR1m8LKaamSKxdi98ove+cFdBrC2lAjZLYmdq2tK5yIui1hTSgZkjsTG0ozYlOBb8Z6LWFNJgMYtx7CPPsIN53Js2vnAz02EaaUFMkNhHkut/srnNmoMc20oQaJbGJINf9rkrrKqcFPbbRxswMiVEwP/tm0pzoVPDbgt4OIY0Gc+YBNE1xct3vTJpfORH0dghpZJsOJ8QomoODVf6oBf3pqeA3A70dwjSbjNrv7EFWU1lKJK2rnPLzNewd/zUeTrhz0Ro7EP7VD4fG/OzMQE+HwcYbTjh8VO6HITtLwdrAA5XcXQM+uuGEw0flfjBZWYrGvRN/xhwEfR0Cm2444fRByRnMZ0uJZN515YHeWmCzDSecPiQ5g+HqUvTenlkN1iPorww22nDC6SOSMxitLgXVyTf+vHiPvdLghEvNJW/vkS1F496ZqZInOXX+VgBOuNRY8vYe2VKYqrkWvMM89FkCH4DvMlqvPSr/A6EqeejLeKXC/Bba/EwTa26jshS9M2+78rztxaTeq3kpamyjshQygKvKgLicSs1LUGPRUjRmT5aXDRfFTc/7AMZSRXk4HPR2ye7fhh1ATOKw9I7kTb028L2PBIey4DLsUjyw/9dhBp2Wgrn/HbictRSDLmcthbCWslgsFl/AL9m4Ky0YI4p1AAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANdSURBVHhe7ZgLjtswDET36Ll5CxdkQD0NJcp2Em/qBwy0pvgZsVsU6M/Pzc3Nzc338WcB1n4FfOTGFq5KwRm/AjzgdKH/dYHRtwlzr8EnFpHpEsu5yjKojyzmzN8OBXP2KPR6PWebfjwencKDDuvliznTKBehdOY8vmWJ5x+TaHSmSS5A6cx5fEuJsIimmTfk3RFFuAhfhsPavbJeNSrDKzkrir1msHavrFcNH6xMxBjvjiqbl90dlfWrweERFeewo1Iw56isZx1lIoup+G/Qy5ei7q6s4LmOeuQg1myHOVcSfK6hHjeINfkq7woifPMU9bBBrMsPgz+uDL55ihV1zZPYsCaYeJtmtK8tYoXdoCSW1sS6CHPO0Arta4tYoRzK2Kgm5HQxwpyRMkZ3kfa1RaywM5LE0ppJXRdbIfZZpX1tESvsTCexYZ2q5feKvLZyKqLfJaxYmhGxYZ2q5XcmzxudDr8zot8lrFgaFLFhnarld0VeUzlHRL9LWLE0JWLLtfym/H7lrECvS1gDaVTEjtQuy+sqJ6HXJayBNCNiR2qH8pzR6fBbQa9LWIPOIOPZIObFh2TfM3l+5VTQ4zLWRJoSsY5Bbvqt7lbOGfS4jDWRRkWsY5CbflfldZUzQo/LeGNlRsQkzN/g/86zH+U5o9Phd4TedmGNpEERkzB/Y3UprK+ehN52YY0aQ2EAjUqY6/mVpfjd6HT4raC3XVij2LQ5EUvxvPjYylJGwuzhaT+fQ2jYmYnfs6GqZuWvkN+Pzhn0tBvRuDlxl+I18ZErS2Gtmr/BXNScA4duJOHhULtvTFaW4vHs5M/MIfS1CzbdSMLTgZbTmJ8tZaQwN1UGvS3BZhtJeDrIchrD1aX4fTxnNawn9FeGjTaS8HSI5TRGq0uhVvKDvyy+xrMykIRLzS3v2WO2FI9n50yVPMup868CJOFSY8t79pgtRamaG+Ed8+izBAfgu4zXe4/Kv0BUJY++glcp5i/hzY80ieY2KkvxuzA7VebtWSzqs5q34sY2KksRD0hVeSCXU6l5C25stBSPxVPlzR43ioee1wHGphrl8XHonTK7/xjxAWaSj5V3Iq/rtcF5vxI+KsJlxKVksP/XER7aLYW5/x1czr2UgC/nXorgXsrNzc3NF/AXOvYfQpc43LMAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANXSURBVHhe7ZiBjttACETv0/PnrVxBhJ+HXbCdxJf6SWjPLAOz9KpK/fm5ubm5ufk+/jSg9ivgIxeWdDUUnPErwANOD/S/LjD6tsDca/CJRWRxieVcZRmMjyzmzN8OBWv2ROj1es42/Xg8NhEedDhevpgzjXIRKs6cx7e0eP4xiUZnmuQCVJw5j28pERaxauYNeXckIlyEL8Ohdm9YrxqV4ZWaTsReM6jdG9arhg9WJmKOd0cjm5fdHQ3rV4PDIyrPYUdDwZqjYT3rKBNZTuV/Q7x8KeruyhE811GPHORW22HNlQI+e6jHDXKrelV3hSB88xT1sEFuUx8Gfzwy+OYpJto0T3JDTTDxtpixfm0RE24GJblUE3UR1pwRHdavLWJCOZS5kSbUbHKENaPIGN1F1q8tYsKNkSSXaia6Ta5D7NNl/doiJtyYTnJDndLyuxOurZyK6LeFiaUZkRvqlJbfWXjd6HT4nRH9tjCxNChyQ53S8rsSrqmcI6LfFiaWpkSureU3w+87ZwV6bWENpFGRO6Jth+sqJ6HXFtZAmhG5I9pheM3odPitoNcW1mBjkPlsEOviQ7LvWXh95VTQYxtrIk2J3Iaslv/nyhrO6pwz6LGNNZFGRW5DVltdyihcVzkj9NjGGyszIidh/UJ3KV4zOh1+R+htF9ZIGhQ5CesXukuhvnoSetuFNZKmRE6S1VeW4nej0+G3gt52YY1WJsMAmk9R9ZWljMJ1ldN+PgfRWA3zM8Xr4oM6f4UwR54z6Gk3oeHGYPyeDVWazlKojXMjrIXmHNTQeOIuxTXRZGUpns9O/swaQl+7YNOFJD0daDUr87OljCLMTSOD3lqw2UKSng6ympXh6lL8Pp4zDfWE/sqw0UKSng6xmpXR6lIYnfrgL8v3eCoDSbrU3OqePWZL8Xx2zqJSZzV1/ilAki41trpnj9lSVFRrI7xjHX2W4AB8l3G996j8C8So1NFX8CqD9S28+ZEm0dxCZSl+F2ankXl7ioU+07wVN7ZQWYp4QBqVB3I5Fc1bcGOjpXgunqpu9rhRPvS8DjA2jVEdH4feKbP7jxEfYCb5WHkn6ja9FjjvV8JHRbiMuJQM9v86wkM3S2HtfweXcy8l4Mu5lyK4l3Jzc3PzBfwFuuITVyVclZEAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANVSURBVHhe7ZiBjttACETv0/PnrVxBhJ+HXbCdxJf6SWjPLAOz9KpK/fm5ubm5ufk+/jSg9ivgIxeWdDUUnPErwANOD/S/LjD6tsDca/CJRWRxieVcZRmMjyzmzN8OBWv2ROj1es42/Xg8NhEedDhevpgzjXIRKs6cx7e0eP4xiUZnmuQCVJw5j28pERaxauYNeXckIlyEL8Ohdm9YrxqV4ZWaTsReM6jdG9arhg9WJmKOd0cjm5fdHQ3rV4PDIyrPYUdDwZqjYT3rKBNZTuV/Q7x8KeruyhE811GPHORW22HNlQI+e6jHDXKrelV3hSB88xT1sEFuUx8Gfzwy+OYpJto0T3JDTTDxtpixfm0RE24GJblUE3UR1pwRHdavLWJCOZS5kSbUbHKENaPIGN1F1q8tYsKNkSSXaia6Ta5D7NNl/doiJtyYTnJDndLyuxOurZyK6LeFiaUZkRvqlJbfWXjd6HT4nRH9tjCxNChyQ53S8rsSrqmcI6LfFiaWpkSureU3w+87ZwV6bWENpFGRO6Jth+sqJ6HXFtZAmhG5klb9TxrrGF4zOh1+K+i1hTXYGGQ+G8Q6r+0uhfrqqaDHNtZEmhK5DVltdSl+1zln0GMbayKNityGrLa6lFG4rnJG6LGNN1ZmRE7C+oXuUrxmdDr8jtDbLqyRNChyEtYvdJdCffUk9LYLayRNiZwkq68sxe9Gp8NvBb3twhpJoyKXQs1CZSmjcF3ltJ/PwRtHI2EIDaao+s5fIb8fnTPoaTfWLDZencileF18ZGcp1Mb5EdZCcw5qmPqeDVWaylI8n538mTWEvnYhmq5O3A1xXTQ/W8oowtw0MuitBZstJOnpIKtZGa4uxe/jOdNQT+ivDBstJOnpEKtZGa0uhdGpD/6yfI+nMpCkS82t7tljthTPZ+csKnVWU+efAiTpUmOre/aYLUVFtTbCO9bRZwkOwHcZ13uPyr9AjEodfQWvMljfwpsfaRLNLVSW4ndhdhqZt6dY6DPNW3FjC5WliAekUXkgl1PRvAU3NlqK5+Kp6maPG+VDz+sAY9MY1fFx6J0yu/8Y8QFmko+Vd6Ju02uB834lfFSEy4hLyWD/ryM8dLMU1v53cDn3UgK+nHspgnspNzc3N1/AX8uXCOxq7oiiAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANXSURBVHhe7ZiBbtxACETz6fnzVq7ghN8Ou+Bz7pyrn4Q2ZhmYpa0q5evr5ubm5ubz+NOA2o+Aj9zY0tVQcMavAA84PdD/usDoywJzr8E7FpHFJZZzlWUw3rKYM/92KFhzJEKvn+ds09/f30OEBz0dP76YM41yESrOnMe3tHj8MYlGZ5rkAlScOY9vKREWsWvmDXn3TES4CF+GQ+3RsF41KsMrNZ2IvVZQezSsVw0frEzEHO+ejWxedvdsWL8aHB5ReQ57NhSseTasZx1lIsup/G+IH1+KurtyBM911CMnud12WHOlgM8e6nGT3K5e1V0hCN+8RD1skhvqw+C3RwbfvMREQ/MkN9UEEy+LFfvXFjHhMCjJpZqoi7DmjOiwf20RE8qhzM00oWbIEdbMImN2F9m/togJByNJLtUsdEOuQ+zTZf/aIiYcTCe5qU5p+d0J11ZORfTbwsTSjMhNdUrL7yy8bnY6/M6IfluYWBoUualOafldCddUzhnRbwsTS1MiV9LydyOsYX33rECvLayBNCpyJa36pRHrKuG6yknotYU1kGZErqQ9shSvmZ0OvxX02sIaDAaZzwaxzmu7S6G+eirosY01kaZEbiCrrS7F7zrnCnpsY02kUZEbyGqrS5mF6ypnhB7beGNlRuQkrN/oLsVrZqfD7wi9HcIaSYMiJ2H9Rncp1FdPQm+HsEbSlMhJsvrKUvxudjr8VtDbIayRNCpyKdRsVJYyC9dVTvv5HLyxMiNyKdRsdP4J+f3sXEFPh7FmO3NhCE2nqPrOUqj1k7AWmnPwQXHoJJfiddFkZSnoP5z8mTWEvg4Rmg1D43dloNKtljKLMDeNDHprIZrtTtxNcV00XF2K38dzpaGe0F8ZNtpI0sshVrMzWl0Ko1Mf/GX5Hg9lIEmXmlvdo8dqKZ7PzlVU6qymzj8FSNKlxlb36LFaiopqbYR3rKPPEhyA7zKu9x6V/4EYlTr6Cl5lsL6FN3+mSTS3UVmK34XZaWTeHmKhzzQvxY1tVJYiHpBG5YFcTkXzEtzYbCmei6eqWz1ulg89rwOMLWNWx8ehd8rq/m3EB5hJPlbeibqh1wbn/Ur4qAiXEZeSwf4fR3josBTW/ndwOfdSAr6ceymCeyk3Nzc3H8BfrKf+cibn9/EAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANVSURBVHhe7ZiBjtwwCETv0+/PW6WCFXkebMjmdnPbPAn5ghkY01ZV+/V1c3Nzc/N5/GlA7UfAR25s6WooOONXgAecHuh/XWD0ZYG51+Adi8jiEsu5yjIYb1nMmb87FKw5EqHXz3O26e/v7yHCg56OH1/MmUa5CBVnzuNbWjx+mUSjM01yASrOnMe3lAiL2DXzhrx7JiJchC/DofZoWK8aleGVmk7EXiuoPRrWq4YPViZijnfPRjYvu3s2rF8NDo+oPIc9GwrWPBvWs44ykeVU/jfEjy9F3V05guc66pGT3G47rLlSwGcP9bhJblev6q4QhG9eoh42yQ31YfDbI4NvXmKioXmSm2qCiZfFiv1ri5hwGJTkUk3URVhzRnTYv7aICeVQ5maaUDPkCGtmkTG7i+xfW8SEg5Ekl2oWuiHXIfbpsn9tERMOppPcVKe0/O6EayunIvptYWJpRuSmOq/jv3hZo8LrZqfD74zot4WJpUGRm+q87shS2KN6zoh+W5hYmhK5krazFL/vnBXotYU1kEZFrqRV/2nEukq4rnISem1hDaQZkStpjyzFa2anw28FvbawBoNB5rNBrPPa7lKor54KemxjTaQpkRvIaqtL8bvOuYIe21gTaVTkBrLa6lJm4brKGaHHNt5YmRE5Ces3ukvxmtnp8DtCb4ewRtKgyElYv9FdCvXVk9DbIayRNCVykqy+shS/m50OvxX0dghrJI2KXAo1G5WlzMJ1ldN+PgdvrMyIXAo1G50/Qn4/O1fQ02Gs2WCQ+dVQVd9ZCrV+EtZCcw4clBlYDVX1laV4Pjv5M2sIfR3CGsWmuxO5KV4bza+WMos4P4sMemsRmuwG8bsySOmqS/H7eK401BP6KyMa7U7cTXFdNFpdCqNTH/xl+R4PZSBJl5pb3aPHaimez85VVOqsps4/BUjSpcZW9+ixWoqKam2Ed6yjzxIcgO8yrvcelb+BGJU6+gpeZbC+hTd/pkk0t1FZit+F2Wlk3h5ioc80L8WNbVSWIh6QRuWBXE5F8xLc2Gwpnounqls9bpYPPa8DjC1jVsfHoXfK6v5txAeYST5W3om6odcG5/1K+KgIlxGXksH+H0d46LAU1v53cDn3UgK+nHspgnspNzc3Nx/AX8HU9YSq8+HIAAAAAElFTkSuQmCC","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANXSURBVHhe7ZiBjtQwDET59PtzUJG9uC/jxO72dntLn2Tl6njsiQEh+PXr5ubm5ubz+N2A2o+Aj9zY0tVQcMaPAA84PdD/usDoywJzr8E7FpHFJZZzlWUw3rKYM393KFhzJEKv7+ds019fX0OEBz0d376YM41yESrOnMe3tHj8MolGZ5rkAlScOY9vKREWsWvmDXn3TES4CF+GQ+3RsF41KsMrNZ2IvVZQezSsVw0frEzEHO+ejWxedvdsWL8aHB5ReQ57NhSseTasZx1lIsup/E+Ib1+KurtyBM911CMnud12WHOlgM8e6nGT3K5e1V0hCN+8RD1skhvqw+C3RwbfvMREQ/MkN9UEEy+LFfvXFjHhMCjJpZqoi7DmjOiwf20RE8qhzM00oWbIEdbMImN2F9m/togJByNJLtUsdEOuQ+zTZf/aIiYcTCe5qc7r+I871lTDtZVTEf22MLE0I3JTndcdWYrXzU6H3xnRbwsTS4MiN9V53ZGlsEf1nBH9tjCxNCVyJW1nKX7fOSvQawtrII2KXEmr/tOIdZVwXeUk9NrCGkgzIlfSHlmK18xOh98Kem1hDQaDzGeDWOe13aVQXz0V9NjGmkhTIjeQ1VaX4nedcwU9trEm0qjIDWS11aXMwnWVM0KPbbyxMiNyEtZvdJfiNbPT4XeE3g5hjaRBkZOwfqO7FOqrJ6G3Q1gjaUrkJFl9ZSl+Nzsdfivo7RDWSBoVuRRqNipLmYXrKqf9fA7eWJkRuRRqNjp/hPx+dq6gp8NYs8Eg86uhqr6zFGr9JKyF5hzUoEkuhZqNylI8n538mTWEvg5hjXYDwwAamaI0q6XMQvlgZNBbC2sQm+1O5KZ4bTRcXQrm+OihLgsF/ZUJDQaDHEgtUbrqUhid+uAvy/d4KP812J24W+Ja16+W4vnsXEWlzmrq/FWAJF1qbHWPHqulqKjWRnjHOvoswQH4LuN671H5G4hRqaOv4FUG61t482eaRHMblaX4XZidRubtIRb6TPNS3NhGZSniAWlUHsjlVDQvwY3NluK5eKq61eNm+dDzOsDYMmZ1fBx6p6zu30Z8gJnkY+WdqBt6bXDej4SPinAZcSkZ7P9xhIcOS2HtfweXcy8l4Mu5lyK4l3Jzc3PzAfwBZArlGWa8eCAAAAAASUVORK5CYII=","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANQSURBVHhe7ZeNjtwwCITv0ffNW7mCExkPeEiyu9ltPgn5ghk80D/15+fm5ubm5vv40wC1XwEOORhpNRj4xkcAA5we0P+6gNGXBbx7Dd6xiCwusZyrLAPjLYs583cHA2v2ROj1fM42/Xg8pggDHY6nL+ZMo7gIFme+h7O0+P1lIo3ONIkLYHHmeziLRFjEppk3xLsjEcFF+DIc1O4N66WhPK7UdCL2WoHavWG9NPxhZiLm8O5oZO9ld0fD+mng4xGWx8eOBgNrjob11GEmshzLf0I8fSns7soRPOuwIYvcZjtYc6UAnz3YcEVuU8/qrhAIzryEDVbkpvrw8NsjA2deYqKpeZIrNcHEy2LFdloRE04PJblUE3URrDkjOmynFTEhfRRzlSbUTDkEa6rIqO4i22lFTDgZSXKpxmvY/2NYXYfoqct2WhETTqaTXKnzutVS1HCtcjKi3xYmpmZIrtR53Z6leF11OvidEf22MDE1SHKlzuv2LAV7qGdF9NvCxNQUyUnazlL8vnMqoNcW1oAaJTlJq/xlq4TrlBNBry2sATVDcpJ2z1K8pjod/Gag1xbWYDKI+ewhrPPa7lJQr54M9NjGmlBTJDeR1apL8bvOuQI9trEm1CjJTWS16lKqcJ1yRtBjG2/MzJAcBesH3aV4TXU6+B1Bb7uwRtQgyVGwftBdCurVE0Fvu7BG1BTJUbJ6ZSl+V50OfjPQ2y6sETVKcimoGShLqcJ1ymk/n4M3ZmZILgU1g84fIb+vzhXoaTfWbDKI+dWjrL6zFNT6iWAtaM6BPVTkUlAzUJbi+ezEn7EGQV+7sEb0UZIrQd1gtZQqwqBpZKC3FtaAPoJ51CJMoy7F7+O50qAeQX8yJo6NNifkSrw2GlWXgtGpjz6TfA/WkH2rzaN2sFqK57NzFUqd1ej8UwTiQwhqGa51/WopLNTaCN5hHfqUwAfgW8b13kP5FwhDqUNfwSsNrG/hzY80ieYGylL8LrydRubtV0z0mealuLGBshQyQBrKgLgcRfMS3Fi1FM/Fk9Wthqvyoed1AGPLqOpwOOidsrp/G3EAM4nD0jtSN/Ua4HsfCQ4VwWXEpWRg/68jDDotBWv/O3A591ICvpx7KYR7KTc3NzdfwF++L9Yun9GS1wAAAABJRU5ErkJggg==","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABBCAYAAACHHGk/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANQSURBVHhe7ZaBbtswDET76fnzDRrIgj4dqaPtJE7mBxBqKB51ZLu1Pz83Nzc3N9/Hnwao/QpwyMFIq8HANz4CGOD0gP7XBYy+LODda/CORWRxieVcZRkYb1nMmT8dDKzZE6HX8znb9OPxmCIMdDievpgzjeIiWJz5Hs7S4vfbRBqdaRIXwOLM93AWibCITTNviHdHIoKL8GU4qN0b1ktDeVyp6UTstQK1e8N6afjDzETM4d3RyN7L7o6G9dPAxyMsj48dDQbWHA3rqcNMZDmW/4R4+lLY3ZUjeNZhQxa5zXaw5koBPnuw4Yrcpp7VXSEQnHkJG6zITfXh4bdHBs68xERT8yRXaoKJl8WK7bQiJpweSnKpxmue9RdpjA7baUVMSB/FXKXxmupPdgd1VWRUd5HttCImnIwkuVTjNWwprK5D9NRlO62ICSfTSa7Ued1qKWq4VjkZ0W8LE1MzJFfqvG7PUryuOh38nBH9tjAxNUhypc7r9iwFe6hnRfTbwsTUFMlJ2s5S/L5zKqDXFtaAGiU5Sav8Z6uE65QTQa8trAE1Q3KSds9SvKY6HfzMQK8trMFkEPPZQ1jntd2loF49GeixjTWhpkhuIqtVl+J3nXMFemxjTahRkpvIatWlVOE65YygxzbemJkhOQrWD7pL8ZrqdPBzBL3twhpRgyRHwfpBdymoV08Eve3CGlFTJEfJ6pWl+F11OviZgd52YY2oUZJLQc1AWUoVrlNO+/ocvDEzQ3IpqBl0/gn5fXWuQE+7sWaTQcyvHmX1naWg1k8Ea0FzDuyhIpeCmoGyFM9nJ36NNQj62oU1oo+SXAnqBqulVBEGTSMDvbWwBtNDSa4EdQN1KX4fz5UG9Qj6kzExbY551CJMoy4Fo1PP/EK+hzeLjYvcEq93zWop0H86V6HUWY3OPwU0Zp/VxlE7WC2FhVobwTusQ58SsXk8uw2jwYHyGwhDqUNfwSsNrG/hzY80ieYGylL8LrydRubtV0z0mealuLGBshQyQBrKgLgcRfMS3Fi1FM/Fk9Wthqvyoed1AGPLqOpwOOidsrp/G3EAM4nD0jtSN/Ua4HsfCQ4VwWXEpWRg/68jDDotBWv/O3A591ICvpx7KYR7KTc3NzdfwF+vHcjD999fHwAAAABJRU5ErkJggg=="];
+</script>
 <script>
 const idiomasPreferidos = Array.isArray(navigator.languages) && navigator.languages.length
     ? navigator.languages
@@ -3223,6 +3909,7 @@ let obraApresentacaoGaleriaAtiva = false;
 let mercadoJaAberto = false;
 let canvasDesbloqueado = false;
 let fabricaJaPressionada = false;
+let fabricaPulsoMisturadorPendente = false;
 let pixelCinzaJaFabricado = false;
 let instrucaoArrastarFabricaExibida = false;
 let canvasJaPressionado = false;
@@ -3378,7 +4065,7 @@ function persistenciaHabilitada() {
 }
 
 function atualizarPulsacaoBotoesNavegacao() {
-    botaoFabrica.classList.toggle("pulsando", botaoFabrica.style.display === "block" && !fabricaJaPressionada);
+    botaoFabrica.classList.toggle("pulsando", botaoFabrica.style.display === "block" && (!fabricaJaPressionada || fabricaPulsoMisturadorPendente));
     if (botaoGaleria.style.display === "block") {
         botaoGaleria.classList.toggle("pulsando", !galeriaJaPressionada || galeriaPulsoForcado);
     } else {
@@ -3840,6 +4527,7 @@ function gravarProgressoJogo() {
             canvasDesbloqueado,
             layoutFabrica: window.obterLayoutFabrica?.(),
             fabricaJaPressionada,
+            fabricaPulsoMisturadorPendente,
             pixelCinzaJaFabricado,
             canvasJaPressionado,
             canvasPrimeiraVisitaConcluida,
@@ -3919,6 +4607,7 @@ function restaurarProgressoJogo() {
         mercadoJaAberto = Boolean(salvo.mercadoJaAberto);
         canvasDesbloqueado = obraEspecialDaTelaJaFoiRevelada();
         fabricaJaPressionada = Boolean(salvo.fabricaJaPressionada);
+        fabricaPulsoMisturadorPendente = Boolean(salvo.fabricaPulsoMisturadorPendente);
         pixelCinzaJaFabricado = Boolean(salvo.pixelCinzaJaFabricado);
         atualizarPaletaCinza();
         if (salvo.layoutFabrica) window.restaurarLayoutFabrica?.(salvo.layoutFabrica);
@@ -6290,6 +6979,7 @@ function exibirBotaoFabrica() {
 
 botaoFabrica.addEventListener("click", () => {
     fabricaJaPressionada = true;
+    fabricaPulsoMisturadorPendente = false;
     if (telaMercadoAtual === "comprar") mostrarOfertaCompraMercado();
     atualizarPulsacaoBotoesNavegacao();
     document.getElementById("tela-fabrica").style.display = "block";
@@ -6933,6 +7623,70 @@ function aplicarZoomArvoreMercado(estrutura, arvore, zoom) {
 let ponteiroArvore = null;
 let quadroRolagemArvore = null;
 let rolagemBordasArvoreArmada = false;
+let arrastoArvore = null;
+let bloquearCliqueArrastoArvore = false;
+listaOfertasCompraMercado.addEventListener("pointerdown", evento => {
+    if (!listaOfertasCompraMercado.classList.contains("com-arvore") ||
+        evento.pointerType === "touch" || evento.button !== 0) return;
+    arrastoArvore = { id:evento.pointerId, x:evento.clientX, y:evento.clientY,
+        esquerda:listaOfertasCompraMercado.scrollLeft, topo:listaOfertasCompraMercado.scrollTop, moveu:false };
+    bloquearCliqueArrastoArvore = false;
+});
+window.addEventListener("pointermove", evento => {
+    const a = arrastoArvore;
+    if (!a || a.id !== evento.pointerId) return;
+    const dx = evento.clientX - a.x, dy = evento.clientY - a.y;
+    if (!a.moveu && Math.hypot(dx, dy) < 5) return;
+    if (!a.moveu) {
+        a.moveu = true;
+        bloquearCliqueArrastoArvore = true;
+        listaOfertasCompraMercado.setPointerCapture(a.id);
+        esconderTooltipArvoreMercado();
+    }
+    ponteiroArvore = null;
+    listaOfertasCompraMercado.scrollLeft = a.esquerda - dx;
+    listaOfertasCompraMercado.scrollTop = a.topo - dy;
+});
+function encerrarArrastoArvore(evento) {
+    if (!arrastoArvore || arrastoArvore.id !== evento.pointerId) return;
+    arrastoArvore = null;
+    setTimeout(() => { bloquearCliqueArrastoArvore = false; }, 0);
+}
+window.addEventListener("pointerup", encerrarArrastoArvore);
+window.addEventListener("pointercancel", encerrarArrastoArvore);
+listaOfertasCompraMercado.addEventListener("click", evento => {
+    if (!bloquearCliqueArrastoArvore) return;
+    evento.preventDefault();
+    evento.stopImmediatePropagation();
+    bloquearCliqueArrastoArvore = false;
+}, true);
+let toquePanArvore = null;
+listaOfertasCompraMercado.addEventListener("touchstart", evento => {
+    if (!listaOfertasCompraMercado.classList.contains("com-arvore") || evento.touches.length !== 1) {
+        toquePanArvore = null;
+        return;
+    }
+    const t = evento.touches[0];
+    toquePanArvore = {x:t.clientX, y:t.clientY, esquerda:listaOfertasCompraMercado.scrollLeft,
+        topo:listaOfertasCompraMercado.scrollTop, moveu:false};
+}, {passive:true});
+listaOfertasCompraMercado.addEventListener("touchmove", evento => {
+    if (!toquePanArvore || evento.touches.length !== 1 || !listaOfertasCompraMercado.classList.contains("com-arvore")) return;
+    const t = evento.touches[0], a = toquePanArvore, dx = t.clientX-a.x, dy = t.clientY-a.y;
+    if (!a.moveu && Math.hypot(dx,dy) < 5) return;
+    a.moveu = true;
+    evento.preventDefault();
+    esconderTooltipArvoreMercado();
+    listaOfertasCompraMercado.scrollLeft = a.esquerda-dx;
+    listaOfertasCompraMercado.scrollTop = a.topo-dy;
+}, {passive:false});
+["touchend","touchcancel"].forEach(tipo => listaOfertasCompraMercado.addEventListener(tipo, evento => {
+    if (toquePanArvore?.moveu) {
+        bloquearCliqueArrastoArvore = true;
+        setTimeout(() => { bloquearCliqueArrastoArvore = false; }, 350);
+    }
+    if (evento.touches.length !== 1) toquePanArvore = null;
+}, {passive:true}));
 botaoComprar.addEventListener("click", () => {
     ponteiroArvore = null;
     rolagemBordasArvoreArmada = false;
@@ -6957,6 +7711,7 @@ function rolarPelaBordaArvore() {
     quadroRolagemArvore = requestAnimationFrame(rolarPelaBordaArvore);
 }
 listaOfertasCompraMercado.addEventListener("pointermove", evento => {
+    if (arrastoArvore?.moveu) return;
     if (evento.pointerType !== "mouse" || !listaOfertasCompraMercado.classList.contains("com-arvore")) return;
     const area = listaOfertasCompraMercado.getBoundingClientRect();
     if (!rolagemBordasArvoreArmada) {
@@ -7209,6 +7964,10 @@ function comprarItemMercado(item, indice) {
     const primeiraCompraExpansao25 = item.efeito === "obras25" && !obras25Desbloqueadas();
     itensCompradosMercado.add(item.id);
     historicoItensCompradosMercado.push({ ...item });
+    if (item.efeito === "misturarCores") {
+        fabricaPulsoMisturadorPendente = true;
+        atualizarPulsacaoBotoesNavegacao();
+    }
     window.atualizarDesbloqueioMisturador?.();
     if (primeiraCompraExpansao25) agendarObraFabricaPendente();
     if (item.efeito === "obras25") atualizarSeletorTamanhoTela();

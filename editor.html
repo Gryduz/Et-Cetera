@@ -35,9 +35,692 @@
   <section class="panel" id="content"></section>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 </main>
-<script src="./pixels-obras.js"></script>
-<script src="./layout-mercado.js"></script>
-<script src="./textos-traducao-jogo.js"></script>
+<script>
+// pixels-obras.js
+(function (raiz) {
+    function classificar(dados, indice) {
+        if (!dados || dados[indice + 3] <= 0) return "vazio";
+        const r = dados[indice], g = dados[indice + 1], b = dados[indice + 2];
+        if (r === 128 && g === 128 && b === 128) return "cinza";
+        return (r + g + b) / 3 > 127 ? "claro" : "vazio";
+    }
+    function analisar(dados) {
+        let validos = 0, cinzas = 0;
+        for (let i = 0; i + 3 < dados.length; i += 4) {
+            const tipo = classificar(dados, i);
+            if (tipo !== "vazio") validos++;
+            if (tipo === "cinza") cinzas++;
+        }
+        return { validos, cinzas, possuiCinza: cinzas > 0, valorPonderado: validos + 3 * cinzas };
+    }
+    async function analisarImagem(src, normalizarTamanho = false) {
+        const imagem = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error("Não foi possível carregar a imagem."));
+            img.src = src;
+        });
+        const tamanho = imagem.naturalWidth === 25 && imagem.naturalHeight === 25 ? 25 : 20;
+        const canvas = document.createElement("canvas");
+        canvas.width = normalizarTamanho ? tamanho : imagem.naturalWidth;
+        canvas.height = normalizarTamanho ? tamanho : imagem.naturalHeight;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+        return { ...analisar(ctx.getImageData(0, 0, canvas.width, canvas.height).data),
+            largura: imagem.naturalWidth, altura: imagem.naturalHeight, tamanho };
+    }
+    raiz.PixelsObras = { classificar, analisar, analisarImagem };
+    if (typeof module !== "undefined" && module.exports) module.exports = raiz.PixelsObras;
+})(globalThis);
+
+</script>
+<script>
+// layout-mercado.js
+// Layout compartilhado entre o editor e o jogo.
+// Traça a partir das bordas dos nós, evitando outros itens na grade.
+function rotaConexaoArvore(posicoes, origemId, destinoId, tamanho, passo, deslocamentoX, deslocamentoY, lado) {
+    const origem=posicoes.get(origemId), destino=posicoes.get(destinoId);
+    if (!origem || !destino) return [];
+    const lados={cima:[0,-1],direita:[1,0],baixo:[0,1],esquerda:[-1,0]};
+    const direcoes=[[1,0],[0,1],[-1,0],[0,-1]];
+    const dx=destino.x-origem.x, dy=destino.y-origem.y;
+    const preferida=lados[lado] || (Math.abs(dx)>=Math.abs(dy) ? [Math.sign(dx),0] : [0,Math.sign(dy)]);
+    const chave=(x,y)=>x+','+y;
+    const ocupadas=new Set([...posicoes].filter(([id])=>id!==origemId&&id!==destinoId).map(([,p])=>chave(p.x,p.y)));
+    const pontos=[...posicoes.values()];
+    const minX=Math.min(...pontos.map(p=>p.x))-2,maxX=Math.max(...pontos.map(p=>p.x))+2;
+    const minY=Math.min(...pontos.map(p=>p.y))-2,maxY=Math.max(...pontos.map(p=>p.y))+2;
+    const primeiro=[origem.x+preferida[0],origem.y+preferida[1]];
+    const fila=[primeiro], anterior=new Map([[chave(...primeiro),null]]);
+    let encontrado=false;
+    for(let i=0;i<fila.length;i++){
+        const [x,y]=fila[i], k=chave(x,y);
+        if(ocupadas.has(k)) continue;
+        if(x===destino.x&&y===destino.y){encontrado=true;break;}
+        for(const [vx,vy] of direcoes){
+            const nx=x+vx,ny=y+vy,nk=chave(nx,ny);
+            if(nx<minX||nx>maxX||ny<minY||ny>maxY||ocupadas.has(nk)||nk===chave(origem.x,origem.y)||anterior.has(nk))continue;
+            anterior.set(nk,k);fila.push([nx,ny]);
+        }
+    }
+    if(!encontrado)return [];
+    const caminho=[];
+    for(let k=chave(destino.x,destino.y);k!==null;k=anterior.get(k))caminho.unshift(k.split(',').map(Number));
+    caminho.unshift([origem.x,origem.y]);
+    const centro=([x,y])=>[deslocamentoX+x*passo+tamanho/2,deslocamentoY+y*passo+tamanho/2];
+    const rota=caminho.map(centro);
+    for(const [i,j] of [[0,1],[rota.length-1,rota.length-2]]){
+        const p=rota[i],q=rota[j];
+        p[0]+=Math.sign(q[0]-p[0])*tamanho/2;p[1]+=Math.sign(q[1]-p[1])*tamanho/2;
+    }
+    return rota;
+}
+function caminhoConexaoMercado(a,b,tamanho,lado) {
+    const meio=tamanho/2, ax=a.x+meio, ay=a.y+meio, bx=b.x+meio, by=b.y+meio;
+    const vetores={cima:[0,-1],direita:[1,0],baixo:[0,1],esquerda:[-1,0]};
+    const [dx,dy]=vetores[lado]|| (Math.abs(bx-ax)>Math.abs(by-ay) ? [Math.sign(bx-ax),0] : [0,Math.sign(by-ay)||-1]);
+    const inicio=[ax+dx*meio,ay+dy*meio];
+    const horizontal=Math.abs(bx-ax)>=Math.abs(by-ay);
+    const fim=horizontal ? [bx-Math.sign(bx-ax)*meio,by] : [bx,by-(Math.sign(by-ay)||1)*meio];
+    if(dx) {
+        const trilho=ax+dx*(meio+24);
+        return [inicio,[trilho,ay],[trilho,fim[1]],fim];
+    }
+    const trilho=ay+dy*(meio+24);
+    return [inicio,[ax,trilho],[fim[0],trilho],fim];
+}
+function calcularLayoutMercado(itensDoMapa, dadosFamiliaItem, requisitosDesbloqueioItem, posicoesManuais = {}) {
+    const direcoes = {
+        cursor: [0, -1], engrenagem: [1, 0], "túnel da carpa": [0, -1], vendedor: [-1, 0]
+    };
+    const posicoesGrade = new Map();
+    const ocupadas = new Set();
+    const direcaoItem = new Map();
+    const reservar = (item, x, y) => {
+        ocupadas.add(x + "," + y); posicoesGrade.set(item.id, {x, y});
+    };
+    const familia = item => dadosFamiliaItem(item.nome).familia;
+    const nivel = item => dadosFamiliaItem(item.nome).nivel;
+    const ordenar = (a,b) => nivel(a)-nivel(b) || (Number(a.preco)||0)-(Number(b.preco)||0);
+    const cursor = itensDoMapa.filter(item => familia(item) === "cursor")
+        .sort((a,b) => Number(Boolean(b.itemInicial))-Number(Boolean(a.itemInicial)) ||
+            Number(dadosFamiliaItem(a.nome).temNumeral)-Number(dadosFamiliaItem(b.nome).temNumeral) ||
+            ordenar(a,b) || a.id.localeCompare(b.id))[0];
+    if (cursor) reservar(cursor, 0, 0);
+    // Os quatro ramos principais partem sempre do centro.
+    const bases = new Map();
+    for (const [nome, [dx,dy]] of Object.entries(direcoes)) {
+        if (nome === "túnel da carpa") continue;
+        const base = itensDoMapa.filter(item => familia(item) === nome && item !== cursor)
+            .sort((a,b) => (nome === "cursor" ? nivel(a)-nivel(b) : ordenar(a,b)) || a.id.localeCompare(b.id))[0];
+        if (!base) continue;
+        reservar(base, dx, dy);
+        direcaoItem.set(base.id, [dx,dy]);
+        bases.set(nome, base);
+    }
+    const cursorII = bases.get("cursor");
+    const tunelBase = itensDoMapa.filter(item => familia(item) === "túnel da carpa")
+        .sort((a,b) => ordenar(a,b) || a.id.localeCompare(b.id))[0];
+    if (cursorII && tunelBase) {
+        const origem = posicoesGrade.get(cursorII.id);
+        reservar(tunelBase, origem.x + 1, origem.y - 1);
+        direcaoItem.set(tunelBase.id, [0,-1]);
+    }
+    if (cursor) direcaoItem.set(cursor.id, [0,-1]);
+    const todosPorId = new Map(itensDoMapa.map(item => [item.id,item]));
+    const pais = new Map();
+    for (const base of bases.values()) if (cursor) pais.set(base.id, cursor.id);
+    if (cursorII && tunelBase) pais.set(tunelBase.id, cursorII.id);
+    for (const item of itensDoMapa) {
+        if (posicoesGrade.has(item.id)) continue;
+        const requisitos = requisitosDesbloqueioItem(item).filter(id => todosPorId.has(id) && id !== item.id);
+        const anteriorFamilia = requisitos.find(id => familia(todosPorId.get(id)) === familia(item));
+        const requisitoDeRamo = requisitos.find(id => id !== cursor?.id && direcoes[familia(todosPorId.get(id))]);
+        const outroRequisito = requisitos.find(id => id !== cursor?.id);
+        pais.set(item.id, anteriorFamilia || requisitoDeRamo || outroRequisito || requisitos[0] || cursor?.id);
+    }
+    const filhos = new Map();
+    for (const [id,pai] of pais) {
+        // Os quatro primeiros itens já têm posição fixa ao redor do Cursor.
+        if (posicoesGrade.has(id)) continue;
+        if (!filhos.has(pai)) filhos.set(pai, []);
+        filhos.get(pai).push(id);
+    }
+    for (const grupo of filhos.values()) grupo.sort((a,b) => ordenar(todosPorId.get(a),todosPorId.get(b)) || a.localeCompare(b));
+    const posicionarFilhos = pai => {
+        const origem = posicoesGrade.get(pai);
+        const direcao = direcaoItem.get(pai);
+        if (!origem || !direcao) return;
+        const [dx,dy] = direcao, px = -dy, py = dx;
+        const grupo = filhos.get(pai) || [];
+        const desvios = grupo.length === 1 ? [0] : grupo.length % 2 ? [0,-1,1] : [-1,1];
+        for (let n=2;desvios.length<grupo.length;n++) desvios.push(-n,n);
+        grupo.forEach((id,i) => {
+            const desvio = desvios[i];
+            let distancia = 1;
+            let x = origem.x + dx*distancia + px*desvio, y = origem.y + dy*distancia + py*desvio;
+            while (ocupadas.has(x + "," + y)) {
+                distancia++;
+                x = origem.x + dx*distancia + px*desvio; y = origem.y + dy*distancia + py*desvio;
+            }
+            reservar(todosPorId.get(id),x,y);
+            direcaoItem.set(id,[dx,dy]);
+        });
+        grupo.forEach(posicionarFilhos);
+    };
+    for (const id of [...posicoesGrade.keys()]) posicionarFilhos(id);
+    // Itens sem caminho válido continuam acessíveis em uma ramificação adicional.
+    for (const item of itensDoMapa) if (!posicoesGrade.has(item.id)) {
+        let x=1, y=1;
+        while (ocupadas.has(x + "," + y)) x++;
+        reservar(item,x,y); direcaoItem.set(item.id,[1,0]);
+    }
+
+    for (const item of itensDoMapa) {
+        const p = posicoesManuais?.[item.id];
+        if (item === cursor || !p || !Number.isInteger(p.x) || !Number.isInteger(p.y)) continue;
+        posicoesGrade.set(item.id, {x:p.x,y:p.y});
+        const pai = posicoesGrade.get(pais.get(item.id));
+        if (pai) {
+            const dx=p.x-pai.x, dy=p.y-pai.y;
+            if (dx || dy) direcaoItem.set(item.id, Math.abs(dx)>=Math.abs(dy) ? [Math.sign(dx),0] : [0,Math.sign(dy)]);
+        }
+    }
+    return {posicoesGrade, direcaoItem, ocupadas: new Set([...posicoesGrade.values()].map(p => p.x+","+p.y)), pais, cursor};
+}
+
+
+</script>
+<script>
+// textos-traducao-jogo.js
+const CATALOGO_TRADUCAO_JOGO = {
+  "GALERIA": {
+    "traducao": "GALLERY",
+    "categoria": "buttons"
+  },
+  "MERCADO": {
+    "traducao": "MARKET",
+    "categoria": "buttons"
+  },
+  "TELA": {
+    "traducao": "CANVAS",
+    "categoria": "buttons"
+  },
+  "FÁBRICA": {
+    "traducao": "FACTORY",
+    "categoria": "interface"
+  },
+  "EDITAR FÁBRICA": {
+    "traducao": "EDIT FACTORY",
+    "categoria": "interface"
+  },
+  "ADICIONAR FÁBRICA": {
+    "traducao": "ADD FACTORY",
+    "categoria": "interface"
+  },
+  "ADICIONAR ESTEIRA": {
+    "traducao": "ADD CONVEYOR",
+    "categoria": "interface"
+  },
+  "ADICIONAR BURACO": {
+    "traducao": "ADD HOLE",
+    "categoria": "interface"
+  },
+  "GIRAR ESTEIRA": {
+    "traducao": "ROTATE CONVEYOR",
+    "categoria": "interface"
+  },
+  "R para girar a esteira": {
+    "traducao": "R to rotate the conveyor",
+    "categoria": "interface"
+  },
+  "OBRAS": {
+    "traducao": "ARTWORKS",
+    "categoria": "buttons"
+  },
+  "MINHAS OBRAS": {
+    "traducao": "MY ARTWORKS",
+    "categoria": "buttons"
+  },
+  "PUBLICAR": {
+    "traducao": "PUBLISH",
+    "categoria": "buttons"
+  },
+  "PUBLICAR ARTE": {
+    "traducao": "PUBLISH ARTWORK",
+    "categoria": "interface"
+  },
+  "EDITAR OBRA": {
+    "traducao": "EDIT ARTWORK",
+    "categoria": "buttons"
+  },
+  "EXCLUIR": {
+    "traducao": "DELETE",
+    "categoria": "buttons"
+  },
+  "SALVAR": {
+    "traducao": "SAVE",
+    "categoria": "interface"
+  },
+  "Tem certeza de que deseja excluir esta obra do jogo?": {
+    "traducao": "Are you sure you want to remove this artwork from the game?",
+    "categoria": "interface"
+  },
+  "Obra publicada!": {
+    "traducao": "Artwork published!",
+    "categoria": "interface"
+  },
+  "BAIXAR": {
+    "traducao": "DOWNLOAD",
+    "categoria": "buttons"
+  },
+  "Título": {
+    "traducao": "Title",
+    "categoria": "interface"
+  },
+  "Descrição": {
+    "traducao": "Description",
+    "categoria": "interface"
+  },
+  "Autor": {
+    "traducao": "Author",
+    "categoria": "interface"
+  },
+  "Pixels usados": {
+    "traducao": "Pixels used",
+    "categoria": "interface"
+  },
+  "PRETO": {
+    "traducao": "BLACK",
+    "categoria": "buttons"
+  },
+  "BRANCO": {
+    "traducao": "WHITE",
+    "categoria": "buttons"
+  },
+  "LIMPAR": {
+    "traducao": "CLEAR",
+    "categoria": "buttons"
+  },
+  "DESFAZER": {
+    "traducao": "UNDO",
+    "categoria": "buttons"
+  },
+  "Tem certeza de que deseja limpar a tela?": {
+    "traducao": "Are you sure you want to clear the canvas?",
+    "categoria": "interface"
+  },
+  "CANCELAR": {
+    "traducao": "CANCEL",
+    "categoria": "buttons"
+  },
+  "VOLTAR": {
+    "traducao": "BACK",
+    "categoria": "buttons"
+  },
+  "VENDER": {
+    "traducao": "SELL",
+    "categoria": "buttons"
+  },
+  "COMPRAR": {
+    "traducao": "BUY",
+    "categoria": "buttons"
+  },
+  "Obras reveladas": {
+    "traducao": "Artworks revealed",
+    "categoria": "interface"
+  },
+  "Obras próprias reveladas": {
+    "traducao": "Own artworks revealed",
+    "categoria": "interface"
+  },
+  "Moedas disponíveis": {
+    "traducao": "Available coins",
+    "categoria": "interface"
+  },
+  "Ofertas para comprar": {
+    "traducao": "Offers to buy",
+    "categoria": "interface"
+  },
+  "Ícones dos itens comprados": {
+    "traducao": "Purchased item icons",
+    "categoria": "interface"
+  },
+  "Nenhuma obra repetida disponível para venda.": {
+    "traducao": "No duplicate artworks available to sell.",
+    "categoria": "interface"
+  },
+  "Ainda não há ofertas para comprar.": {
+    "traducao": "There are no offers to buy yet.",
+    "categoria": "interface"
+  },
+  "RECOMPENSA": {
+    "traducao": "REWARD",
+    "categoria": "buttons"
+  },
+  "CONTINUAR": {
+    "traducao": "CONTINUE",
+    "categoria": "buttons"
+  },
+  "RECEBIDA": {
+    "traducao": "RECEIVED",
+    "categoria": "buttons"
+  },
+  "Obra selecionada": {
+    "traducao": "Selected artwork",
+    "categoria": "interface"
+  },
+  "Obras da galeria": {
+    "traducao": "Gallery artworks",
+    "categoria": "interface"
+  },
+  "Continuar diálogo": {
+    "traducao": "Continue dialogue",
+    "categoria": "interface"
+  },
+  "Continuar para a próxima mensagem": {
+    "traducao": "Continue to the next message",
+    "categoria": "interface"
+  },
+  "Pixel art descoberta": {
+    "traducao": "Discovered pixel art",
+    "categoria": "interface"
+  },
+  "Vender esta obra por {value} moedas": {
+    "traducao": "Sell this artwork for {value} coins",
+    "categoria": "interface"
+  },
+  "Comprar {name} por {price} moedas": {
+    "traducao": "Buy {name} for {price} coins",
+    "categoria": "interface"
+  },
+  "Pixel por clique": {
+    "traducao": "Pixels per click",
+    "categoria": "interface"
+  },
+  "Pixels automáticos": {
+    "traducao": "Automatic pixels",
+    "categoria": "interface"
+  },
+  "Vendas automáticas": {
+    "traducao": "Automatic sales",
+    "categoria": "interface"
+  },
+  "a cada 5 s": {
+    "traducao": "per 5 s",
+    "categoria": "interface"
+  },
+  "Pixels por Engrenagem": {
+    "traducao": "Pixels per Gear",
+    "categoria": "interface"
+  },
+  "Valor das obras": {
+    "traducao": "Artwork value",
+    "categoria": "interface"
+  },
+  "moedas": {
+    "traducao": "coins",
+    "categoria": "interface"
+  },
+  "Ícone de {name}": {
+    "traducao": "Icon of {name}",
+    "categoria": "interface"
+  },
+  "Ei... Aqui embaixo...": {
+    "traducao": "Hey... Down here...",
+    "categoria": "interface"
+  },
+  "Eu quero te mostrar uma coisa.": {
+    "traducao": "I want to show you something.",
+    "categoria": "interface"
+  },
+  "Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...": {
+    "traducao": "They wanted to throw this masterpiece away, but I secretly took it and kept it here...",
+    "categoria": "interface"
+  },
+  "Vou manter outras obras que você encontrar, mas não conte para ninguém, nem para você mesmo!": {
+    "traducao": "I'll keep the other artworks you find, too. Don't tell anyone—not even yourself!",
+    "categoria": "interface"
+  },
+  "Vou também te dar um prêmio para cada obra nova que você encontrar.": {
+    "traducao": "I'll also give you a reward for every new artwork you find.",
+    "categoria": "interface"
+  },
+  "Tente clicar nas obras para coletar ■ como recompensa.": {
+    "traducao": "Click the artworks to collect ■ as a reward.",
+    "categoria": "interface"
+  },
+  "Descobri que tem maluco que compra suas obras repetidas, então vou guardar elas também....": {
+    "traducao": "I found out that some crazy people buy your duplicate artworks, so I'll keep them too...",
+    "categoria": "interface"
+  },
+  "Você pode vender as obras por ■ clicando nelas aqui e usar ■ para comprar cositas depois.": {
+    "traducao": "You can sell artworks here by clicking them, then use ■ to buy things.",
+    "categoria": "interface"
+  },
+  "Vou te dar o primeiro item de graça, mas depois você que se vire!": {
+    "traducao": "I'll give you the first item for free, but after that, you're on your own!",
+    "categoria": "interface"
+  },
+  "Nunca mais você vai poder dizer que nunca te dei nada.": {
+    "traducao": "Now you can never say I didn't give you anything.",
+    "categoria": "interface"
+  },
+  "Aqui você pode desenhar suas próprias pixel arts. Cada pixel branco custa 1 moeda, e apagar um pixel devolve a moeda.": {
+    "traducao": "Here you can draw your own pixel art. Each white pixel costs 1 coin, and erasing a pixel refunds the coin.",
+    "categoria": "interface"
+  },
+  "Aqui você pode publicar a obra que criou na Tela.": {
+    "traducao": "Here you can publish the artwork you created on the Canvas.",
+    "categoria": "interface"
+  },
+  "O Sr. Sorrisa está feliz em te ver.": {
+    "traducao": "Mr. Smiles is happy to see you.",
+    "categoria": "interface"
+  },
+  "Nunca vi imbu ser tão gostoso.": {
+    "traducao": "I've never seen an imbu taste so good.",
+    "categoria": "interface"
+  },
+  "Ele ilumina seus dias, você queira ou não, não adianta se esconder, renda-se.": {
+    "traducao": "He brightens your days whether you like it or not. There's no point hiding; give in.",
+    "categoria": "interface"
+  },
+  "A casa dos Illuminatis, eles estão de olho em nós.": {
+    "traducao": "The Illuminati's home. They're watching us.",
+    "categoria": "interface"
+  },
+  "Ela sempre fala a verdade.": {
+    "traducao": "She always tells the truth.",
+    "categoria": "interface"
+  },
+  "Foi descoberto em 2024 que as estrelas, na realidade, são pequenos furos no véu celeste. São pequenas janelas para o além.": {
+    "traducao": "In 2024, it was discovered that stars are actually tiny holes in the celestial veil. They are little windows to the afterlife.",
+    "categoria": "interface"
+  },
+  "Famoso pela sua atuação em diversas animações em Flash": {
+    "traducao": "Famous for appearing in many Flash animations.",
+    "categoria": "interface"
+  },
+  "Por anos, matemáticos debateram se existe algum número menor que três. Por mais incrível que pareça, a resposta é: sim.": {
+    "traducao": "For years, mathematicians debated whether any number is smaller than three. As incredible as it may seem, the answer is: yes.",
+    "categoria": "interface"
+  },
+  "É um tabuleiro de xadrez para principiantes.": {
+    "traducao": "It's a chessboard for beginners.",
+    "categoria": "interface"
+  },
+  "É a janela da alma.": {
+    "traducao": "It's the window to the soul.",
+    "categoria": "interface"
+  },
+  "Juntando 8 fatias, você ganha o direito de fazer um pedido!": {
+    "traducao": "Put 8 slices together and you earn the right to make a wish!",
+    "categoria": "interface"
+  },
+  "O consumo de alimentos com esse símbolo deve ser evitado.": {
+    "traducao": "Avoid eating food marked with this symbol.",
+    "categoria": "interface"
+  },
+  "Em todos os casos de irmãos gêmeos, ambos foram gestados pela mesma pessoa. Uma coincidência fascinante.": {
+    "traducao": "In every case of twins, both were carried by the same person. A fascinating coincidence.",
+    "categoria": "interface"
+  },
+  "Não sei dizer qual face do cubo está na frente... Eu estou com medo.": {
+    "traducao": "I can't tell which face of the cube is in front... I'm scared.",
+    "categoria": "interface"
+  },
+  "Come folhas secas e observa os humanos.": {
+    "traducao": "It eats dry leaves and watches humans.",
+    "categoria": "interface"
+  },
+  "É o Gato Primordial, é primordial pois vem primeiro.": {
+    "traducao": "This is the Primordial Cat. It is primordial because it came first.",
+    "categoria": "interface"
+  },
+  "Gato Primordial": {
+    "traducao": "Primordial Cat",
+    "categoria": "interface"
+  },
+  "Sr. Sorrisa": {
+    "traducao": "Mr. Smiles",
+    "categoria": "interface"
+  },
+  "Astro-rei": {
+    "traducao": "Star King",
+    "categoria": "interface"
+  },
+  "Pirâmide": {
+    "traducao": "Pyramid",
+    "categoria": "interface"
+  },
+  "Lua": {
+    "traducao": "Moon",
+    "categoria": "interface"
+  },
+  "Cachorro": {
+    "traducao": "Dog",
+    "categoria": "interface"
+  },
+  "Estrelas": {
+    "traducao": "Stars",
+    "categoria": "interface"
+  },
+  "Boneco palito": {
+    "traducao": "Stick Figure",
+    "categoria": "interface"
+  },
+  "Tabuleiro": {
+    "traducao": "Chessboard",
+    "categoria": "interface"
+  },
+  "Olho": {
+    "traducao": "Eye",
+    "categoria": "interface"
+  },
+  "Fatia de pizza": {
+    "traducao": "Pizza Slice",
+    "categoria": "interface"
+  },
+  "Radioatividade": {
+    "traducao": "Radioactivity",
+    "categoria": "interface"
+  },
+  "Gêmeos": {
+    "traducao": "Twins",
+    "categoria": "interface"
+  },
+  "Cubo": {
+    "traducao": "Cube",
+    "categoria": "interface"
+  },
+  "Carlos Antônio Garibaldi": {
+    "traducao": "Carlos Antônio Garibaldi",
+    "categoria": "interface"
+  },
+  "Imbu": {
+    "traducao": "Imbu",
+    "categoria": "interface"
+  },
+  "<3": {
+    "traducao": "<3",
+    "categoria": "interface"
+  },
+  "Clique poderoso": {
+    "traducao": "Powerful Click",
+    "categoria": "interface"
+  },
+  "Revela <x> pixel extra a cada clique.": {
+    "traducao": "Reveals <x> extra pixel per click.",
+    "categoria": "interface"
+  },
+  "Segurar o quadrado gera 1 clique por segundo.": {
+    "traducao": "Holding the square generates 1 click per second.",
+    "categoria": "interface"
+  },
+  "Revela +1 pixel automaticamente a cada 5 segundos.": {
+    "traducao": "Automatically reveals +1 pixel every 5 seconds.",
+    "categoria": "interface"
+  },
+  "Aumenta o valor das obras em 5% por unidade comprada.": {
+    "traducao": "Increases artwork value by 5% per unit purchased.",
+    "categoria": "interface"
+  },
+  "\"Dê a um cachorro um osso e ele ficará feliz por alguns minutos. Dê a um cachorro o monopólio da propriedade da mídia e ele influenciará a política nacional.\"": {
+    "traducao": "\"Give a dog a bone and it will be happy for a few minutes. Give a dog a monopoly over the media and it will influence national politics.\"",
+    "categoria": "interface"
+  },
+  "O primeiro item chama Clique poderoso": {
+    "traducao": "The first item is called Powerful Click",
+    "categoria": "interface"
+  },
+  "Fábrica": {
+    "traducao": "Factory",
+    "categoria": "items"
+  },
+  "Esteira": {
+    "traducao": "Conveyor",
+    "categoria": "items"
+  },
+  "Buraco": {
+    "traducao": "Hole",
+    "categoria": "items"
+  },
+  "Produz moedas para as esteiras.": {
+    "traducao": "Produces coins for conveyors.",
+    "categoria": "items"
+  },
+  "Transporta moedas pelo tabuleiro.": {
+    "traducao": "Transports coins across the board.",
+    "categoria": "items"
+  },
+  "Recolhe as moedas e adiciona ao saldo.": {
+    "traducao": "Collects coins and adds them to the balance.",
+    "categoria": "items"
+  },
+  "CONCLUIR EDIÇÃO": {
+    "traducao": "FINISH EDITING",
+    "categoria": "buttons"
+  },
+  "ÁRVORE DE HABILIDADES": {
+    "traducao": "SKILL TREE",
+    "categoria": "buttons"
+  },
+  "Pixels per click": {
+    "traducao": "Pixels per click",
+    "categoria": "interface"
+  },
+  "Click interval": {
+    "traducao": "Click interval",
+    "categoria": "interface"
+  },
+  "Intervalo por clique": {
+    "traducao": "Click interval",
+    "categoria": "interface"
+  }
+};
+
+</script>
 <script>
 const LOCAL_KEY='et_cetera_config_editor_local';
 const SHORTCUT_SETTINGS_KEY='et_cetera_shortcut_settings';
