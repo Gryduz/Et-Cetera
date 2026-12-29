@@ -193,7 +193,7 @@ button, input, textarea, select, option {
     transition: opacity 0.6s ease;
 }
 
-#botao-canvas, #botao-fabrica {
+#botao-canvas, #botao-fabrica, #botao-pacotinhos {
     position: fixed;
     top: 5%;
     left: 5%;
@@ -207,7 +207,7 @@ button, input, textarea, select, option {
 
 #botao-mercado.pulsando,
 #botao-comprar.pulsando,
-#botao-canvas.pulsando, #botao-fabrica.pulsando { animation: pulso-galeria 1s ease-in-out infinite alternate; }
+#botao-canvas.pulsando, #botao-fabrica.pulsando, #botao-pacotinhos.pulsando { animation: pulso-galeria 1s ease-in-out infinite alternate; }
 
 #botao-galeria.pulsando {
     animation: pulso-galeria 1s ease-in-out infinite alternate;
@@ -262,6 +262,19 @@ button, input, textarea, select, option {
 }
 
 #apresentacao-obra-galeria.ativa { background: #000; }
+#apresentacao-obra-galeria.sobre-pacotinho { background: transparent; }
+#apresentacao-obra-galeria.sobre-pacotinho.fundo-preto { background: #000; }
+body:has(#apresentacao-obra-galeria.sobre-pacotinho) #dialogo-resultado-pacotinho {
+    z-index: 25;
+    pointer-events: none;
+}
+#dialogo-resultado-pacotinho {
+    transition: opacity 0.5s linear;
+}
+#tela-pacotinhos.apresentando-obra-pacotinho > :not(#dialogo-resultado-pacotinho) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
 
 #imagem-apresentacao-galeria {
     position: fixed;
@@ -376,7 +389,7 @@ button, input, textarea, select, option {
 #botao-voltar-galeria,
 #botao-voltar-mercado,
 #botao-voltar-canvas,
-#voltar-fabrica {
+#voltar-fabrica, #voltar-pacotinhos {
     position: absolute;
     top: 20px;
     left: 24px;
@@ -385,7 +398,7 @@ button, input, textarea, select, option {
 #cabecalho-galeria,
 #cabecalho-mercado,
 #cabecalho-canvas,
-#cabecalho-fabrica {
+#cabecalho-fabrica, #cabecalho-pacotinhos {
     margin: 0;
     padding: 18px 24px 8px;
     color: #fff;
@@ -602,7 +615,8 @@ button, input, textarea, select, option {
 #saldo-mercado,
 #saldo-canvas,
 #saldo-tela,
-#saldo-fabrica {
+#saldo-fabrica,
+#saldo-pacotinhos {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -614,6 +628,13 @@ button, input, textarea, select, option {
     line-height: 1.6;
     text-align: center;
 }
+#acoes-pacotinhos { display:flex;justify-content:center;gap:12px;margin:24px 12px 12px; }
+#quantidade-pacotinhos { font-size:11px; }
+#resultados-pacotinhos { display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,150px));justify-content:center;gap:12px;margin:20px 12px; }
+#resultados-pacotinhos img { width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;border:2px solid #fff; }
+#resultados-pacotinhos p { font-size:8px;line-height:1.6;overflow-wrap:normal;word-break:normal;hyphens:none; }
+#resultados-pacotinhos article p { width:100%; box-sizing:border-box; }
+#resultados-pacotinhos article p .palavra-obra { display:inline-block; white-space:nowrap; }
 #estatistica-pixels-mercado, #estatistica-moedas-fabrica {
     margin: 6px 0 0;
     color: #fff;
@@ -1246,7 +1267,7 @@ button, input, textarea, select, option {
         right: 12px;
         z-index: 10;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
         max-width: 360px;
         margin: 0 auto;
@@ -1303,8 +1324,8 @@ button, input, textarea, select, option {
     #cabecalho-galeria,
     #cabecalho-mercado,
     #cabecalho-canvas,
-    #cabecalho-fabrica { padding: 12px 12px 6px; font-size: 14px; }
-    #saldo-mercado, #saldo-canvas, #saldo-tela, #saldo-fabrica { margin-top: 8px; gap: 6px; font-size: 9px; }
+    #cabecalho-fabrica, #cabecalho-pacotinhos { padding: 12px 12px 6px; font-size: 14px; }
+    #saldo-mercado, #saldo-canvas, #saldo-tela, #saldo-fabrica, #saldo-pacotinhos { margin-top: 8px; gap: 6px; font-size: 9px; }
     #canvas-pixelart { width: min(88vw, 48vh, 400px); }
     .canvas-conteudo { gap: 12px; margin-top: 14px; }
     .canvas-desenho-linha { display: contents; }
@@ -1564,7 +1585,11 @@ button, input, textarea, select, option {
     transform: var(--botao-layout-transform, translate(0, 0)) translateY(5px) !important;
 }
 #cor-canvas-branco[aria-pressed="true"] { border-color: #000 !important; }
-#botao-galeria, #botao-mercado, #botao-canvas { --botao-layout-transform: scale(var(--gallery-scale, 1)); }
+#botao-galeria, #botao-mercado, #botao-canvas, #botao-fabrica, #botao-pacotinhos { --botao-layout-transform: scale(var(--gallery-scale, 1)); }
+@media (max-width: 640px) {
+    #navegacao-jogo > #botao-pacotinhos { position: static; width: 100%; min-width: 0; transform: none; }
+    #navegacao-jogo.um-botao > #botao-pacotinhos { width: 50%; }
+}
 #botao-continuar { --botao-layout-transform: translate(0, 0); }
 .botao-avanco-dialogo { --botao-layout-transform: translate(-50%, -50%); }
 .botao-quadrado {
@@ -1586,7 +1611,7 @@ button, input, textarea, select, option {
     .confirmacao-limpeza-conteudo p { font-size: clamp(12px, 3.8vw, 18px); }
 }
 @media (max-width: 640px) {
-    #saldo-mercado, #saldo-fabrica, #saldo-tela, #saldo-canvas {
+    #saldo-mercado, #saldo-fabrica, #saldo-tela, #saldo-canvas, #saldo-pacotinhos {
         position: relative;
         top: auto;
         right: auto;
@@ -1606,7 +1631,7 @@ button, input, textarea, select, option {
         text-align: right;
         z-index: 2;
     }
-    #cabecalho-mercado, #cabecalho-fabrica, #cabecalho-tela, #cabecalho-canvas {
+    #cabecalho-mercado, #cabecalho-fabrica, #cabecalho-tela, #cabecalho-canvas, #cabecalho-pacotinhos {
         text-align: right;
         padding-right: max(12px, env(safe-area-inset-right));
         padding-left: 120px;
@@ -1627,6 +1652,341 @@ button, input, textarea, select, option {
     }
     #abas-galeria { top: 82px; }
     #grade-galeria { top: 132px; }
+}
+#lista-tipos-pacotinhos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:20px 12px}.tipo-pacotinho{border:2px solid #fff;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}.tipo-pacotinho img{width:100px;height:100px;object-fit:contain;image-rendering:pixelated}
+.tipo-pacotinho p, #quantidade-pacotinhos, #resultados-pacotinhos p {
+    font-family: "Et Cetera Moeda", "Press Start 2P", cursive;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #fff;
+}
+.tipo-pacotinho img {
+    width: min(65vh, 72vw);
+    height: auto;
+    max-height: 65vh;
+    aspect-ratio: 1;
+}
+.tipo-pacotinho {
+    border: none;
+    min-height: min(82vh, 760px);
+    box-sizing: border-box;
+    justify-content: space-evenly;
+    max-width: 100%;
+}
+.tipo-pacotinho > p:first-child {
+    font-size: clamp(13px, 2.1vw, 20px);
+}
+#lista-tipos-pacotinhos {
+    margin-bottom: 0;
+}
+.tipo-pacotinho {
+    min-height: calc(100dvh - 125px);
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    justify-content: flex-start;
+}
+.tipo-pacotinho > .botao-base {
+    margin-top: auto;
+}
+#tela-pacotinhos[style*="display: block"] {
+    display: flex !important;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+    overscroll-behavior: none;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+#tela-pacotinhos #lista-tipos-pacotinhos {
+    flex: 1 1 0;
+    min-height: 0;
+    flex-wrap: nowrap;
+    margin-bottom: 0;
+}
+#tela-pacotinhos .tipo-pacotinho {
+    min-height: 0;
+    align-self: stretch;
+}
+#tela-pacotinhos:has(#resultados-pacotinhos:empty) #lista-tipos-pacotinhos {
+    flex: 1 1 0;
+    min-height: 0;
+}
+#tela-pacotinhos:has(#resultados-pacotinhos:empty) .tipo-pacotinho {
+    justify-content: space-between;
+}
+#tela-pacotinhos .tipo-pacotinho > .botao-base {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+#tela-pacotinhos .tipo-pacotinho {
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 0;
+    padding-bottom: 0;
+}
+#tela-pacotinhos .tipo-pacotinho img {
+    max-width: 100%;
+    min-height: 0;
+    flex: 0 1 auto;
+    object-fit: contain;
+}
+#tela-pacotinhos #resultados-pacotinhos {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+#tela-pacotinhos #resultados-pacotinhos img {
+    max-height: 18dvh;
+}
+#tela-pacotinhos #resultados-pacotinhos:empty {
+    display: none;
+    margin: 0;
+}
+#tela-pacotinhos #lista-tipos-pacotinhos {
+    margin-bottom: 0;
+}
+#tela-pacotinhos .tipo-pacotinho {
+    justify-content: flex-start;
+}
+#tela-pacotinhos .tipo-pacotinho > .botao-base {
+    margin-top: auto;
+}
+.obras-pacotinho {
+    width: 100%;
+    min-height: 0;
+    max-height: 22dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+    gap: 8px;
+    font: 10px/1.6 "Et Cetera Moeda", "Press Start 2P", cursive;
+    color: #fff;
+}
+.obras-pacotinho span { overflow-wrap: anywhere; }
+.obras-pacotinho::-webkit-scrollbar { width: 6px; }
+.obras-pacotinho::-webkit-scrollbar-track { background: #000; }
+.obras-pacotinho::-webkit-scrollbar-thumb { background: #fff; border-radius: 0; }
+@media (max-width: 640px) {
+    #botao-pacotinhos {
+        text-align: center !important;
+        justify-content: center !important;
+        padding-inline: 0 !important;
+    }
+}
+body.jogo-com-painel-aberto #botao-pacotinhos { visibility: hidden !important; }
+#navegacao-pacotinhos {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 24px);
+    padding: 0 12px;
+}
+#tela-pacotinhos #lista-tipos-pacotinhos {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 520px;
+    margin: 20px 0 0;
+}
+#navegacao-pacotinhos > button {
+    align-self: center;
+    flex-shrink: 0;
+}
+#navegacao-pacotinhos > button[hidden] { display: none !important; }
+#tela-pacotinhos .tipo-pacotinho img {
+    max-width: 100%;
+}
+#tela-pacotinhos .tipo-pacotinho > img {
+    width: min(43dvh, 72vw, 360px);
+    height: min(43dvh, 72vw, 360px);
+    max-height: none;
+    flex: 0 0 auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+#tela-pacotinhos #navegacao-pacotinhos {
+    min-height: 0;
+}
+#tela-pacotinhos .tipo-pacotinho {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    justify-items: center;
+    align-content: stretch;
+    gap: 10px;
+    height: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+#tela-pacotinhos .tipo-pacotinho > p {
+    margin: 0;
+}
+#tela-pacotinhos .obras-pacotinho {
+    align-self: start;
+    max-height: none;
+    overflow-y: auto;
+    min-height: 0;
+}
+#tela-pacotinhos .tipo-pacotinho > .botao-base {
+    align-self: end;
+    margin: 0;
+}
+#tela-pacotinhos #lista-tipos-pacotinhos {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    flex: 0 1 520px;
+}
+#tela-pacotinhos .tipo-pacotinho {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 43%) minmax(0, 1fr) auto;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+}
+#tela-pacotinhos .tipo-pacotinho > * {
+    grid-column: 1;
+    min-width: 0;
+}
+#tela-pacotinhos .tipo-pacotinho > img {
+    width: min(100%, 43dvh, 360px);
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+#tela-pacotinhos .tipo-pacotinho > .obras-pacotinho {
+    width: 100%;
+    justify-items: center;
+}
+#tela-pacotinhos .tipo-pacotinho > p { grid-row: 1; }
+#tela-pacotinhos .tipo-pacotinho > img { grid-row: 2; }
+#tela-pacotinhos .tipo-pacotinho > .obras-pacotinho {
+    grid-row: 3;
+    align-self: stretch;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    box-sizing: border-box;
+    touch-action: pan-y;
+    display: block;
+    text-align: justify;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+#tela-pacotinhos .tipo-pacotinho > .botao-base { grid-row: 4; }
+#dialogo-resultado-pacotinho[hidden] { display: none !important; }
+#dialogo-resultado-pacotinho {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: "Et Cetera Moeda", "Press Start 2P", cursive;
+}
+#dialogo-resultado-pacotinho #resultados-pacotinhos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 150px));
+    flex: 0 1 auto;
+    overflow: auto;
+    max-width: 100%;
+    max-height: 65dvh;
+}
+#titulo-resultado-pacotinho { font-size: clamp(12px, 2vw, 20px); }
+#fechar-resultado-pacotinho { flex-shrink: 0; }
+#resultados-pacotinhos p.valorizacao-resultado-pacotinho {
+    color: #808080 !important;
+    font-size: 8px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    margin: 2px 0 0;
+}
+#resultados-pacotinhos article > p:not(.valorizacao-resultado-pacotinho) {
+    margin-bottom: 0;
+}
+#explicacao-resultado-pacotinho {
+    margin: 0;
+    max-width: 750px;
+    font: 10px/1.6 "Et Cetera Moeda", "Press Start 2P", cursive;
+    text-align: center;
+}
+@keyframes entrada-obra-pacotinho {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+#resultados-pacotinhos .obra-pacotinho-entrando {
+    animation: entrada-obra-pacotinho 600ms linear both;
+}
+#resultados-pacotinhos .resultado-pacotinho-imagem {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    border: 2px solid #fff;
+    overflow: hidden;
+    isolation: isolate;
+}
+#resultados-pacotinhos .resultado-pacotinho-imagem > img:first-child {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: fill;
+    max-height: none;
+    border: 0;
+    box-sizing: border-box;
+}
+#dialogo-resultado-pacotinho #resultados-pacotinhos article {
+    min-width: 0;
+    align-self: start;
+    cursor: pointer;
+}
+#resultados-pacotinhos .resultado-pacotinho-imagem {
+    aspect-ratio: auto;
+    line-height: 0;
+}
+#resultados-pacotinhos .resultado-pacotinho-imagem .brilho-galeria-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: fill;
+    border: 0;
+    box-sizing: border-box;
+}
+#tela-pacotinhos #resultados-pacotinhos .resultado-pacotinho-imagem > img {
+    max-height: none;
+}
+@media (max-width: 640px) {
+    #dialogo-resultado-pacotinho #resultados-pacotinhos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: min(100%, 480px);
+        gap: 12px;
+    }
+    #dialogo-resultado-pacotinho #resultados-pacotinhos article {
+        flex: 0 0 calc((100% - 24px) / 3);
+        width: calc((100% - 24px) / 3);
+        box-sizing: border-box;
+        align-self: flex-start;
+    }
+    #dialogo-resultado-pacotinho .resultado-pacotinho-imagem {
+        aspect-ratio: 1;
+    }
+    #dialogo-resultado-pacotinho .resultado-pacotinho-imagem > img:first-child {
+        width: 100%;
+        height: 100%;
+    }
 }
 </style>
 <script>
@@ -2167,7 +2527,24 @@ const CATALOGO_TRADUCAO_JOGO = {
 <button id="botao-mercado" class="botao-base" type="button">MERCADO</button>
 <button id="botao-canvas" class="botao-base" type="button" aria-label="Tela">TELA</button>
 <button id="botao-fabrica" class="botao-base" type="button" aria-label="Fábrica">FÁBRICA</button>
+<button id="botao-pacotinhos" class="botao-base" type="button" aria-label="Pacotinhos">PACOTINHOS</button>
 </div>
+<section id="tela-pacotinhos" aria-label="Pacotinhos" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:20;text-align:center">
+    <button id="voltar-pacotinhos" class="botao-base" type="button">VOLTAR</button>
+    <h1 id="cabecalho-pacotinhos">PACOTINHOS</h1>
+    <p id="saldo-pacotinhos" aria-label="Moedas disponíveis" aria-live="polite"><span class="glifo-moeda" aria-hidden="true"></span><span>: <span id="saldo-moedas-pacotinhos">0</span></span></p>
+    <div id="navegacao-pacotinhos">
+        <button id="pacotinho-anterior" class="botao-base botao-quadrado" type="button" aria-label="Pacotinho anterior">&lt;</button>
+        <div id="lista-tipos-pacotinhos"></div>
+        <button id="pacotinho-proximo" class="botao-base botao-quadrado" type="button" aria-label="Próximo pacotinho">&gt;</button>
+    </div>
+    <div id="dialogo-resultado-pacotinho" role="dialog" aria-modal="true" aria-labelledby="titulo-resultado-pacotinho" hidden>
+        <h2 id="titulo-resultado-pacotinho"></h2>
+        <p id="explicacao-resultado-pacotinho"></p>
+        <div id="resultados-pacotinhos" aria-live="polite"></div>
+        <button id="fechar-resultado-pacotinho" class="botao-base botao-quadrado" type="button" aria-label="Continuar">&gt;</button>
+    </div>
+</section>
 <section id="tela-fabrica" aria-label="Fábrica" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:20;text-align:center;font-family:'Press Start 2P',cursive">
     <button id="voltar-fabrica" class="botao-base" type="button">VOLTAR</button>
     <h1 id="cabecalho-fabrica">FÁBRICA</h1>
@@ -2667,6 +3044,7 @@ function aplicarIdiomaInterface() {
     document.documentElement.lang = idiomaJogo === "en" ? "en" : "pt-BR";
     if (idiomaJogo !== "en") return;
     const textos = {
+        "#botao-pacotinhos": "packets", "#cabecalho-pacotinhos": "packets", "#voltar-pacotinhos": "back",
         "#botao-galeria": "gallery", "#botao-mercado": "market", "#botao-canvas": "canvas",
         "#botao-fabrica": "factory", "#cabecalho-fabrica": "factory",
         "#editar-fabrica": "editFactory",
@@ -2682,7 +3060,7 @@ function aplicarIdiomaInterface() {
     };
     for (const [seletor, chave] of Object.entries(textos)) {
         const elemento = document.querySelector(seletor);
-        if (elemento) elemento.textContent = textoUI(chave);
+        if (elemento) elemento.textContent = chave === "packets" ? "PACKETS" : textoUI(chave);
     }
     for (const [seletor, chave] of [
         ["#adicionar-fabrica", "addFactory"],
@@ -2786,7 +3164,7 @@ const configuracaoPadrao = {
 };
 
 const CONFIGURACAO_FIXA = {"posicao":30,"posicaoArte":70,"posicaoFinalArte":30,"escalaArte":125,"escalaFinalArte":200,"velocidadeDeslizamento":1.805,"velocidadeDeslizamentoFinal":1.064,"velocidadeFadeOut":0.7909999999999999,"velocidadeFadeImagemRepetida":0.50275,"tamanhoObraGaleria":200,"espacamentoObrasGaleria":50,"velocidadeClique":0.4025,"intensidadeClique":2,"velocidadeFade":0.8495000000000001,"tamanhosGifsDialogosSegundaImagem":[96,96],"tamanhosGifsDialogosGaleriaPrimeiraVisita":[96,96],"tamanhosGifsDialogosGaleriaAposMercado":[96,96],"tamanhosGifsDialogosMercadoPrimeiraVisita":[96,96],"tamanhosGifsDialogosComprarPrimeiraVisita":[96,96],"gifsPersonagensGaleria":[],"textoSegundaImagem":"Ei... Aqui embaixo...","textoProximaEtapa":"Eu quero te mostrar uma coisa.","textoExplicacaoGaleria":"Eles queriam jogar essa obra-prima fora, mas eu peguei escondido e guardei aqui...","posicaoHorizontalBotaoSegundaImagem":85,"posicaoVerticalBotaoSegundaImagem":90,"posicaoHorizontalBotaoGaleria":5,"posicaoVerticalBotaoGaleria":5,"tamanhoBotaoGaleria":105,"tituloTextoFinal":"Gato Primordial","corpoTextoFinal":"É o Gato Primordial, é primordial pois vem primeiro.","creditoTextoFinal":"- Grydüz","tamanhoTituloTextoFinal":36,"tamanhoCorpoTextoFinal":20,"tamanhoCreditoTextoFinal":14,"textoFinal":"Gato Primordial\n\nÉ o Gato Primordial, é primordial pois vem primeiro.","posicaoHorizontalTextoFinal":70,"posicaoVerticalTextoFinal":50,"larguraCaixaTextoFinal":40,"alturaCaixaTextoFinal":40,"velocidadeFadeTextoFinal":0.5,"esperaBotaoFinal":0.5,"tamanhoTextoFinal":40,"posicaoFinal":30,"velocidadeFinal":1,"escalaFinal":2,"versaoEfeitosMercado":1,"pixelsPorClique":2};
-const CONFIGURACAO_EDITAVEL = ["blocosFabrica","dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosArvorePrimeiraVisita","gifsDialogosArvorePrimeiraVisita","tamanhosGifsDialogosArvorePrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","dialogosTelaPrimeiraVisita","gifsDialogosTelaPrimeiraVisita","dialogosPublicarPrimeiraVisita","gifsDialogosPublicarPrimeiraVisita","itensCompraMercado","posicoesArvoreMercado","saidasArvoreMercado","imagem","imagensColecao","pesoMaximoPorClique","frequenciasPesosPorClique","frequenciasPesosTravadasPorClique","versaoSorteioPesos","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique","tempoVendaAutomaticaSegundos","traducoes"];
+const CONFIGURACAO_EDITAVEL = ["tiposPacotinhos","blocosFabrica","dialogosSegundaImagem","gifsDialogosSegundaImagem","dialogosGaleriaPrimeiraVisita","gifsDialogosGaleriaPrimeiraVisita","dialogosGaleriaAposMercado","gifsDialogosGaleriaAposMercado","dialogosMercadoPrimeiraVisita","gifsDialogosMercadoPrimeiraVisita","dialogosArvorePrimeiraVisita","gifsDialogosArvorePrimeiraVisita","tamanhosGifsDialogosArvorePrimeiraVisita","dialogosComprarPrimeiraVisita","gifsDialogosComprarPrimeiraVisita","dialogosTelaPrimeiraVisita","gifsDialogosTelaPrimeiraVisita","dialogosPublicarPrimeiraVisita","gifsDialogosPublicarPrimeiraVisita","itensCompraMercado","posicoesArvoreMercado","saidasArvoreMercado","imagem","imagensColecao","pesoMaximoPorClique","frequenciasPesosPorClique","frequenciasPesosTravadasPorClique","versaoSorteioPesos","chancesCategoriasPorClique","chancesCategoriasTravadasPorClique","tempoVendaAutomaticaSegundos","traducoes"];
 
 let configuracao = { ...configuracaoPadrao };
 let obrasPublicadasPessoais = [];
@@ -2800,6 +3178,7 @@ let imagensJaApresentadas = new Set();
 let obrasDescobertas = new Set();
 let obrasRepetidasMercado = [];
 let valoresObrasMercado = new Map();
+let valorizacoesPacotinhos = new Map();
 let moedasMercado = 0;
 const entradasMoedasRecentes = [];
 function registrarEntradaMoedas(valor) {
@@ -2853,6 +3232,10 @@ const botaoGaleria = document.getElementById("botao-galeria");
 const botaoMercado = document.getElementById("botao-mercado");
 const botaoCanvas = document.getElementById("botao-canvas");
 const botaoFabrica = document.getElementById("botao-fabrica");
+const botaoPacotinhos = document.getElementById("botao-pacotinhos");
+let pacotinhosDesbloqueado = false;
+let pacotinhosJaPressionado = false;
+let estoquePacotinhos = {};
 {
     const area = document.getElementById("area-tabuleiro-fabrica");
     const tabuleiro = document.getElementById("tabuleiro-fabrica");
@@ -3863,6 +4246,8 @@ function atualizarSaldoMoedasExibido() {
     saldoMoedasCanvas.textContent = saldo;
     saldoMoedasTela.textContent = saldo;
     saldoMoedasFabrica.textContent = saldo;
+    document.getElementById("saldo-moedas-pacotinhos").textContent = saldo;
+    atualizarPacotinhos();
     atualizarDisponibilidadeDesfazerCanvas();
     atualizarDisponibilidadePublicacaoCanvas();
 }
@@ -4065,6 +4450,7 @@ function persistenciaHabilitada() {
 }
 
 function atualizarPulsacaoBotoesNavegacao() {
+    botaoPacotinhos.classList.toggle("pulsando", pacotinhosDesbloqueado && !pacotinhosJaPressionado);
     botaoFabrica.classList.toggle("pulsando", botaoFabrica.style.display === "block" && (!fabricaJaPressionada || fabricaPulsoMisturadorPendente));
     if (botaoGaleria.style.display === "block") {
         botaoGaleria.classList.toggle("pulsando", !galeriaJaPressionada || galeriaPulsoForcado);
@@ -4498,6 +4884,7 @@ function gravarProgressoJogo() {
             quadradoJaMovidoUmaVez,
             imagensJaApresentadas: [...imagensJaApresentadas].map(id => imagemJaId(id)),
             obrasDescobertas: [...obrasDescobertas],
+            valorizacoesPacotinhos: Object.fromEntries(valorizacoesPacotinhos),
             obrasRepetidasMercado: obrasRepetidasMercado.map(obra => obra.id || idDaImagem(obra.imagem)),
             vendasAutomaticas: [...vendasAutomaticasEmAndamento].map(([obra, venda]) => ({ indice: obrasRepetidasMercado.indexOf(obra), iniciouEm: venda.iniciouEm, venceEm: venda.venceEm })).filter(venda => venda.indice >= 0),
             moedasMercado,
@@ -4527,6 +4914,9 @@ function gravarProgressoJogo() {
             canvasDesbloqueado,
             layoutFabrica: window.obterLayoutFabrica?.(),
             fabricaJaPressionada,
+            pacotinhosDesbloqueado,
+            pacotinhosJaPressionado,
+            estoquePacotinhos,
             fabricaPulsoMisturadorPendente,
             pixelCinzaJaFabricado,
             canvasJaPressionado,
@@ -4589,6 +4979,7 @@ function restaurarProgressoJogo() {
         imagensJaApresentadas = new Set((Array.isArray(salvo.imagensJaApresentadas) ? salvo.imagensJaApresentadas : []).map(migrarId).filter(id => obraPorId.has(id)));
         obrasDescobertas = new Set((Array.isArray(salvo.obrasDescobertas) ? salvo.obrasDescobertas : []).map(migrarId).filter(id => obraPorId.has(id)));
         atualizarEstatisticaPixelsMercado();
+        valorizacoesPacotinhos = new Map(Object.entries(salvo.valorizacoesPacotinhos || {}).map(([id, quantidade]) => [migrarId(id), Math.max(0, Math.floor(Number(quantidade) || 0))]));
         const repetidasRestauradas = (Array.isArray(salvo.obrasRepetidasMercado) ? salvo.obrasRepetidasMercado : []).map(migrarId).map(id => obraPorId.get(id)).map(obra => obra ? { id: idDaObra(obra), imagem: obra.imagem } : null);
         obrasRepetidasMercado = repetidasRestauradas.filter(Boolean);
         restaurarVendasAutomaticas(salvo.vendasAutomaticas, repetidasRestauradas);
@@ -4607,6 +4998,11 @@ function restaurarProgressoJogo() {
         mercadoJaAberto = Boolean(salvo.mercadoJaAberto);
         canvasDesbloqueado = obraEspecialDaTelaJaFoiRevelada();
         fabricaJaPressionada = Boolean(salvo.fabricaJaPressionada);
+        pacotinhosDesbloqueado = Boolean(salvo.pacotinhosDesbloqueado || configuracao.imagensColecao.some(o => chaveTextoTraduzivel(o.titulo) === "pacotinho" && obrasDescobertas.has(idDaObra(o))));
+        pacotinhosJaPressionado = Boolean(salvo.pacotinhosJaPressionado);
+        estoquePacotinhos = salvo.estoquePacotinhos && typeof salvo.estoquePacotinhos === "object" ? {...salvo.estoquePacotinhos} : {"pacotinho-basico":Math.max(0,Math.floor(Number(salvo.quantidadePacotinhos)||0))};
+        atualizarPacotinhos();
+        if (pacotinhosDesbloqueado) exibirBotaoPacotinhos();
         fabricaPulsoMisturadorPendente = Boolean(salvo.fabricaPulsoMisturadorPendente);
         pixelCinzaJaFabricado = Boolean(salvo.pixelCinzaJaFabricado);
         atualizarPaletaCinza();
@@ -4679,9 +5075,14 @@ function restaurarProgressoJogo() {
     }
 }
 
-function registrarObraDescoberta(imagem, id = idDaImagem(imagem)) {
+function registrarObraDescoberta(imagem, id = idDaImagem(imagem), adiarPacotinhos = false) {
     if (!imagem) return;
     obrasDescobertas.add(id);
+    if (configuracao.imagensColecao?.some(o => idDaObra(o) === id && chaveTextoTraduzivel(o.titulo) === "pacotinho")) {
+        pacotinhosDesbloqueado = true;
+        if (!adiarPacotinhos) exibirBotaoPacotinhos();
+        salvarProgressoJogo();
+    }
     if (!arvoreMercadoDesbloqueada && configuracao.imagensColecao?.some(obra => obra?.revelacaoFixaVigesimaQuinta && idDaObra(obra) === id)) {
         arvoreMercadoDesbloqueada = true;
         salvarProgressoJogo();
@@ -4720,8 +5121,14 @@ function percentualValorizacaoObrasComprado() {
 }
 
 function obterValorObraMercado(src) {
+    const id = idDaImagem(src);
+    const bonusPacotinhos = 5 * (valorizacoesPacotinhos.get(id) || 0);
+    const multiplicador = 1 + (percentualValorizacaoObrasComprado() + bonusPacotinhos) / 100;
+    const aplicarValorizacoes = valorBase => {
+        return valorBase * multiplicador;
+    };
     if (valoresObrasMercado.has(src)) {
-        return valoresObrasMercado.get(src).then(valorBase => valorBase * (1 + percentualValorizacaoObrasComprado() / 100));
+        return valoresObrasMercado.get(src).then(aplicarValorizacoes);
     }
 
     const calculo = PixelsObras.analisarImagem(src).then(dados => {
@@ -4734,7 +5141,7 @@ function obterValorObraMercado(src) {
         return 0;
     });
     valoresObrasMercado.set(src, calculo);
-    return calculo.then(valorBase => valorBase * (1 + percentualValorizacaoObrasComprado() / 100));
+    return calculo.then(aplicarValorizacoes);
 }
 
 function formatarValorObraMercado(valor) {
@@ -5067,6 +5474,8 @@ function mostrarObrasRepetidasParaVenda() {
     atualizarCarregamentoVendaAutomatica();
 }
 
+const GIF_BRILHO_GALERIA = "data:image/gif;base64,R0lGODlhFAAUAHcAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQFAwAAACwAAAAAFAAUAIAAAAD///8CEgyOqcvtD6OctNqLs968+w9qBQAh+QQFAwAAACwAAAAAFAAUAIAAAAD///8CFESAqZvHD6OctNqLs968+w+G4ngVACH5BAkDAAAALAAAAAAUABQAgAAAAP///wIWjIGpi8evApy02ouz3rz7D4biSJZTAQAh+QQFAwAAACwAAAAAFAAUAIAAAAD///8CF0QOqcuGDdWLMdCLs968+w+G4kiW5lkWACH5BAUDAAAALAAAAAAUABQAgAAAAP///wIXhBGny8mvHIRyNouz3rz7D4biSJbmqRUAIfkEBQMAAAAsAAAAABQAFACAAAAA////AhiEHafLya8chHI2S7HevPsPhuJIluaJHgUAIfkECQMAAAAsAAAAABQAFACAAAAA////AhxEjqDLi9miekHaZ+/Jml8PhuJIluaJpurKtlkBACH5BAUDAAAALAAAAAAUABQAgAAAAP///wIfRG4Iy50HnVwwTlnDvXa77jVK+JHmiabqyrbuC8dyAQAh+QQJAwAAACwAAAAAFAAUAIAAAAD///8CIURuF8DtqdSbMNIZ0cVyP+t9WuiMZLOc6sq27gvH8kyzBQAh+QQJAwAAACwAAAAAFAAUAIAAAAD///8CI0RsoQftvqJ6tE1Zq5xZx+4tYMiMj2hSXHqy7gvH8kzX9l0XACH5BAkDAAAALAAAAAAUABQAgAAAAP///wIlRGyhCu2+4nq0HXnqw0xT7H1SKE7kZp5Qp67t98byTNf2jedvAQAh+QQJAwAAACwAAAAAFAAUAIAAAAD///8CKERscXrgj5hUsMbZrMNM1955DydCWGlK6EetY+tuWYzQ9o3n+s73WgEAIfkECQMAAAAsAAAAABQAFACAAAAA////AitEjBd74K+YXK+6OJu9mW2rGN4HdWRlnqWkgmPLUfA6o1qN4PrO9/4PVBUAACH5BAkDAAAALAAAAAAUABQAgAAAAP///wIsRIwXu+CvmGSvpiQtnFNXZWSew1EjGZln2K2b6rYu2syv/R04tPf+DwwKbQUAIfkECQMAAAAsAAAAABQAFACAAAAA////Ai6EA6ix5poSm8xZuKh9tNf9RB4Yeh95SBp6mOzVvdwqq2dN16oO85cPDAqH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";
+
 function atualizarGradeGaleria() {
     if (mercadoJaAberto && !brilhoObrasGaleriaAtivo) {
         brilhoObrasGaleriaAtivo = true;
@@ -5119,7 +5528,7 @@ function atualizarGradeGaleria() {
         if (deveBrilhar) {
             const brilho = document.createElement("img");
             brilho.className = "brilho-galeria-overlay";
-            brilho.src = "data:image/gif;base64,R0lGODlhFAAUAHcAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQFAwAAACwAAAAAFAAUAIAAAAD///8CEgyOqcvtD6OctNqLs968+w9qBQAh+QQFAwAAACwAAAAAFAAUAIAAAAD///8CFESAqZvHD6OctNqLs968+w+G4ngVACH5BAkDAAAALAAAAAAUABQAgAAAAP///wIWjIGpi8evApy02ouz3rz7D4biSJZTAQAh+QQFAwAAACwAAAAAFAAUAIAAAAD///8CF0QOqcuGDdWLMdCLs968+w+G4kiW5lkWACH5BAUDAAAALAAAAAAUABQAgAAAAP///wIXhBGny8mvHIRyNouz3rz7D4biSJbmqRUAIfkEBQMAAAAsAAAAABQAFACAAAAA////AhiEHafLya8chHI2S7HevPsPhuJIluaJHgUAIfkECQMAAAAsAAAAABQAFACAAAAA////AhxEjqDLi9miekHaZ+/Jml8PhuJIluaJpurKtlkBACH5BAUDAAAALAAAAAAUABQAgAAAAP///wIfRG4Iy50HnVwwTlnDvXa77jVK+JHmiabqyrbuC8dyAQAh+QQJAwAAACwAAAAAFAAUAIAAAAD///8CIURuF8DtqdSbMNIZ0cVyP+t9WuiMZLOc6sq27gvH8kyzBQAh+QQJAwAAACwAAAAAFAAUAIAAAAD///8CI0RsoQftvqJ6tE1Zq5xZx+4tYMiMj2hSXHqy7gvH8kzX9l0XACH5BAkDAAAALAAAAAAUABQAgAAAAP///wIlRGyhCu2+4nq0HXnqw0xT7H1SKE7kZp5Qp67t98byTNf2jedvAQAh+QQJAwAAACwAAAAAFAAUAIAAAAD///8CKERscXrgj5hUsMbZrMNM1955DydCWGlK6EetY+tuWYzQ9o3n+s73WgEAIfkECQMAAAAsAAAAABQAFACAAAAA////AitEjBd74K+YXK+6OJu9mW2rGN4HdWRlnqWkgmPLUfA6o1qN4PrO9/4PVBUAACH5BAkDAAAALAAAAAAUABQAgAAAAP///wIsRIwXu+CvmGSvpiQtnFNXZWSew1EjGZln2K2b6rYu2syv/R04tPf+DwwKbQUAIfkECQMAAAAsAAAAABQAFACAAAAA////Ai6EA6ix5poSm8xZuKh9tNf9RB4Yeh95SBp6mOzVvdwqq2dN16oO85cPDAqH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";
+            brilho.src = GIF_BRILHO_GALERIA;
             brilho.alt = "";
             brilho.draggable = false;
             brilho.setAttribute("aria-hidden", "true");
@@ -6205,7 +6614,7 @@ function iniciarMovimentoFinal() {
 
     // Registra a imagem como apresentada.
     imagensJaApresentadas.add(idDaImagemAtual());
-    registrarObraDescoberta(imagemAtualDataURL);
+    registrarObraDescoberta(imagemAtualDataURL, idDaImagemAtual(), true);
     if (fabricaDesbloqueada()) exibirBotaoFabrica();
     atualizarPulsacaoBotoesNavegacao();
 
@@ -6315,6 +6724,10 @@ function escolherProximaImagem() {
     const indiceImagemVigesima = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && obra.revelacaoFixaVigesima === true);
     const imagemVigesimaJaFoiRevelada = indiceImagemVigesima >= 0 && imagemJaFoiRevelada(colecao[indiceImagemVigesima].imagem, idDaObra(colecao[indiceImagemVigesima]));
     const indiceImagemVigesimaQuinta = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && obra.revelacaoFixaVigesimaQuinta === true);
+    const obraPacotinho = colecao.find(obra => obra.revelacaoFixaTrigesima === true) ||
+        colecao.find(obra => chaveTextoTraduzivel(obra.titulo) === "pacotinho");
+    const indiceImagemTrigesima = colecao.indexOf(obraPacotinho);
+    const pacotinhoJaRevelado = obraPacotinho && imagemJaFoiRevelada(obraPacotinho.imagem, idDaObra(obraPacotinho));
     const obraFabrica = obraQueDesbloqueiaFabrica();
     const indiceImagemFabrica = colecao.findIndex((obra, indice) => todosIndices.includes(indice) && obra === obraFabrica);
     const revelacoesFixasFabrica = historicoItensCompradosMercado
@@ -6324,6 +6737,7 @@ function escolherProximaImagem() {
     const revelacaoFixaFabricaEm = revelacoesFixasFabrica.length ? Math.min(...revelacoesFixasFabrica) : 0;
     const imagemFabricaJaFoiRevelada = indiceImagemFabrica >= 0 && imagemJaFoiRevelada(colecao[indiceImagemFabrica].imagem, idDaObra(colecao[indiceImagemFabrica]));
     const indicesDisponiveis = todosIndices.filter(indice =>
+        !(indice === indiceImagemTrigesima && !pacotinhoJaRevelado && numeroImagemNaSessao < 30) &&
         !(indice === indiceImagemVigesima && numeroImagemNaSessao < 20) &&
         !(indice === indiceImagemVigesimaQuinta && numeroImagemNaSessao < 25) &&
         !(indice === indiceImagemFabrica && revelacaoFixaFabricaEm > 0 && !imagemFabricaJaFoiRevelada && numeroImagemNaSessao < revelacaoFixaFabricaEm)
@@ -6332,7 +6746,9 @@ function escolherProximaImagem() {
     const limiteIneditas = Math.min(4, colecao.length);
     let indiceEscolhido = -1;
 
-    if (revelacaoFixaFabricaEm > 0 && numeroImagemNaSessao >= revelacaoFixaFabricaEm && indiceImagemFabrica >= 0 && !imagemFabricaJaFoiRevelada) {
+    if (numeroImagemNaSessao >= 30 && todosIndices.includes(indiceImagemTrigesima) && !pacotinhoJaRevelado) {
+        indiceEscolhido = indiceImagemTrigesima;
+    } else if (revelacaoFixaFabricaEm > 0 && numeroImagemNaSessao >= revelacaoFixaFabricaEm && indiceImagemFabrica >= 0 && !imagemFabricaJaFoiRevelada) {
         indiceEscolhido = indiceImagemFabrica;
     } else if (numeroImagemNaSessao >= 25 && indiceImagemVigesimaQuinta >= 0 && todosIndices.includes(indiceImagemVigesimaQuinta) &&
         !imagemJaFoiRevelada(colecao[indiceImagemVigesimaQuinta].imagem, idDaObra(colecao[indiceImagemVigesimaQuinta]))) {
@@ -6532,7 +6948,8 @@ async function receberRecompensaObra(imagem, botao, idObra = idDaImagem(imagem))
 
 function ocultarElementosJogoParaGaleria() {
     if (estadoVisibilidadeJogoGaleria) return;
-    const elementos = [container, arteContainer, textoFinal, acoesJogoFinal, botaoContinuarSegunda, botaoGaleria, botaoMercado, botaoCanvas, botaoFabrica, mensagemSegundaImagem];
+    document.body.classList.add("jogo-com-painel-aberto");
+    const elementos = [container, arteContainer, textoFinal, acoesJogoFinal, botaoContinuarSegunda, botaoGaleria, botaoMercado, botaoCanvas, botaoFabrica, botaoPacotinhos, mensagemSegundaImagem];
     estadoVisibilidadeJogoGaleria = elementos.map(elemento => ({ elemento, visibilidade: elemento.style.visibility }));
     elementos.forEach(elemento => { elemento.style.visibility = "hidden"; });
 }
@@ -6543,6 +6960,7 @@ function restaurarElementosJogoDaGaleria() {
         elemento.style.visibility = visibilidade;
     });
     estadoVisibilidadeJogoGaleria = null;
+    document.body.classList.remove("jogo-com-painel-aberto");
     if (etapaImagemAtual === "final" && botaoContinuar.style.display !== "none") {
         recompensaNormalDisponivel = true;
         mostrarBotaoRecompensaNormal();
@@ -6596,6 +7014,7 @@ function desenharObraReveladaNaGaleria(obra) {
     });
 }
 
+let apresentacaoOriginadaNoPacotinho = false;
 async function apresentarObraDaGaleria(obra, retanguloInicial, oferecerRecompensa = false) {
     if (apresentacaoObraGaleria.style.display === "block") return;
     obraApresentacaoGaleriaAtiva = true;
@@ -6623,6 +7042,7 @@ async function apresentarObraDaGaleria(obra, retanguloInicial, oferecerRecompens
     acoesApresentacaoGaleria.style.opacity = "0";
     botaoContinuarApresentacaoGaleria.disabled = true;
     apresentacaoObraGaleria.classList.remove("ativa");
+    apresentacaoObraGaleria.classList.toggle("sobre-pacotinho", apresentacaoOriginadaNoPacotinho);
     apresentacaoObraGaleria.style.display = "block";
     telaGaleria.style.pointerEvents = "none";
     telaGaleria.style.transition = "opacity 0.5s linear";
@@ -6640,7 +7060,10 @@ async function apresentarObraDaGaleria(obra, retanguloInicial, oferecerRecompens
         : window.innerWidth * (Number(configuracao.posicaoFinalArte) || 0) / 100;
     await desenharObraReveladaNaGaleria(obra);
 
-    telaGaleria.style.opacity = "0";
+    if (apresentacaoOriginadaNoPacotinho) {
+        apresentacaoObraGaleria.classList.add("fundo-preto");
+        document.getElementById("dialogo-resultado-pacotinho").style.opacity = "0";
+    } else telaGaleria.style.opacity = "0";
     detalhesApresentacaoGaleria.style.opacity = "1";
     detalhesApresentacaoGaleria.style.pointerEvents = "auto";
     acoesApresentacaoGaleria.style.opacity = "1";
@@ -6789,7 +7212,7 @@ function voltarParaGradeGaleria() {
     detalhesApresentacaoGaleria.style.opacity = "0";
     detalhesApresentacaoGaleria.style.pointerEvents = "none";
     apresentacaoObraGaleria.classList.remove("ativa");
-    telaGaleria.style.display = "block";
+    if (!apresentacaoOriginadaNoPacotinho) telaGaleria.style.display = "block";
     telaGaleria.style.opacity = "0";
     void telaGaleria.offsetWidth;
     const duracao = Math.max(0.01, Number(configuracao.velocidadeFadeTextoFinal) || 0.5);
@@ -6807,7 +7230,14 @@ function voltarParaGradeGaleria() {
         obraApresentacaoGaleriaAtiva = false;
         botaoContinuarApresentacaoGaleria.disabled = false;
         telaGaleria.style.pointerEvents = "auto";
-        atualizarGradeGaleria();
+        if (apresentacaoOriginadaNoPacotinho) {
+            apresentacaoOriginadaNoPacotinho = false;
+            apresentacaoObraGaleria.classList.remove("sobre-pacotinho", "fundo-preto");
+            document.getElementById("tela-pacotinhos").classList.remove("apresentando-obra-pacotinho");
+            const popup=document.getElementById("dialogo-resultado-pacotinho");
+            popup.hidden=false;
+            popup.style.opacity="1";
+        } else atualizarGradeGaleria();
         salvarProgressoJogo();
     }, duracao * 1000);
 }
@@ -6912,7 +7342,7 @@ function posicionarBotaoCanvas() {
 
 function posicionarBotoesNavegacao() {
     const navegacao = document.getElementById("navegacao-jogo");
-    const botoes = [botaoGaleria, botaoMercado, botaoCanvas, botaoFabrica];
+    const botoes = [botaoGaleria, botaoMercado, botaoCanvas, botaoFabrica, botaoPacotinhos];
     navegacao.classList.toggle("um-botao", botoes.filter(b => getComputedStyle(b).display !== "none").length === 1);
     if (window.matchMedia("(max-width: 640px)").matches) {
         botoes.forEach(b => { b.style.left = ""; b.style.top = ""; });
@@ -6922,6 +7352,7 @@ function posicionarBotoesNavegacao() {
     posicionarBotaoMercado();
     posicionarBotaoCanvas();
     posicionarBotaoFabrica();
+    posicionarBotaoPacotinhos();
 }
 
 window.addEventListener("resize", () => requestAnimationFrame(ajustarAreaArteMobile));
@@ -7033,6 +7464,287 @@ function exibirBotaoCanvas() {
         botaoCanvas.style.opacity = "1";
     });
 }
+
+function posicionarBotaoPacotinhos() {
+    if (!pacotinhosDesbloqueado || matchMedia("(max-width: 640px)").matches) return;
+    const anteriores = [botaoGaleria, botaoMercado, botaoCanvas, botaoFabrica]
+        .filter(b => getComputedStyle(b).display !== "none")
+        .map(b => b.getBoundingClientRect());
+    if (!anteriores.length) return;
+    const ultimo = anteriores[anteriores.length - 1];
+    const largura = botaoPacotinhos.getBoundingClientRect().width;
+    const direita = Math.max(...anteriores.map(r => r.right));
+    botaoPacotinhos.style.left = (direita + 16 + largura <= innerWidth ? direita + 16 : ultimo.left) + "px";
+    botaoPacotinhos.style.top = (direita + 16 + largura <= innerWidth ? ultimo.top : Math.max(...anteriores.map(r => r.bottom)) + 14) + "px";
+}
+function exibirBotaoPacotinhos() {
+    botaoPacotinhos.style.display = "block";
+    botaoPacotinhos.style.opacity = "1";
+    posicionarBotaoPacotinhos();
+    atualizarPulsacaoBotoesNavegacao();
+    posicionarBotoesNavegacao();
+}
+botaoPacotinhos.addEventListener("click", () => {
+    if (!pacotinhosDesbloqueado) return;
+    pacotinhosJaPressionado = true;
+    ocultarElementosJogoParaGaleria();
+    document.getElementById("tela-pacotinhos").style.display = "block";
+    atualizarPacotinhos();
+    atualizarPulsacaoBotoesNavegacao();
+    salvarProgressoJogo();
+});
+document.getElementById("voltar-pacotinhos").addEventListener("click", () => {
+    document.getElementById("tela-pacotinhos").style.display = "none";
+    restaurarElementosJogoDaGaleria();
+    posicionarBotoesNavegacao();
+});
+
+
+function tiposPacotinhosAtivos() {
+    return Array.isArray(configuracao.tiposPacotinhos) ? configuracao.tiposPacotinhos :
+        [{id:"pacotinho-basico",nome:"Pacotinho",preco:1000,imagem:"",obrasIds:null}];
+}
+function obrasDoPacotinho(tipo) {
+    const ids=Array.isArray(tipo.obrasIds)?new Set(tipo.obrasIds):null;
+    return (configuracao.imagensColecao||[]).filter(o=>o?.imagem &&
+        (!ids || ids.has(idDaObra(o))) &&
+        (tamanhoObra(o)<=20 || obras25Desbloqueadas()) &&
+        (!o.possuiPixelCinza || pixelCinzaJaFabricado) &&
+        (obrasDescobertas.has(idDaObra(o)) ||
+          (!o.revelacaoFixaVigesima && !o.revelacaoFixaVigesimaQuinta && !o.desbloqueiaFabrica &&
+           !["pacotinho","perspectiva isometrica"].includes(chaveTextoTraduzivel(o.titulo)))));
+}
+async function calcularPrecoPacotinho(tipo){
+    const obras=obrasDoPacotinho(tipo);
+    if(!obras.length)return null;
+    const valores=await Promise.all(obras.map(obra=>obterValorObraMercado(obra.imagem)));
+    const media=valores.reduce((soma,valor)=>soma+valor,0)/valores.length;
+    return Math.max(0,Math.round(media*15));
+}
+function calcularPesosPacotinho(obras) {
+    const pixels=obras.map(obra=>Math.max(0,Number(obra.pixelsValidos)||0));
+    const minimo=Math.min(...pixels),maximo=Math.max(...pixels);
+    return pixels.map(valor=>maximo>minimo
+        ? Math.max(1,Math.min(100,Math.round(1+(valor-minimo)*99/(maximo-minimo))))
+        : 1);
+}
+function sortearObraPacotinho(obras,pesos) {
+    const chances=pesos.map(peso=>1/Math.sqrt(peso));
+    let sorteio=Math.random()*chances.reduce((total,chance)=>total+chance,0);
+    for(let i=0;i<obras.length;i++){
+        sorteio-=chances[i];
+        if(sorteio<0)return obras[i];
+    }
+    return obras[obras.length-1];
+}
+let indicePacotinhoAtual=0;
+function atualizarPacotinhos() {
+    const lista=document.getElementById("lista-tipos-pacotinhos");
+    if(!lista)return;
+    const ingles=idiomaJogo==="en";
+    lista.replaceChildren();
+    const tipos=tiposPacotinhosAtivos();
+    indicePacotinhoAtual=Math.max(0,Math.min(indicePacotinhoAtual,tipos.length-1));
+    const anterior=document.getElementById("pacotinho-anterior");
+    const proximo=document.getElementById("pacotinho-proximo");
+    anterior.hidden=proximo.hidden=tipos.length<2;
+    anterior.disabled=proximo.disabled=tipos.length<2;
+    const tipoAtual=tipos[indicePacotinhoAtual];
+    if(tipoAtual){
+        const tipo=tipoAtual;
+        let preco=null;
+        const card=document.createElement("article");card.className="tipo-pacotinho";
+        const nome=document.createElement("p");
+        const nomeTraduzido=traduzirConteudo(tipo.nome);
+        const partes=String(nomeTraduzido||"").trim().match(/^(Pacotinho|Packet)\s+(.+)$/i);
+        if(partes){
+            nome.append(document.createTextNode(partes[1]),document.createElement("br"),document.createTextNode(partes[2]));
+        } else nome.textContent=nomeTraduzido;
+        card.append(nome);
+        if(tipo.imagem){const img=document.createElement("img");img.src=tipo.imagem;img.alt="";card.append(img);}
+        const obras=obrasDoPacotinho(tipo);
+        const listaObras=document.createElement("div");
+        listaObras.className="obras-pacotinho";
+        listaObras.setAttribute("aria-label",ingles?"Possible artworks":"Obras possíveis");
+        const nomesObras=obras.map(obra=>obrasDescobertas.has(idDaObra(obra))?traduzirConteudo(obra.titulo):"???");
+        nomesObras.sort((a,b)=>a.localeCompare(b,localidadeJogo,{sensitivity:"base",numeric:true}));
+        const tituloLista=document.createElement("strong");
+        tituloLista.textContent=ingles?"Available artworks:":"Obras disponíveis:";
+        tituloLista.style.display="block";
+        listaObras.append(tituloLista);
+        const subtituloLista=document.createElement("small");
+        const obrasReveladasNoPacote=obras.filter(obra=>obrasDescobertas.has(idDaObra(obra))).length;
+        subtituloLista.style.display="block";
+        subtituloLista.style.marginBottom="8px";
+        subtituloLista.textContent="("+obrasReveladasNoPacote+"/"+obras.length+")";
+        listaObras.append(subtituloLista);
+        const textoObras=nomesObras.length>1
+            ? nomesObras.slice(0,-1).join(", ")+(ingles?" and ":" e ")+nomesObras[nomesObras.length-1]
+            : (nomesObras[0]||"");
+        listaObras.append(document.createTextNode(textoObras));
+        if(obras.length)card.append(listaObras);
+        const comprar=document.createElement("button");comprar.className="botao-base";comprar.type="button";
+        comprar.textContent=(ingles?"BUY ":"COMPRAR ")+"—";
+        comprar.disabled=true;
+        calcularPrecoPacotinho(tipo).then(valor=>{
+            preco=valor;
+            if(valor!==null)comprar.textContent=(ingles?"BUY ":"COMPRAR ")+valor.toLocaleString(localidadeJogo)+" ■";
+            comprar.disabled=valor===null||moedasMercado<valor;
+        });
+        comprar.onclick=async()=>{
+            if(preco===null)return;
+            comprar.disabled=true;
+            const valorAtual=await calcularPrecoPacotinho(tipo);
+            if(valorAtual===null||valorAtual!==preco){atualizarPacotinhos();return;}
+            if(moedasMercado<preco)return;
+            moedasMercado-=preco;
+            estoquePacotinhos[tipo.id]=(Math.max(0,Math.floor(Number(estoquePacotinhos[tipo.id])||0)))+1;
+            abrirTipoPacotinho(tipo);
+            atualizarSaldoMoedasExibido();
+        };
+        card.append(comprar);lista.append(card);
+    }
+}
+document.getElementById("pacotinho-anterior").addEventListener("click",()=>{
+    const total=tiposPacotinhosAtivos().length;
+    if(total>1){indicePacotinhoAtual=(indicePacotinhoAtual-1+total)%total;atualizarPacotinhos();}
+});
+document.getElementById("pacotinho-proximo").addEventListener("click",()=>{
+    const total=tiposPacotinhosAtivos().length;
+    if(total>1){indicePacotinhoAtual=(indicePacotinhoAtual+1)%total;atualizarPacotinhos();}
+});
+let temporizadorResultadoPacotinho=null;
+function ajustarNomeResultadoPacotinho(nome){
+    if(!nome.dataset.tituloOriginal)return;
+    nome.style.fontSize="";
+    const estilo=getComputedStyle(nome);
+    const tamanho=Number.parseFloat(estilo.fontSize);
+    const largura=nome.clientWidth;
+    if(!largura||!tamanho)return;
+    nome.replaceChildren();
+    for(const palavra of nome.dataset.tituloOriginal.split(/\s+/)){
+        if(nome.childNodes.length)nome.append(document.createTextNode(" "));
+        const trecho=document.createElement("span");
+        trecho.className="palavra-obra";
+        trecho.textContent=palavra;
+        nome.append(trecho);
+    }
+    const maior=Math.max(0,...Array.from(nome.querySelectorAll(".palavra-obra"),trecho=>trecho.getBoundingClientRect().width));
+    if(maior>largura)nome.style.fontSize=(tamanho*(largura-1)/maior)+"px";
+}
+function ajustarComparacaoPacotinho(comparacao){
+    if(!comparacao.isConnected)return;
+    comparacao.style.fontSize="";
+    const largura=comparacao.clientWidth;
+    if(!largura)return;
+    const tamanho=Number.parseFloat(getComputedStyle(comparacao).fontSize);
+    const texto=document.createRange();
+    texto.selectNodeContents(comparacao);
+    const larguraTexto=texto.getBoundingClientRect().width;
+    if(larguraTexto>largura){
+        comparacao.style.fontSize=(tamanho*(largura-1)/larguraTexto)+"px";
+    }
+}
+function abrirTipoPacotinho(tipo){
+    if(!(estoquePacotinhos[tipo.id]>0))return;
+    const colecao=obrasDoPacotinho(tipo);
+    if(!colecao.length)return;
+    const pesos=calcularPesosPacotinho(colecao);
+    const descobertasAntes=new Set(obrasDescobertas);
+    const sorteadas=[];
+    estoquePacotinhos[tipo.id]--;
+    const resultados=document.getElementById("resultados-pacotinhos");resultados.replaceChildren();
+    for(let i=0;i<5;i++){
+        const obra=sortearObraPacotinho(colecao,pesos);
+        const id=idDaObra(obra);
+        sorteadas.push({obra,inedita:!descobertasAntes.has(id)});
+        let valoresRepetida=null;
+        if(obrasDescobertas.has(id)){
+            const antigo=obterValorObraMercado(obra.imagem);
+            valorizacoesPacotinhos.set(id,(valorizacoesPacotinhos.get(id)||0)+1);
+            valoresRepetida=Promise.all([antigo,obterValorObraMercado(obra.imagem)]);
+            registrarRepeticaoParaVenda(obra.imagem,id);
+        }
+        else {registrarObraDescoberta(obra.imagem,id);imagensJaApresentadas.add(id);}
+        const card=document.createElement("article"),img=document.createElement("img"),nome=document.createElement("p");
+        img.src=obra.imagem;img.alt=traduzirConteudo(obra.titulo);nome.textContent=traduzirConteudo(obra.titulo);
+        nome.dataset.tituloOriginal=nome.textContent;
+        const moldura=document.createElement("div");moldura.className="resultado-pacotinho-imagem";
+        moldura.append(img);
+        if(sorteadas[sorteadas.length-1].inedita){
+            const brilho=document.createElement("img");
+            brilho.className="brilho-galeria-overlay";
+            brilho.src=GIF_BRILHO_GALERIA;
+            brilho.alt="";
+            brilho.setAttribute("aria-hidden","true");
+            moldura.append(brilho);
+        }
+        card.append(moldura,nome);
+        if(valoresRepetida){
+            const comparacao=document.createElement("p");
+            comparacao.className="valorizacao-resultado-pacotinho";
+            card.append(comparacao);
+            valoresRepetida.then(([antigo,novo])=>{
+                comparacao.textContent=formatarValorObraMercado(antigo)+"■ > "+formatarValorObraMercado(novo)+"■";
+                ajustarComparacaoPacotinho(comparacao);
+            });
+        }
+        card.tabIndex=0;
+        card.setAttribute("role","button");
+        card.setAttribute("aria-label",traduzirConteudo(obra.titulo));
+        const apresentar=()=>{
+            const retangulo=moldura.getBoundingClientRect();
+            apresentacaoOriginadaNoPacotinho=true;
+            document.getElementById("tela-pacotinhos").classList.add("apresentando-obra-pacotinho");
+            const oferecer=recompensasDesbloqueadas() && brilhoObrasGaleriaAtivo && !obrasGaleriaRecompensadas.has(id);
+            apresentarObraDaGaleria(obra,retangulo,oferecer);
+        };
+        card.addEventListener("click",apresentar);
+        card.addEventListener("keydown",evento=>{
+            if(evento.key==="Enter"||evento.key===" "){evento.preventDefault();apresentar();}
+        });
+        sorteadas[sorteadas.length-1].card=card;
+    }
+    sorteadas.sort((a,b)=>Number(a.inedita)-Number(b.inedita));
+    for(const item of sorteadas){
+        item.card.style.visibility="hidden";
+        resultados.append(item.card);
+    }
+    atualizarPacotinhos();salvarProgressoJogo();
+    const dialogo=document.getElementById("dialogo-resultado-pacotinho");
+    document.getElementById("titulo-resultado-pacotinho").textContent=traduzirConteudo(tipo.nome);
+    document.getElementById("explicacao-resultado-pacotinho").textContent=idiomaJogo==="en"
+        ? "If you open a duplicate artwork, it will permanently be worth 5% more."
+        : "Caso abra uma obra repetida, ela passará a valer 5% mais permanentemente.";
+    dialogo.hidden=false;
+    for(const item of resultados.querySelectorAll("article p"))ajustarNomeResultadoPacotinho(item);
+    const fechar=document.getElementById("fechar-resultado-pacotinho");
+    fechar.disabled=true;
+    fechar.style.visibility="hidden";
+    clearTimeout(temporizadorResultadoPacotinho);
+    let indice=0;
+    function revelarProximaObra(){
+        if(indice>=sorteadas.length){
+            fechar.disabled=false;
+            fechar.style.visibility="visible";
+            fechar.focus();
+            return;
+        }
+        const card=sorteadas[indice++].card;
+        card.classList.add("obra-pacotinho-entrando");
+        card.addEventListener("animationend",()=>{
+            card.classList.remove("obra-pacotinho-entrando");
+            temporizadorResultadoPacotinho=setTimeout(revelarProximaObra,100);
+        },{once:true});
+        card.style.visibility="visible";
+    }
+    revelarProximaObra();
+}
+document.getElementById("fechar-resultado-pacotinho").addEventListener("click",()=>{
+    clearTimeout(temporizadorResultadoPacotinho);
+    document.getElementById("dialogo-resultado-pacotinho").hidden=true;
+    document.getElementById("lista-tipos-pacotinhos").querySelector("button")?.focus();
+});
 
 function pararPulsoCanvas() {
     if (canvasJaPressionado) return;
@@ -8249,6 +8961,7 @@ botaoAvancarIntroGaleria.addEventListener("click", function(evento) {
 
 botaoContinuar.addEventListener("click", function(evento) {
     evento.stopPropagation();
+    if (pacotinhosDesbloqueado) exibirBotaoPacotinhos();
     reiniciarParaNovaImagem();
 });
 
@@ -8461,6 +9174,19 @@ if (modoTeste === "inicio") {
     exibirBotaoMercado();
     exibirBotaoCanvas();
     exibirBotaoFabrica();
+} else if (modoTeste === "pacotinhos-desbloqueados") {
+    if (primeira) registrarObraDescoberta(primeira.imagem, idDaObra(primeira));
+    segundaImagemDialogoConcluido = true;
+    dialogoArvoreConcluido = true;
+    canvasDesbloqueado = true;
+    canvasPrimeiraVisitaConcluida = true;
+    publicarPrimeiraVisitaConcluida = true;
+    pacotinhosDesbloqueado = true;
+    pacotinhosJaPressionado = false;
+    botaoGaleria.style.display = "block";
+    exibirBotaoMercado();
+    exibirBotaoCanvas();
+    exibirBotaoPacotinhos();
 } else if (modoTeste === "tela-desbloqueada") {
     if (primeira) registrarObraDescoberta(primeira.imagem, idDaObra(primeira));
     galeriaJaPressionada = false;
