@@ -846,6 +846,16 @@
       "peso": 33,
       "id": "262-2c5a5784",
       "desbloqueiaFabrica": false
+    },
+    {
+      "id": "obra-ea90f6e8-d657-47f3-a685-8a323614b014",
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAJxJREFUOI2lkkEShDAIBGE/HvLy8bQUQRwTpMqDAk1HoiICIQGsaVVl5fI7gT192wKyRpYrgW8WrOYGNLNXGKvVvJQduwWQlrQYntg99SyGp3YOCZZu+J805/xk6YYAHDbGaFvSi92JEtg5dgnsHJUCY3QtHfhlIXF4eQ9jwc6A8h52Latfg/iYGWLk95zL/TdgBT2A1UAGJiCICC6bMckYNSV4yAAAAABJRU5ErkJggg==",
+      "titulo": "Ovo",
+      "corpo": "Se plantar, nasce uma galinha.",
+      "credito": "- Grydüz",
+      "pixelsValidos": 248,
+      "tamanho": 20,
+      "peso": 71
     }
   ],
   "dialogosSegundaImagem": [
@@ -1576,7 +1586,14 @@
     "Um aquário vazio continua sendo um aquário, embora apresente certas limitações do ponto de vista dos peixes.": "An empty aquarium is still an aquarium, although it presents certain limitations from a fish's perspective.",
     "Aquário": "Aquarius",
     "Peixes não são solúveis em água.": "fish are not soluble in water.",
-    "Peixes": "Pisces"
+    "Peixes": "Pisces",
+    "Ovo": "Egg",
+    "Se plantar, nasce uma galinha.": "If you plant it, a chicken will grow.",
+    "Pacotinho Astrológico": "Astrological Pack",
+    "Pacotinho Carismático": "Charismatic Pack",
+    "Pacotinho Animal": "Animal Pack",
+    "Pacotinho Geométrico": "Geometric Pack",
+    "Pacotinho Lúdico": "Playful Pack"
   },
   "versaoSorteioPesos": 2,
   "pesoMaximoPorClique": {
@@ -1769,5 +1786,95 @@
       "descricao": "Mistura ■ com ■.\n(Necessita de uma esteira na saída para funcionar.)\n(Os ■ podem ser inseridos por qualquer lado, exceto pela saída.)",
       "preco": 1000
     }
-  }
+  },
+  "tiposPacotinhos": [
+    {
+      "id": "pacotinho-basico",
+      "nome": "Pacotinho Astrológico",
+      "preco": 1000,
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAALRJREFUOI3VVEEOhDAIpJv9N/ByPEzSdBGQmj3oHIhVZ4Chgeg1EJFmdBiZVjPlhZaZdbTG8NxPh6aqxXFPq4lYy2VuOhhrMfPZDiB7X/VoZqC5WEym8gtyImJmIlILEdG3+AYhZkbXl3UFWJ22X4T/VFiZaBAAHw9hdVWP035mVtVMoqUFd+DalL4zx0lzcft+qWqWf7su3ICJ5tRiv86bINsNK/65v4K6OiWEiP26sewfjAODbJwLeMaViQAAAABJRU5ErkJggg==",
+      "obrasIds": [
+        "286-984fa2e3",
+        "278-893d95ad",
+        "250-8cf59c83",
+        "246-88042dbd",
+        "290-9219a37f",
+        "258-b12bad32",
+        "262-258a7b74",
+        "242-470380d6",
+        "262-ce88f462",
+        "286-9292e80e",
+        "186-a7653c8d",
+        "262-2c5a5784",
+        "270-c9c83fa4",
+        "286-d8471211"
+      ]
+    },
+    {
+      "id": "pacote-47dbdd7c-a388-4eca-9a12-b36a3580876d",
+      "nome": "Pacotinho Carismático",
+      "preco": 1000,
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAG5JREFUOI3tlEEKwDAIBGPpw/Xl20OhBOumIjk0pXPIIcGJqNjaMqhq8nQIcyW/fHAByLhEfOyWCXOYWXhfcTF+1yTXveXs8mJnD+eU9cEAxqNHXb0xyXK1/5Ar7iPbBGNm7q8gr1pStF6FZf9iDthvLTTTVD93AAAAAElFTkSuQmCC",
+      "obrasIds": [
+        "346-ef32ff6c",
+        "226-9f1113fe",
+        "298-26a53bfd",
+        "322-4af58a39",
+        "250-30ad86c2",
+        "302-664973e4",
+        "314-2fbccd33",
+        "330-96291978",
+        "214-91a88777",
+        "334-efb950c7",
+        "326-1707a169"
+      ]
+    },
+    {
+      "id": "pacote-c99af56d-430b-4214-8d82-c3c728c6ab69",
+      "nome": "Pacotinho Animal",
+      "preco": 1000,
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAIpJREFUOI3VlMsKACEIRXOYD7cvdxaCDOUriXncRUjg6apha78RIibPQWCxkk8GLCLKsADG3COTNqj3rt5XWJYeZAEA90WCt32xESLisXLguzvD1yQ5/CumLzFyh4rNNVZBHmtujT9KjyXlzIGqoPdJSuxrVTtZeo3WJvC1c38pvmqmzH4Vlv2HdQH6jks08oVR7AAAAABJRU5ErkJggg==",
+      "obrasIds": [
+        "346-ef32ff6c",
+        "318-1dbe6240",
+        "258-e28f8748",
+        "366-535dd0d0",
+        "298-26a53bfd",
+        "314-2fbccd33",
+        "222-7b7b967f",
+        "326-1707a169",
+        "obra-ea90f6e8-d657-47f3-a685-8a323614b014"
+      ]
+    },
+    {
+      "id": "pacote-a13245e5-3d7c-42e7-89be-6dfa52fd334d",
+      "nome": "Pacotinho Geométrico",
+      "preco": 1000,
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAJVJREFUOI3VlEsOwCAIRKXpvcWT00WTxvBzJF20s3Bh5Amj0NpvxMzgqkQRC7xywRIRhEWkYw8kTGmM4e5XWJFO5P7eO8IK85oLiYqCWDYYwW34RUT27Yqs5V/xWdZsxP4wrzv46Zhlgb5kkt0REWZ264X8AjNCvUdwe38iP5D1ED4zMhbYNEpvzi8nr1pSofeFYf9hXRORVymGrV+jAAAAAElFTkSuQmCC",
+      "obrasIds": [
+        "274-d6e9897d",
+        "314-75e66619",
+        "326-1407734f",
+        "214-41bea69e",
+        "334-338bf78c",
+        "342-8eea6130",
+        "198-3d1b6dbd"
+      ]
+    },
+    {
+      "id": "pacote-e697806f-ac07-4a5d-a28f-25cf143098b2",
+      "nome": "Pacotinho Lúdico",
+      "preco": 1000,
+      "imagem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAIAAABLixI0AAAAAXNSR0IArs4c6QAAAJRJREFUOI3VlEsOgCAMRFvjweHk48KE6NAPZaWzMFLpY0pNRX6j1trik6Qea/HIhAXgtUOVIiNOkSM9HwCl9d7NnTnLxO2zvDILLFV92qFlgTXS7hdaln3NPY0rjVglkIicwTcqJ21lxCI7KatwX2mNLgvAnGwGV32V9FWW3UdvEsTK55ebOf0ihq89U+59bQz7D+sCwKBON6tDBG8AAAAASUVORK5CYII=",
+      "obrasIds": [
+        "330-96291978",
+        "214-91a88777",
+        "198-3d1b6dbd",
+        "310-fb3dd865",
+        "306-6e2afd91",
+        "262-221520c8",
+        "298-402a7e1a"
+      ]
+    }
+  ]
 }
