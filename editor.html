@@ -14,6 +14,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 :root{color-scheme:dark;--white:#fff;--black:#000;--border:2px solid #fff}
 *{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:11px/1.7 'Press Start 2P',monospace}button,input,textarea,select{font:inherit;color:#fff;background:#000;border:var(--border);border-radius:0}button{padding:12px;cursor:pointer}button:hover,.primary{background:#fff;color:#000}input,textarea,select{padding:10px;width:100%}input[type=checkbox]{width:18px;height:18px;accent-color:#fff}input[type=file]{font:10px system-ui,sans-serif}input[type=range]{padding:0;accent-color:#fff}label{display:grid;gap:8px;margin:12px 0}small,.muted{font:12px/1.6 system-ui,sans-serif}.wrap{max-width:1120px;margin:auto;padding:20px}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.head h1{font-size:20px}.shortcuts,.tabs,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.shortcut-panel{border:var(--border);padding:14px 16px;margin:16px 0 22px}.shortcut-panel h2{font-size:13px;margin:0 0 8px}.shortcut-panel p{margin:0 0 12px}.shortcut-panel .shortcuts{margin:0}.tabs{border-bottom:var(--border);padding-bottom:12px;margin-bottom:18px}.tabs button[aria-selected=true]{background:#fff;color:#000}.panel{border:var(--border);padding:16px;min-height:220px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{border:var(--border);padding:12px;margin:10px 0}.card summary{cursor:pointer}.inline{display:flex;align-items:center;gap:8px}.inline>*{width:auto}.dialogue-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,300px);gap:14px;align-items:center;border:var(--border);padding:12px;margin:12px 0}.preview{width:100%;height:120px;object-fit:contain;image-rendering:pixelated;border:1px solid #fff}.thumb{width:80px;height:80px;object-fit:contain;image-rendering:pixelated}.prob-table{width:100%;border-collapse:collapse;font:11px/1.5 system-ui,sans-serif}.prob-table th,.prob-table td{border:1px solid white;padding:7px;text-align:center}.prob-table input[type=number]{min-width:64px}.status{min-height:28px;margin:12px 0;font:12px/1.5 system-ui,sans-serif}.empty{padding:20px;border:1px dashed #fff;text-align:center}.danger{border-style:dashed}.section-title{margin-top:0}.compact{max-width:180px}.collection-head{display:flex;gap:12px;align-items:center}.collection-head>*{width:auto}@media(max-width:650px){.wrap{padding:12px}.head h1{font-size:15px}.dialogue-row{grid-template-columns:1fr}.prob-table{font-size:10px}.prob-table th,.prob-table td{padding:4px}}
+[hidden]{display:none!important}
 </style>
 <style>
 .translation-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.translation-fields textarea{min-height:90px;resize:vertical;font:12px/1.6 system-ui,sans-serif}.translation-fields label{margin:0}.translation-row summary{overflow-wrap:anywhere}.translation-badge{display:inline-block;border:1px solid #fff;padding:2px 5px;margin-right:8px;font:9px/1.4 system-ui,sans-serif;vertical-align:middle}.translation-badge[hidden]{display:none}.translation-category summary{overflow-wrap:anywhere}.collection-rules{border:var(--border);padding:12px;margin:10px 0;font:12px/1.7 system-ui,sans-serif}.rule-badge{display:inline-block;border:var(--border);padding:4px 6px;margin:6px 0;font:10px/1.4 system-ui,sans-serif}@media(max-width:650px){.translation-fields{grid-template-columns:1fr}}
@@ -28,7 +29,7 @@
     <label class="compact">IDIOMA DOS ATALHOS<select id="test-language" aria-label="Idioma dos atalhos"><option value="system">IDIOMA DO SISTEMA</option><option value="pt">PORTUGUÊS</option><option value="en">ENGLISH</option></select></label>
     <div class="inline shortcut-settings"><label class="compact">PIXELS POR CLIQUE<input id="test-pixels-per-click" type="number" min="1" max="100" step="1" value="2"></label><label class="compact">DINHEIRO INICIAL<input id="test-starting-money" type="number" min="0" step="1" value="0"></label></div>
     <div class="shortcuts" aria-label="Atalhos de teste">
-      <button data-test="inicio">IN&Iacute;CIO</button><button data-test="galeria-desbloqueada">GALERIA DESBLOQUEADA</button><button data-test="mercado-desbloqueado">MERCADO DESBLOQUEADO</button><button data-test="tela-desbloqueada">TELA DESBLOQUEADA</button><button data-test="completo">COMPLETO</button>
+      <button data-test="inicio">IN&Iacute;CIO</button><button data-test="galeria-desbloqueada">GALERIA DESBLOQUEADA</button><button data-test="mercado-desbloqueado">MERCADO DESBLOQUEADO</button><button data-test="tela-desbloqueada">TELA DESBLOQUEADA</button><button data-test="pacotinhos-desbloqueados">PACOTINHOS DESBLOQUEADOS</button><button data-test="completo">COMPLETO</button>
     </div>
   </section>
   <nav class="tabs" id="tabs" aria-label="Seções do editor"></nav>
@@ -728,7 +729,7 @@ for(const [antiga,nova] of [['pixelmania_config_editor_local',LOCAL_KEY],['pixel
  try{if(localStorage.getItem(nova)===null&&localStorage.getItem(antiga)!==null)localStorage.setItem(nova,localStorage.getItem(antiga))}catch{}
 }
 const groups=[
- {id:'dialogs',label:'DIÁLOGOS'}, {id:'market',label:'MERCADO'}, {id:'factory',label:'FÁBRICA'}, {id:'tree',label:'ÁRVORE DE HABILIDADES'}, {id:'collection',label:'COLEÇÃO 20×20'}, {id:'collection25',label:'COLEÇÃO 25×25'}, {id:'reveal',label:'REVELAÇÃO'}, {id:'translations',label:'TRADUÇÃO'}
+ {id:'dialogs',label:'DIÁLOGOS'}, {id:'market',label:'MERCADO'}, {id:'factory',label:'FÁBRICA'}, {id:'packets',label:'PACOTINHOS'}, {id:'tree',label:'ÁRVORE DE HABILIDADES'}, {id:'collection',label:'COLEÇÃO 20×20'}, {id:'collection25',label:'COLEÇÃO 25×25'}, {id:'reveal',label:'REVELAÇÃO'}, {id:'translations',label:'TRADUÇÃO'}
 ];
 const translationDefaults=Object.fromEntries(Object.entries(CATALOGO_TRADUCAO_JOGO).map(([original,entrada])=>[original,entrada.traducao]));
 const itemDescriptionTranslationDefaults=new Set(Object.entries(CATALOGO_TRADUCAO_JOGO).filter(([,entrada])=>entrada.categoria==='items').map(([original])=>original));
@@ -776,6 +777,8 @@ function ensureArrays(){
   for(const obra of config.imagensColecao)if(obra)obra.desbloqueiaFabrica=obra===fabrica;
  }
 
+ config.tiposPacotinhos=Array.isArray(config.tiposPacotinhos)?config.tiposPacotinhos:[{id:'pacotinho-basico',nome:'Pacotinho',preco:1000,imagem:'',obrasIds:null}];
+ for(const tipo of config.tiposPacotinhos){tipo.id ||= 'pacote-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random());tipo.preco=Math.max(0,Math.floor(Number(tipo.preco)||0));}
  config.pesoMaximoPorClique=config.pesoMaximoPorClique&&typeof config.pesoMaximoPorClique==='object'?config.pesoMaximoPorClique:{};
  const niveisPesos=new Set([1,2,3,Number(config.pixelsPorClique)||1,...Object.keys(config.pesoMaximoPorClique).map(Number),...Object.keys(config.frequenciasPesosPorClique||{}).map(Number),...Object.keys(config.chancesCategoriasPorClique||{}).map(Number)]);
  for(const level of niveisPesos){const key=String(level),maximo=Number(config.pesoMaximoPorClique[key]);config.pesoMaximoPorClique[key]=Number.isFinite(maximo)?Math.max(1,Math.min(100,Math.floor(maximo))):100}
@@ -929,6 +932,7 @@ function renderTranslations(){
  for(const [original,entrada] of Object.entries(CATALOGO_TRADUCAO_JOGO))if(entrada.categoria==='interface'||entrada.categoria==='buttons')adicionar(entrada.categoria,original);
  for(const d of dialogueDefs)for(const msg of config[d.text]||[])adicionar('dialogs',msg);
  for(const obra of config.imagensColecao||[])for(const campo of ['titulo','corpo'])adicionar('works',obra?.[campo]);
+ for(const tipo of config.tiposPacotinhos||[])adicionar('items',tipo.nome);
  for(const item of config.itensCompraMercado||[])for(const campo of ['nome','descricao'])adicionar('items',item?.[campo]);
  for(const bloco of Object.values(config.blocosFabrica||{}))for(const campo of ['nome','descricao'])adicionar('items',bloco?.[campo]);
  for(const campo of ['textoSegundaImagem','textoProximaEtapa','textoExplicacaoGaleria'])adicionar('dialogs',config[campo]);
@@ -1075,6 +1079,37 @@ function renderArvore(){
  restaurar.onclick=()=>{config.posicoesArvoreMercado={};scheduleDraftSave();renderArvore()};
  requestAnimationFrame(()=>{viewport.scrollLeft=(origemX+24)*zoom-viewport.clientWidth/2;viewport.scrollTop=(origemY+24)*zoom-viewport.clientHeight/2});
 }
+
+function renderPacotinhos(){
+ content.replaceChildren($('h2',{class:'section-title',text:'Pacotinhos'}));
+ const add=$('button',{type:'button',text:'ADICIONAR TIPO'});
+ add.onclick=()=>{config.tiposPacotinhos.push({id:'pacote-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random()),nome:'Novo pacotinho',preco:1000,imagem:'',obrasIds:[]});renderPacotinhos();scheduleDraftSave()};
+ content.append(add);
+ for(const tipo of config.tiposPacotinhos){
+  const card=$('details');card.open=true;
+  const summary=$('summary',{text:tipo.nome||'Pacotinho'});card.append(summary);
+  card.append(textField('Nome',tipo.nome,v=>{tipo.nome=v;summary.textContent=v||'Pacotinho';scheduleDraftSave()}),
+   imageUpload(tipo.imagem,v=>{tipo.imagem=v;renderPacotinhos();scheduleDraftSave()},'Imagem do pacotinho'));
+  const titulo=$('p',{text:'Obras possíveis (5 sorteios por pacote)'});card.append(titulo);
+  const busca=$('input',{type:'search',placeholder:'Digite o nome da obra','aria-label':'Buscar obra pelo nome'});
+  const campoBusca=$('label');campoBusca.append($('span',{text:'Buscar obra pelo nome'}),busca);
+  const resultadoBusca=$('p',{class:'muted','aria-live':'polite'});
+  card.append(campoBusca,resultadoBusca);
+  const lista=$('div');const checks=[];const linhas=[];
+  const selecionadas=()=>tipo.obrasIds===null?config.imagensColecao.map(o=>o.id):Array.isArray(tipo.obrasIds)?tipo.obrasIds:[];
+  for(const obra of config.imagensColecao){
+   const label=$('label');const input=$('input',{type:'checkbox'});input.checked=selecionadas().includes(obra.id);
+   input.onchange=()=>{const ids=new Set(selecionadas());input.checked?ids.add(obra.id):ids.delete(obra.id);tipo.obrasIds=[...ids];scheduleDraftSave()};
+   label.append(input,document.createTextNode(' '+(obra.titulo||obra.id)));lista.append(label);checks.push([input,obra.id]);linhas.push([label,obra.titulo||obra.id]);
+  }
+  busca.addEventListener('input',()=>{const termo=normalizarBuscaObra(busca.value);let total=0;for(const [linha,nome] of linhas){const visivel=!termo||normalizarBuscaObra(nome).includes(termo);linha.hidden=!visivel;if(visivel)total++}resultadoBusca.textContent=termo?total+' obra(s) encontrada(s).':''});
+  for(const [texto,todos] of [['MARCAR TODAS',true],['DESMARCAR TODAS',false]]){
+   const b=$('button',{type:'button',text:texto});b.onclick=()=>{tipo.obrasIds=todos?config.imagensColecao.map(o=>o.id):[];for(const [input] of checks)input.checked=todos;scheduleDraftSave()};card.append(b);
+  }
+  card.append(lista);const rm=$('button',{type:'button',text:'REMOVER TIPO'});rm.onclick=()=>{config.tiposPacotinhos=config.tiposPacotinhos.filter(t=>t!==tipo);renderPacotinhos();scheduleDraftSave()};card.append(rm);content.append(card);
+ }
+}
+
 function renderFactory(){
  const padroes={fabrica:{nome:'Fábrica',descricao:'Produz moedas para as esteiras.',preco:0},esteira:{nome:'Esteira',descricao:'Transporta moedas pelo tabuleiro.',preco:0},buraco:{nome:'Buraco',descricao:'Recolhe as moedas e adiciona ao saldo.',preco:0},misturador:{nome:'Misturador',descricao:'Mixtura ■ com ■',preco:0}};
  config.blocosFabrica=config.blocosFabrica||{};
@@ -1086,7 +1121,7 @@ function renderFactory(){
   content.append(card);
  }
 }
-function render(){ensureArrays();if(active==='dialogs')renderDialogs();if(active==='market')renderMarket();if(active==='factory')renderFactory();if(active==='tree')renderArvore();if(active==='collection')renderCollection();if(active==='collection25')renderCollection(null,25);if(active==='reveal')renderReveal();if(active==='translations')renderTranslations()}
+function render(){ensureArrays();if(active==='dialogs')renderDialogs();if(active==='market')renderMarket();if(active==='factory')renderFactory();if(active==='packets')renderPacotinhos();if(active==='tree')renderArvore();if(active==='collection')renderCollection();if(active==='collection25')renderCollection(null,25);if(active==='reveal')renderReveal();if(active==='translations')renderTranslations()}
 async function openConfig(){try{if(!window.showOpenFilePicker)throw new Error('');[fileHandle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Arquivo de configuração',accept:{'application/json':['.json']}}]});config=JSON.parse(await (await fileHandle.getFile()).text());configLoaded=true;ensureArrays();render();say('Configuração carregada do arquivo selecionado.')}catch(e){if(e.name!=='AbortError')say('Não foi possível escolher o arquivo. O editor tentará carregar config.json automaticamente.')}}
 async function saveConfig(){try{ensureArrays();const json=JSON.stringify(config,null,2);localStorage.setItem(LOCAL_KEY,json);if(fileHandle){const w=await fileHandle.createWritable();await w.write(json);await w.close();say('Configuração salva no arquivo e no navegador. O jogo no Live Server usa as alterações salvas.');return}const blob=new Blob([json],{type:'application/json'});const url=URL.createObjectURL(blob);const a=$('a',{href:url,download:'config.json'});document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);say('Configuração salva neste navegador para o Live Server e os atalhos. Baixei config.json para substituir o arquivo se quiser atualizar o projeto.')}catch(e){say('Falha ao salvar: '+e.message)}}
 document.querySelector('#open-config').addEventListener('click',openConfig);document.querySelector('#save-config').addEventListener('click',saveConfig);
